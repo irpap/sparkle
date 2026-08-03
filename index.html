@@ -12,7 +12,7 @@
 
     <!-- Open Graph / Social -->
     <meta property="og:title" content="Sparkle - Voice Keyboard for iPhone">
-    <meta property="og:description" content="Speak naturally. Get perfect text. No internet required. 100% private, on-device transcription.">
+    <meta property="og:description" content="A voice keyboard that runs entirely on your iPhone. No internet, no subscription, no data collection.">
     <meta property="og:image" content="sparkle.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -49,21 +49,6 @@
             background: #0D0D0F;
             min-height: 100vh;
             overflow-x: hidden;
-        }
-
-        /* Ambient background glow */
-        body::before {
-            content: '';
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(ellipse at 50% 0%, rgba(65, 232, 255, 0.08) 0%, transparent 50%),
-                        radial-gradient(ellipse at 80% 50%, rgba(128, 0, 255, 0.05) 0%, transparent 40%),
-                        radial-gradient(ellipse at 20% 80%, rgba(65, 232, 255, 0.04) 0%, transparent 40%);
-            pointer-events: none;
-            z-index: -1;
         }
 
         .container {
@@ -161,10 +146,7 @@
             letter-spacing: -0.02em;
             line-height: 1.1;
             margin-bottom: 12px;
-            background: linear-gradient(135deg, #41E8FF 0%, #00B4D8 50%, #41E8FF 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #ffffff;
         }
 
         .tagline {
@@ -186,34 +168,11 @@
             font-size: 1.1rem;
             font-weight: 600;
             letter-spacing: -0.01em;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3),
-                        0 0 0 1px rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Button shimmer effect - subtle eye-catcher */
-        .cta-button::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            animation: shimmer 8s ease-in-out infinite;
-        }
-
-        @keyframes shimmer {
-            0%, 90%, 100% { left: -100%; }
-            95% { left: 150%; }
+            transition: background 0.2s ease;
         }
 
         .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(65, 232, 255, 0.3),
-                        0 0 0 1px rgba(65, 232, 255, 0.3);
+            background: #ffffff;
         }
 
         /* Glassmorphism Cards */
@@ -225,54 +184,9 @@
 
         .feature {
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             padding: 28px;
-            border-radius: 32px;
+            border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top-color: rgba(255, 255, 255, 0.12);
-            border-left-color: rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: reveal 0.6s ease forwards;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15),
-                        0 0 40px rgba(65, 232, 255, 0.03);
-        }
-
-        .feature:hover {
-            transform: translateY(0) scale(1.01);
-            border-color: rgba(255, 255, 255, 0.18);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25),
-                        0 0 60px rgba(65, 232, 255, 0.06);
-        }
-
-        .feature::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-        }
-
-        .feature:nth-child(1) { animation-delay: 0.1s; }
-        .feature:nth-child(2) { animation-delay: 0.2s; }
-        .feature:nth-child(3) { animation-delay: 0.3s; }
-        .feature:nth-child(4) { animation-delay: 0.4s; }
-        .feature:nth-child(5) { animation-delay: 0.5s; }
-
-        @keyframes reveal {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .feature-icon {
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-            display: block;
         }
 
         .feature h3 {
@@ -296,46 +210,13 @@
             font-weight: 600;
         }
 
-        /* Safety Net green pulse indicator */
-        .safe-indicator {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-left: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #4ADE80;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .safe-pulse {
-            width: 8px;
-            height: 8px;
-            background: #4ADE80;
-            border-radius: 50%;
-            animation: safe-glow 2s ease-in-out infinite;
-            box-shadow: 0 0 8px #4ADE80;
-        }
-
-        @keyframes safe-glow {
-            0%, 100% { opacity: 0.6; transform: scale(0.9); }
-            50% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 12px #4ADE80; }
-        }
-
         /* Comparison Section */
         .comparison {
             background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             padding: 48px;
-            border-radius: 32px;
+            border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.06);
             margin-bottom: 120px;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: reveal 0.6s ease forwards;
-            animation-delay: 0.6s;
         }
 
         .comparison h2 {
@@ -379,39 +260,13 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.04);
         }
 
-        /* Sparkle column glow - glassmorphism "floating glass" effect */
-        .comparison td:last-child,
-        .comparison th:last-child {
-            position: relative;
-            background: rgba(65, 232, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 12px;
-            border: 1px solid transparent;
-            background-image: linear-gradient(rgba(65, 232, 255, 0.05), rgba(65, 232, 255, 0.02)),
-                              linear-gradient(135deg, rgba(65, 232, 255, 0.2), transparent 50%);
-            background-origin: border-box;
-            background-clip: padding-box, border-box;
-            box-shadow: 0 0 20px rgba(65, 232, 255, 0.1),
-                        inset 0 0 20px rgba(65, 232, 255, 0.03);
-        }
-
         .comparison td:last-child {
             color: #41E8FF;
             font-weight: 600;
-            text-shadow: 0 0 20px rgba(65, 232, 255, 0.3);
         }
 
-        .comparison th:last-child {
-            color: #41E8FF;
-            text-shadow: 0 0 20px rgba(65, 232, 255, 0.2);
-        }
-
-        /* Price highlight - strongest competitive advantage */
         .price-highlight {
             font-weight: 800;
-            font-size: 1.05em;
-            text-shadow: 0 0 24px rgba(65, 232, 255, 0.5);
         }
 
         footer {
@@ -558,39 +413,39 @@
                 </svg>
             </div>
             <h1>Sparkle</h1>
-            <p class="tagline">Speak naturally. Get perfect text. No internet required.</p>
+            <p class="tagline">A voice keyboard that runs entirely on your iPhone.<br>No internet. No subscription.</p>
             <a href="https://apps.apple.com/app/id6757983456" class="cta-button">Download on the App Store</a>
         </header>
 
         <div class="features">
             <div class="feature">
-                <span class="feature-icon">🔒</span>
-                <h3>100% Private</h3>
-                <p>Your voice never leaves your phone. All transcription happens on-device using advanced AI. No cloud, no servers, no data collection.</p>
+                <h3>Private by architecture</h3>
+                <p>Transcription runs on your iPhone using Whisper, OpenAI's open speech model. Your voice never leaves the device — there is no server for it to go to. No accounts, no analytics.</p>
             </div>
 
             <div class="feature">
-                <span class="feature-icon">⚡</span>
-                <h3>Truly Reliable</h3>
-                <p>Works in the background while you check other apps. Doesn't stop when Siri speaks back. AirPods stay in noise-cancelling mode.</p>
+                <h3>Keeps recording while you do other things</h3>
+                <p>Switch apps to check something mid-dictation — the mic stays on. Audio from other apps doesn't stop it. With AirPods in, Sparkle uses the iPhone's own mic, so your noise cancellation stays on and nothing hisses.</p>
             </div>
 
             <div class="feature">
-                <span class="feature-icon">🛡️</span>
-                <h3>Transcription Safety Net <span class="safe-indicator"><span class="safe-pulse"></span>Safe</span></h3>
-                <p>Speak for 5 hours straight. Get interrupted by calls. Let iOS kill the app. Your words are always safe.</p>
+                <h3>Hard to lose a recording</h3>
+                <p>Long dictations are transcribed in chunks and saved to disk as you speak. A phone call, Siri, or iOS killing the app costs you seconds, not the recording — it's waiting in History. And if a recording can't be read at all, Sparkle keeps the audio so you can play it back and retry.</p>
             </div>
 
             <div class="feature">
-                <span class="feature-icon">✨</span>
-                <h3>Delightfully Simple</h3>
-                <p>One button. <strong>Tap to record. Tap to stop.</strong> <strong>Swipe left</strong> to delete. <strong>Swipe right</strong> for Enter. Dancing sparkles show your voice level.</p>
+                <h3>One button</h3>
+                <p><strong>Tap to record, tap to stop.</strong> <strong>Swipe left</strong> to delete words, <strong>swipe right</strong> for Enter. The sparkles dance to your voice level, so you always know it's listening.</p>
             </div>
 
             <div class="feature">
-                <span class="feature-icon">🌐</span>
-                <h3>Your Choice of Models</h3>
-                <p>Small model for speed and storage. Large model for 99 languages and better accuracy. Download only what you need.</p>
+                <h3>Works with VoiceOver</h3>
+                <p>Dictate with your screen reader on: VoiceOver goes quiet the moment the mic opens, and echo cancellation keeps its speech out of your text. Built from a blind user's feedback, tested with the screen curtain on.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Two models, your choice</h3>
+                <p>A fast English-only model at 147 MB, or the large multilingual one — 99 languages — at 632 MB. Each downloads once and then works offline for good.</p>
             </div>
         </div>
 

@@ -271,10 +271,10 @@
             <li>Does NOT transmit any data to the internet</li>
             <li>Does NOT store anything outside of your device</li>
         </ul>
-        <p>The "Full Access" permission is only used to send your voice recording from the keyboard to the main app for on-device transcription, then return the text back to the keyboard.</p>
+        <p>The "Full Access" permission is only used so the keyboard can signal the main Sparkle app to start and stop recording (the recording itself happens in the main app—iOS does not allow keyboards to use the microphone) and receive the transcribed text back. All of it stays on your device.</p>
 
         <h2>Transcription History</h2>
-        <p>Sparkle stores your recent transcriptions (last 20) locally on your device only. This is a convenience feature so you can recover a transcription if something goes wrong. This data:</p>
+        <p>Sparkle stores your recent transcriptions (last 20) locally on your device only. If a recording could not be transcribed, its audio is kept alongside the history entry so you can play it back and retry—and it is deleted the moment that entry is deleted. This is a convenience feature so you can recover a transcription if something goes wrong. This data:</p>
         <ul>
             <li>Never leaves your device</li>
             <li>Is stored in the app's private container</li>
@@ -287,7 +287,7 @@
         <p>Sparkle does not use any third-party analytics, advertising, or tracking services. We do not integrate with any cloud services.</p>
 
         <h2>Model Downloads</h2>
-        <p>Sparkle downloads AI models from Apple's CDN using iOS On-Demand Resources. This is a standard iOS feature that allows apps to download additional content as needed. The only data transmitted is the request for the model file—no user data is sent.</p>
+        <p>Sparkle downloads its speech-recognition models once, from WhisperKit's model repository (hosted on Hugging Face). On a model's first load it also fetches a small tokenizer configuration file from the same service. These are ordinary file downloads—the request contains no user data, and nothing you dictate is ever transmitted. After that, transcription works fully offline.</p>
 
         <h2>Children's Privacy</h2>
         <p>Sparkle does not collect personal information from any users, including those under the age of 16. Since we collect no data whatsoever, Sparkle is safe for users of all ages.</p>
