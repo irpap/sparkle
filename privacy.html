@@ -147,10 +147,11 @@
             font-weight: 600;
         }
 
-        /* "NOT" list uses X marks */
+        /* "NOT" lists use X marks - a checkmark next to "Voice recordings" under
+           "we do not collect" reads as "collected: yes" */
         .not-list li::before {
             content: '✗';
-            color: rgba(255, 255, 255, 0.3);
+            color: rgba(248, 113, 113, 0.85);
         }
 
         /* Links */
@@ -231,7 +232,7 @@
         <p><strong>None.</strong></p>
         <p>Sparkle is designed from the ground up to be completely private. Everything is processed on your device and nothing is collected, so there are no servers and no personal data on our side.</p>
         <p>We do not collect:</p>
-        <ul>
+        <ul class="not-list">
             <li>Voice recordings</li>
             <li>Transcribed text</li>
             <li>Keystrokes</li>
@@ -240,7 +241,7 @@
             <li>Device identifiers</li>
         </ul>
         <h2>How Sparkle Works</h2>
-        <p>Sparkle uses on-device machine learning (WhisperKit) to transcribe your voice to text. All processing happens entirely on your iPhone or iPad. Your voice data never leaves your device.</p>
+        <p>Sparkle uses on-device machine learning (WhisperKit) to transcribe your voice to text. All processing happens entirely on your iPhone. Your voice data never leaves your device.</p>
 
         <h2>Full Access Permission</h2>
         <p>When you enable Sparkle's keyboard, iOS asks for "Full Access." This permission is required for the keyboard extension to communicate with the main Sparkle app for transcription. Despite the scary-sounding name, Sparkle:</p>
