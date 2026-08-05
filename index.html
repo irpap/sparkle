@@ -421,7 +421,7 @@
         <div class="features">
             <div class="feature">
                 <h3>Private by architecture</h3>
-                <p>Transcription runs on your iPhone using Whisper, OpenAI's open speech model. Your voice never leaves the device, because there is no server for it to go to. No accounts, no analytics.</p>
+                <p>Transcription runs on your iPhone, using OpenAI's open Whisper model or Apple's built-in speech model. Your voice never leaves the device, because there is no server for it to go to. No accounts, no analytics.</p>
             </div>
 
             <div class="feature">
@@ -441,12 +441,17 @@
 
             <div class="feature">
                 <h3>Works with VoiceOver</h3>
-                <p>Dictate with your screen reader on. VoiceOver keeps talking as you navigate, and echo cancellation keeps its speech out of your text: only your voice is transcribed. Tested end to end with the screen curtain on.</p>
+                <p>Dictate with your screen reader on. Audio coming out of your speaker gets filtered out of the recording: only your words get written. Tested end to end with the screen curtain on.</p>
             </div>
 
             <div class="feature">
-                <h3>Two models, your choice</h3>
-                <p>A fast English-only model at 147 MB, or the large multilingual one with 99 languages at 632 MB. Each downloads once and then works offline for good.</p>
+                <h3>Pick your engine</h3>
+                <p>On iOS 26 there's <strong>Instant</strong>, built on Apple's own speech model, with nothing to download. Or go <strong>Global</strong> with Whisper: 99 languages, one 632 MB download, then it works offline for good.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Types, too</h3>
+                <p>Sometimes you just need to type one word. A simple letters keyboard for app names and search terms, English only for now, and it doesn't autocorrect.</p>
             </div>
         </div>
 
@@ -475,8 +480,8 @@
                 </tr>
                 <tr>
                     <td>Complexity</td>
-                    <td>Multiple buttons</td>
-                    <td>One button</td>
+                    <td>Crowded toolbars</td>
+                    <td>One big button</td>
                 </tr>
                 <tr>
                     <td>Interruptions</td>
@@ -492,7 +497,7 @@
             <a href="privacy.html">Privacy Policy</a>
         </p>
         <p style="margin-top: 12px;">
-            Sparkle uses WhisperKit for on-device speech recognition.
+            Sparkle uses WhisperKit and Apple's Speech framework for on-device recognition.
         </p>
     </footer>
 </body>
