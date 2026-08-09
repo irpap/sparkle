@@ -241,7 +241,7 @@
             <li>Device identifiers</li>
         </ul>
         <h2>How Sparkle Works</h2>
-        <p>Sparkle uses on-device machine learning (WhisperKit) to transcribe your voice to text. All processing happens entirely on your iPhone. Your voice data never leaves your device.</p>
+        <p>Sparkle uses on-device machine learning (WhisperKit, or Apple's built-in speech recognition on iOS 26) to transcribe your voice to text. All processing happens entirely on your iPhone. Your voice data never leaves your device.</p>
 
         <h2>Full Access Permission</h2>
         <p>When you enable Sparkle's keyboard, iOS asks for "Full Access." This permission is required for the keyboard extension to communicate with the main Sparkle app for transcription. Despite the scary-sounding name, Sparkle:</p>
@@ -270,7 +270,7 @@
         <p>If you choose to email us a problem report from Sparkle's settings, it is sent by you, from your own mail app, and you can read every part of it before you send it. The attached diagnostic log records technical events and numbers, such as when a recording started and how long a transcription took. It never contains what you dictated, and no audio is ever attached. We use it only to debug the problem you reported.</p>
 
         <h2>Model Downloads</h2>
-        <p>Sparkle downloads its speech-recognition models once, from WhisperKit's model repository (hosted on Hugging Face). On a model's first load it also fetches a small tokenizer configuration file from the same service. These are ordinary file downloads: the request contains no user data, and nothing you dictate is ever transmitted. After that, transcription works fully offline.</p>
+        <p>Sparkle downloads its speech-recognition models once, from WhisperKit's model repository (hosted on Hugging Face). On a model's first load it also fetches a small tokenizer configuration file from the same service. These are ordinary file downloads: the request contains no user data, and nothing you dictate is ever transmitted. After that, transcription works fully offline. If you use Apple's built-in speech recognition, iOS may download language files for a new language directly from Apple. That request is made by iOS, not Sparkle, and it also contains nothing you dictated.</p>
 
         <h2>Children's Privacy</h2>
         <p>Sparkle does not collect personal information from any users, including those under the age of 16. Since we collect no data whatsoever, Sparkle is safe for users of all ages.</p>
