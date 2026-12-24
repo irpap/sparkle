@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8a456"/><stop offset=".62" stop-color="#ffecb6"/></linearGradient>
+    <pattern id="tiles" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="47" height="47" fill="#ffdf9e"/></pattern>
+    <path id="leaf" d="M0 0Q-22-68 0-98 17-52 0 0Z"/>
+  </defs>
+  <path fill="#f3c585" d="M0 0h600v360H0z"/>
+  <path fill="url(#tiles)" d="M0 0h600v241H0z"/>
+  <path fill="#ae6550" opacity=".34" d="M0 0h242L86 240H0zM252 0h22L127 240H99zM544 0h56v240H442z"/>
+  <!-- The bay beyond the kitchen window. -->
+  <g transform="translate(201)">
+    <path d="M0 0h323v215H0z" fill="#204853"/>
+    <path d="M9 0h305v198H9z" fill="url(#sky)"/>
+    <circle cx="221" cy="58" r="36" fill="#fff5c9"/>
+    <path d="m9 62 68 20 53 24 65-19 42 21 77-41v85H9Z" fill="#dda379"/>
+    <path d="m9 72 64 28 55 21 39-21 56 24 91-25v99H9Z" fill="#689697"/>
+    <path d="M9 123h305v75H9z" fill="#32808a"/>
+    <path d="M187 131h70l-59 3zm16 11 39-2 14 2zm-9 12h51l-35 3z" fill="#ffda91"/>
+    <g fill="#ffebba">
+      <path d="M9 119h30v-16h22v48h30v47H9zM101 134h46v64h-46zM242 154h36v-28h36v72h-72z"/>
+      <path d="M180 110v28h-15zM183 118v20h9z"/>
+    </g>
+    <path d="M97 134h53l-27-13zM269 126h45v-14h-24zM161 141h36l-9 4h-22z" fill="#ce5536"/>
+    <path d="M105 145h7v16h-7zm22 0h7v16h-7zm161-9h9v16h-9zM92 195c-17-40-7-91-1-112 6 11 19 64 1 112zm171 0c-13-41-7-86 1-102 6 23 14 82-1 102Z" fill="#174c51"/>
+    <path d="M0 184q136-45 314-20v34H0z" fill="#4a7156"/>
+    <path d="M126 0h11v200h-11zm181 0h8v200h-8zM9 0h5v200H9z" fill="#315458"/>
+    <path d="M9 1h3v197H9zm126 0h4v198h-4zM-12 198h347v9H-12Z" fill="#fff2c0"/>
+    <path d="M-12 207h347v11H-12Z" fill="#984e33"/>
+    <path d="M42 41q7-2 10 5 4-6 10-5m6-11q6-1 9 4 3-6 8-5" fill="none" stroke="#345354" stroke-width="2.4"/>
+  </g>
+  <!-- Pots and herbs. -->
+  <path d="M0 38h154v13H0z" fill="#7f452e"/><path d="M0 34h157v8H0z" fill="#ffdf92"/>
+  <path d="M32 0h52l-6 34H38Z" fill="#db5830"/>
+  <path d="M25 9q21 53 0 97M95 0q20 23 20 80" fill="none" stroke="#315953" stroke-width="3"/>
+  <path d="M28 52Q1 56 7 28q23 3 21 24m3-20Q49 4 63 13q-2 25-32 19m-4 42q6-21 25-18-1 20-25 18m0 14Q6 87 2 65q27 3 25 23m-3 10q5-22 26-14-6 17-26 14m82-75Q74 22 75 4q26-4 31 19m9 21q-9-24 23-26-1 20-23 26m-2 16q17-22 31-4-8 12-31 4m0 18q-20-10-19-24 24 0 19 24" fill="#285746"/>
+  <g transform="translate(512 151)">
+    <g fill="#194e45"><use href="#leaf"/><use href="#leaf" transform="rotate(53)"/><use href="#leaf" transform="rotate(-52)"/></g>
+    <g fill="#517342"><use href="#leaf" transform="rotate(-28) scale(.8)"/><use href="#leaf" transform="rotate(24) scale(.89)"/><use href="#leaf" transform="rotate(78) scale(.95)"/></g>
+    <path d="M-37-4h74l-10 89h-53z" fill="#bf5331"/><path d="M-30-4h39l-2 89h-33z" fill="#ed7940"/><path d="M-42-9h84V6h-84z" fill="#903f2e"/>
+  </g>
+  <path fill="#ffcd82" d="M0 237h600v123H0z"/>
+  <path fill="#ce7951" d="M0 237h600v6H0zM354 245h23l-62 115h-39zM0 245h89L9 360H0zM444 360l88-115h68v115z"/>
+  <path d="M110 252h189l-105 74H0v-13zm181 80 91-31h62l-22 31z" fill="#b95939"/>
+  <!-- Enamel kettle. -->
+  <ellipse cx="198" cy="288" rx="115" ry="15" fill="#673931"/>
+  <path d="M131 202C70 66 284 31 290 207" fill="none" stroke="#142f37" stroke-width="16"/>
+  <path d="M130 125Q158 67 229 94" fill="none" stroke="#355863" stroke-width="19" stroke-linecap="round"/>
+  <path d="m131 214-34-1q-25-3-31-30l-30 6q14 65 84 80" fill="#c74328"/>
+  <path d="m34 187 35-9 3 11-35 9z" fill="#203946"/>
+  <path d="M156 167q-85 72-36 116h160q49-43-36-116z" fill="#f15b2e"/>
+  <path d="M223 167q58 37 28 116h29q49-43-36-116Z" fill="#ba3926"/>
+  <path d="M112 261h178l-9 23H120Z" fill="#a63726"/>
+  <path d="M119 278h164v9H119z" fill="#153944"/>
+  <path d="M147 170q11-28 53-28t53 28Z" fill="#ff8340"/><path d="M147 168h107m-67-26v-6h23v6" stroke="#173643" stroke-width="7" stroke-linecap="round"/>
+  <path d="M161 191q-22 18-25 43" stroke="#ffcb7a" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M53 167c-25-29 28-37 13-65 26 33-14 40-13 65m22-9c-9-17 19-30 16-46 17 30-10 27-16 46" fill="#fff9dc" opacity=".82"/>
+  <!-- A single bar of reception. -->
+  <g transform="translate(337 132) rotate(6 53 93)">
+    <rect x="-7" y="2" width="109" height="196" rx="18" fill="#934a35"/>
+    <rect width="109" height="196" rx="18" fill="#102c36"/>
+    <rect x="6" y="6" width="97" height="184" rx="13" fill="#16434d"/>
+    <rect x="36" y="10" width="36" height="9" rx="5" fill="#0c2530"/>
+    <path d="M73 40v-4h5v4" fill="#fff4cc"/><path d="M80 40v-8h5v8m2 0V28h5v12m2 0V24h5v16" opacity=".27" fill="#dbf6ed"/>
+    <g fill="none" stroke="#3bdeec" stroke-width="3"><circle cx="55" cy="105" r="32" opacity=".26"/><circle cx="55" cy="105" r="26" opacity=".6"/><circle cx="55" cy="105" r="20"/></g>
+    <rect x="48" y="98" width="14" height="14" rx="3" fill="#40edfe"/>
+    <circle cx="21" cy="89" r="4" fill="#fc8888"/><circle cx="94" cy="120" r="4" fill="#ffbd4e"/>
+    <path d="M21 164v3m8-10v16m8-10v5m8-19v30m8-19v10m8-14v17m8-23v26m8-17v10m8-5v2" stroke="#47c7cb" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M0 342h229l-4 18H0Z" fill="#1c505b"/><path d="M0 350h218" stroke="#fdf2d1" stroke-width="3"/>
+  <ellipse cx="526" cy="320" rx="62" ry="10" fill="#884634"/>
+  <path d="M510 301q-16-26 8-43t52 8l12 2-1 16q-10 42-58 28l-9 1z" fill="#fea923"/>
+  <path d="M463 310q-7-27 21-40t54 12q14 7 7 21l-10 9q-23 25-58 6z" fill="#ffda48"/>
+  <path d="M493 276q-4-39-45-32 10 34 45 32m2-2q3-24 32-32-3 31-32 32" fill="#235440"/>
+  <path d="M466 349q67-29 134-28v39H469" fill="#e9753c"/>
+  <path filter="url(#grain)" opacity=".15" d="M0 0h600v360H0z"/>
+</svg>

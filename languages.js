@@ -115,7 +115,7 @@ const aliases = {
   zh: 'chinese putonghua 普通话 普通話 mandarin'
 };
 
-const finder = document.querySelector('.finder');
+const finder = document.querySelector('#languages');
 const input = document.querySelector('#search');
 const clear = document.querySelector('#clear');
 const choices = document.querySelector('#choices');
@@ -137,16 +137,14 @@ function languageName([code, english, native]) {
   return name;
 }
 
-function displayLanguage(language) {
-  const [code, english, native] = language;
-  const title = result.querySelector('h3');
-  title.replaceChildren(languageName(language));
-  if (native) title.append(' (' + english + ')');
-  result.querySelector('.nano').hidden = !nano.has(code);
-  result.querySelector('.ultra').hidden = !ultra.has(code);
+function displayLanguage([code, english]) {
+  const models = ['Whisper'];
+  if (nano.has(code)) models.push('Cohere Nano');
+  if (ultra.has(code)) models.push('Parakeet Ultra');
+  const list = new Intl.ListFormat('en', { type: 'disjunction' }).format(models);
+  result.textContent = `You can dictate offline in ${english} with ${list}.`;
   result.hidden = false;
-  const models = Array.from(result.querySelectorAll('li:not([hidden]) strong'), el => el.textContent);
-  announcement.textContent = english + '. Available offline with ' + models.join(', ') + '.';
+  announcement.textContent = result.textContent;
 }
 
 function search() {
@@ -217,6 +215,5 @@ clear.addEventListener('click', () => {
   search();
   input.focus();
 });
-result.tabIndex = -1;
 finder.hidden = false;
 search();

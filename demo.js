@@ -18,6 +18,8 @@ const order = ['ready', 'talk', 'ticket', 'return', 'done'];
 const phrase = document.querySelector('#phrase');
 const cue = document.querySelector('#cue');
 const letters = document.querySelector('#letters');
+const invitation = cue.textContent;
+const reassurance = phrase.textContent;
 let pauseTimer, insertTimer;
 
 function previewSpeech(line) {
@@ -105,13 +107,13 @@ function show(scene, { focus = false, partial = false } = {}) {
   else key.removeAttribute('aria-describedby');
   key.setAttribute('aria-label', active ? 'Stop and insert message' : 'Start demo dictation');
   document.querySelector('#message').textContent = done ? text : '';
-  cue.textContent = ready ? 'Demo. Your mic stays off.' :
+  cue.textContent = ready ? invitation :
     paused ? 'Pause to think' : returned ? 'Sample speech · Tap Stop to insert' :
     done ? 'Inserted in Messages' : 'Sample speech';
   if (scene === 'talk' || away || returned) {
     previewSpeech(away ? detail : returned ? end : start);
   } else {
-    phrase.textContent = ready ? 'Tap the mic, then check your ticket.' :
+    phrase.textContent = ready ? reassurance :
       done ? 'Tap the mic to run it again.' : start;
   }
 
@@ -157,7 +159,7 @@ key.addEventListener('click', event => {
 });
 letters.addEventListener('click', () => {
   clearTimeout(pauseTimer);
-  cue.textContent = 'Demo. Your mic stays off.';
+  cue.textContent = 'abc';
   phrase.textContent = 'In Sparkle, abc opens a simple English keyboard.';
   demoStatus.textContent = phrase.textContent;
 });
@@ -182,3 +184,27 @@ document.querySelector('.story').addEventListener('keydown', event => {
   const next = order[index + (event.key === 'ArrowRight' ? 1 : -1)];
   if (next) show(next, { focus: true });
 });
+
+// A separate illustrative interruption. Only the saved portion is available.
+const recovery = document.querySelector('.recovery');
+const recoverKey = document.querySelector('#recover');
+const fragment = document.querySelector('#saved-message');
+const saved = 'I’ve got the bread and the lemons. Can you pick up some coffee on your way home? And if you see the';
+const recoverLabel = recoverKey.querySelector('span');
+const recoverTitle = recoverLabel.textContent;
+recovery.hidden = false;
+recoverKey.addEventListener('click', () => {
+  const inserted = recovery.classList.toggle('restored');
+  fragment.textContent = inserted ? saved : '';
+  recoverLabel.textContent = inserted ? reset.textContent : recoverTitle;
+});
+
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const hint = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      recovery.classList.add('invite');
+      hint.disconnect();
+    }
+  }, { threshold: .8 });
+  hint.observe(recoverKey);
+}

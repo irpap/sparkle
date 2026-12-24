@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f4ef">
-  <meta name="description" content="Speak your whole thought. Switch apps while you dictate, then tap to put your words in the message. Sparkle works offline on your iPhone after setup.">
+  <meta name="description" content="Sparkle is an iPhone dictation keyboard that keeps listening while you pause to think or switch apps.">
   <meta name="referrer" content="no-referrer">
   <meta property="og:title" content="Sparkle · Voice keyboard for iPhone">
-  <meta property="og:description" content="Speak your whole thought. Dictate offline on your iPhone after setup.">
+  <meta property="og:description" content="Sparkle is an iPhone dictation keyboard that keeps listening while you pause to think or switch apps.">
   <meta property="og:image" content="https://getsparkle.app/sparkle.png">
   <meta property="og:type" content="website">
   <title>Sparkle · Voice keyboard for iPhone</title>
@@ -45,7 +45,7 @@
       <div class="story">
         <section class="intro">
           <h1>Speak your <br>whole thought.</h1>
-          <p>An offline iPhone voice keyboard that keeps listening while you read, switch apps and pause.</p>
+          <p>Sparkle is an iPhone dictation keyboard that keeps listening while you pause to think or switch apps.</p>
           <a class="store" href="https://apps.apple.com/app/id6757983456">
             <svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store
           </a>
@@ -100,9 +100,10 @@
             <div class="spoken">
               <div class="label">
                 <svg class="wave" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 8v2m4-5v8m4-11v14m4-10v6m4-8v10m4-8v6m4-4v2"/></svg>
-                <span id="cue">Demo. Your mic stays off.</span>
+                <span id="cue">Tap the mic to try it.</span>
               </div>
-              <p id="phrase">Tap the mic, then check your ticket.</p>
+              <svg class="point" aria-hidden="true" viewBox="0 0 42 60"><path d="M37 3Q40 41 6 55m4-15-5 16 17-1"/></svg>
+              <p id="phrase">The demo uses a sample message and leaves your microphone off.</p>
             </div>
             <div class="dock">
               <div class="keyboard">
@@ -123,139 +124,106 @@
               </div>
             </div>
             <div role="status" class="sr-only"></div>
-            <noscript>Switch apps to check a ticket while you dictate. Return to Messages and tap stop to insert the whole message.</noscript>
+
           </div>
         </section>
       </div>
     </div>
 
     <div class="guide" id="guide" tabindex="-1">
-      <section class="chapter">
-        <p class="margin">Keep the thought</p>
+      <section class="scene" id="kitchen">
+        <img src="kitchen.svg" width="600" height="360" alt="A kettle steams beside a phone with one bar of signal.">
         <div>
-          <h2>Look things up without starting over.</h2>
-          <p>Long replies rarely come out the same way twice. Tap once to record, then scroll, hide the keyboard or check another app. Pause when you need to think and pick right back up.</p>
-        </div>
-      </section>
-      <section class="chapter">
-        <p class="margin">While you talk</p>
-        <div>
-          <h2>Sparkle transcribes as you go.</h2>
-          <p>You don’t have to finish a long email before Sparkle gets to work. Sparkle turns speech into text and saves finished parts while you talk.</p>
-          <p>Tap Stop and Sparkle finishes the rest, then inserts your text in one piece. The wait depends on your phone, model and how much is left.</p>
-        </div>
-      </section>
-      <section class="chapter recovery">
-        <p class="margin">If something interrupts</p>
-        <div>
-          <h2>Recover what was saved.</h2>
-          <p>A call or Siri can cut a recording short. Return to your draft before you start another recording. If <strong>Recover</strong> appears above abc, tap it to insert the saved text. Unfinished words can be lost.</p>
-          <p>Sparkle keeps up to 20 entries in <strong>Transcription History</strong>. Tap an entry to copy the text.</p>
-          <svg class="mini" aria-hidden="true" viewBox="0 0 220 92">
-            <rect width="220" height="92" rx="18" fill="#171a1c"/>
-            <rect x="10" y="11" width="132" height="70" rx="17" fill="#113740" stroke="#38555c"/>
-            <g stroke="#25d0ee" stroke-linecap="round" fill="none" stroke-width="2.7">
-              <rect x="70" y="29" width="12" height="22" rx="6"/><path d="M65 45a11 11 0 0 0 22 0M76 56v6m-5 0h10"/>
-            </g>
-            <rect x="150" y="5" width="64" height="46" rx="11" fill="#453424" stroke="#94652c"/>
-            <path d="M175 22a7 7 0 1 0 1-6l-2 2m0-4v4h4m4-1v4l3 2" fill="none" stroke="#ffcb72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <text text-anchor="middle" x="182" y="43" fill="#ffcb72" font-size="11">Recover</text>
-            <text text-anchor="middle" x="182" y="76" fill="#91d3de" font-size="16">abc</text>
-          </svg>
+          <h2>One bar in the kitchen?</h2>
+          <p>You can lose that one too. Once you’ve set up Sparkle, dictation works offline on your iPhone.</p>
         </div>
       </section>
 
-      <section id="languages" aria-labelledby="finder-title">
-        <p class="margin">Languages</p>
-        <h2 id="finder-title">Will it work in my language?</h2>
-        <p>Search 100 offline languages by English or native name. During setup, Sparkle marks a model as <strong>Suggested</strong> for your language and phone.</p>
-        <div class="finder" hidden>
-          <label class="sr-only" for="search">Search supported offline languages</label>
+      <section class="scene" id="groceries">
+        <img src="groceries.svg" width="600" height="360" alt="A locked phone peeks out of a coat pocket between two bags of groceries.">
+        <div>
+          <h2>Hands full?</h2>
+          <p>Lock your screen, slip your phone into your pocket and keep talking.</p>
+        </div>
+      </section>
+
+      <section class="scene" id="armchair">
+        <img src="armchair.svg" width="600" height="360" alt="A cat naps in an armchair beside a clock and a cup of coffee.">
+        <div>
+          <h2>When a quick question takes fifteen minutes</h2>
+          <p>It’s fast. By the time you tap <strong>Stop</strong>, most of the work is already done.</p>
+        </div>
+      </section>
+
+      <section class="scene" id="call">
+        <img src="call.svg" width="600" height="360" alt="An incoming call lights up the phone on the desk.">
+        <div>
+          <h2>What if a call cuts you off?</h2>
+          <p>If you see <strong>Recover</strong> on the keyboard, tap it to insert the text Sparkle saved before the call.</p>
+          <div class="recovery" hidden>
+            <div class="paper">
+              <p class="fragment" id="saved-message" role="status" aria-atomic="true"></p>
+            </div>
+            <div class="keys">
+              <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
+                <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
+              </svg>
+              <button id="recover" aria-controls="saved-message">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/><path d="M12 7v5l3 2"/></svg>
+                <span>Recover</span>
+              </button>
+              <span class="abc" aria-hidden="true">abc</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="languages" aria-labelledby="finder-title" hidden>
+        <h2 id="finder-title">Can I dictate in my language?</h2>
+        <div class="finder">
+          <label class="sr-only" for="search">Search languages</label>
           <div class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg>
             <input id="search" type="search" placeholder="Search languages" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="choices result">
             <button type="button" id="clear" aria-label="Clear language search" hidden>×</button>
           </div>
           <div id="choices" role="group" aria-label="Languages"></div>
-          <div id="result" hidden>
-            <h3></h3>
-            <p>Supported offline after setup.</p>
-            <ul>
-              <li><strong>Whisper</strong> (632 MB) lets you pick a language or use Auto-detect.</li>
-              <li class="nano"><strong>Cohere Nano</strong> (455 MB) lets you pick a language or use Auto-detect. It can drop fillers and repeats, but may need more memory while you dictate.</li>
-              <li class="ultra"><strong>Parakeet Ultra</strong> (633 MB) is a low-memory option with Auto-detect only.</li>
-            </ul>
-            <p class="note">Quality varies by language. On supported iPhones with iOS 26 or later, check Sparkle for Apple Speech. A browser can’t check your device.</p>
-          </div>
-          <p id="missing" hidden>No match in our 100 downloadable languages. Try another spelling or check Apple Speech in Sparkle on iOS 26 or later.</p>
+          <p id="result" tabindex="-1" hidden></p>
+          <p id="missing" hidden>Try another spelling. On supported iPhones with iOS 26 or later, check Sparkle for additional languages available through Apple Speech.</p>
           <span class="sr-only" role="status"></span>
         </div>
-        <noscript>To check a language, open Sparkle Settings and tap the info button beside a model.</noscript>
-        <details id="models">
-          <summary>How to choose a model</summary>
-          <p>Start with the model marked Suggested. To try another, open Sparkle Settings and look under Model. Tap the info button beside a model to see its languages.</p>
-          <dl>
-            <dt>Apple Speech</dt>
-            <dd>For one chosen language on supported iPhones with iOS 26 or later. If your language is available, iOS may need to download the files.</dd>
-            <dt>Whisper · 632 MB</dt>
-            <dd>Covers 100 languages. Pick one language or use Auto-detect.</dd>
-            <dt>Cohere Nano · 455 MB</dt>
-            <dd>Pick one of 14 languages or use Auto-detect. Cohere Nano can drop fillers and repeats. It has a smaller download but can use more memory while running.</dd>
-            <dt>Parakeet Ultra · 633 MB</dt>
-            <dd>A low-memory option for 25 European languages. Auto-detect only.</dd>
-          </dl>
-        </details>
       </section>
 
-      <section class="care" aria-label="Using Sparkle">
-        <div>
-          <h2>Gestures and VoiceOver</h2>
-          <p>Swipe left to delete words or right for a new line. Tap abc for a small English keyboard without autocorrect.</p>
-          <p>With VoiceOver on, echo cancellation helps filter out screen reader speech. Some words can still get through. VoiceOver actions include <strong>Delete last word</strong> and <strong>Insert new line</strong>.</p>
-          <div class="gestures" aria-hidden="true">
-            <span>← Delete words</span><span>New line →</span><span>abc</span>
-          </div>
-        </div>
-        <div>
-          <h2>Private on your phone</h2>
-          <p>Once your files are ready, dictation runs offline on your iPhone. Sparkle has no accounts, analytics or ads.</p>
-          <p>Full Access lets the keyboard and the Sparkle app work together on your phone.</p>
-          <a href="privacy.html">Read the Privacy Policy</a>
-        </div>
-      </section>
-
-      <section class="questions">
-        <h2>Good to know</h2>
+      <div class="questions">
         <details>
-          <summary>How do I start dictating?</summary>
-          <p>Choose Sparkle with the globe key. If Sparkle is off, tap the power key to open the app and start recording. Then switch back to your message.</p>
-          <p>When Sparkle is Ready, tap the mic to start right away. Tap Stop in the field where you want the text.</p>
+          <summary>Can I use Sparkle with VoiceOver?</summary>
+          <p>Yes. You can listen to VoiceOver while you dictate. Sparkle helps filter the screen reader’s voice out of your text.</p>
         </details>
         <details>
-          <summary>Why does Sparkle need Full Access and the microphone?</summary>
-          <p>The app uses your mic to hear you. Full Access lets the keyboard tell the app when to start and stop, and receive the text. Sparkle doesn’t log keystrokes or upload your speech.</p>
-          <p>The mic stays active while Sparkle is Ready, even between dictations. Tap Turn Off in Sparkle or wait 10 idle minutes. The idle timer doesn’t end a recording.</p>
+          <summary>Why does the Sparkle app open when I start?</summary>
+          <p>The app handles recording so you can keep talking even when the keyboard disappears. Once recording starts, switch back to your message.</p>
         </details>
         <details>
-          <summary>Where does Sparkle work? Can I lock my phone?</summary>
-          <p>Sparkle requires an iPhone with iOS 17.6 or later. You can dictate in fields that accept third-party keyboards.</p>
-          <p>Sparkle is designed to keep recording when your screen locks. Unlock your phone and return to your draft to tap Stop.</p>
+          <summary>Why does the microphone stay on?</summary>
+          <p>While Sparkle is Ready, the microphone stays on so you can start another dictation with one tap. Tap Turn Off in Sparkle or let it turn off after ten minutes of inactivity.</p>
         </details>
-      </section>
-
-      <section class="closing">
-        <h2>Try Sparkle on iPhone.</h2>
+        <details>
+          <summary>Why does Sparkle need Full Access?</summary>
+          <p>Full Access lets the keyboard start and stop recording in the Sparkle app and receive your text. Sparkle doesn’t upload your speech or log your keystrokes.</p>
+        </details>
+        <a href="privacy.html">Read the Privacy Policy</a>
+      </div>
+      <div class="closing">
         <a class="store" href="https://apps.apple.com/app/id6757983456">
           <svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store
         </a>
         <p>iPhone · iOS 17.6 or later</p>
-      </section>
+      </div>
     </div>
   </main>
   <footer>
     <p>Sparkle App, Greece, EU</p>
     <a href="mailto:hello@getsparkle.app">hello@getsparkle.app</a>
-    <a href="privacy.html">Privacy Policy</a>
   </footer>
 </body>
 </html>

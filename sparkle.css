@@ -300,7 +300,7 @@ footer p { width: 100% }
   nav [aria-current] { text-decoration: underline }
   .draft::after { background: CanvasText }
   #choices button[aria-pressed="true"] { text-decoration: underline }
-  .mini { forced-color-adjust: none }
+  #recover { border: 2px solid ButtonText }
 }
 @media (scripting: none) { .spoken, .dock, .tools { display: none } noscript { padding: 20px } }
 
@@ -384,10 +384,80 @@ footer p { width: 100% }
   margin-bottom: 16px;
 }
 .guide p + p, .privacy p + p { margin-top: 12px }
-.guide strong, .guide dt, .guide a:not(.store), .privacy main a { font-weight: 570; color: var(--ink) }
-.chapter { border-top: 1px solid var(--line); padding-block: 36px }
-.margin { color: #565650; font-size: .9rem; font-weight: 550; letter-spacing: -.012em; margin-bottom: 12px }
-.mini { display: block; margin-top: 20px; width: min(100%, 220px); font-family: var(--mono); font-weight: 600 }
+.guide strong, .guide a:not(.store), .privacy main a { font-weight: 570; color: var(--ink) }
+/* Keep each vignette and its caption together. */
+.scene { display: grid; align-items: center; gap: 23px; margin: 0 auto var(--space); max-width: 550px }
+.scene > img { display: block; width: 100%; height: auto; border-radius: 21px }
+.scene h2 { margin-bottom: 12px }
+.scene p { text-wrap: pretty }
+.scene > div { min-width: 0 }
+.recovery { margin-top: 20px; max-width: 410px; border-radius: 19px; box-shadow: 0 4px 14px #43210b12 }
+.paper {
+  background: white;
+  padding: 14px 16px;
+  min-height: 7em;
+  border-radius: 19px 19px 0 0;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.36;
+}
+.fragment::after {
+  content: "";
+  display: inline-block;
+  vertical-align: text-bottom;
+  height: 1.25em;
+  width: 2px;
+  background: #007489;
+}
+.keys {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(80px, 1.25fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 8px;
+  border-radius: 0 0 19px 19px;
+  background: #171a1c;
+}
+.keys svg { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.idle {
+  grid-area: 1 / 2 / 3;
+  width: 100%;
+  height: 64px;
+  padding-block: 14px;
+  border-radius: 16px;
+  background: #113740;
+  border: 1px solid #38555c;
+  color: var(--cyan);
+  stroke-width: 3;
+}
+#recover {
+  grid-area: 1 / 3;
+  display: grid;
+  justify-items: center;
+  background: #453424;
+  color: #ffcb72;
+  border: 1px solid #bd8247;
+  border-radius: 12px;
+  min-height: 48px;
+  font: 640 .85rem/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -.015em;
+  padding: 5px;
+}
+#recover svg { width: 20px; height: 20px; stroke-width: 1.9 }
+#recover:focus-visible { outline-color: #ffcb72 }
+#recover:hover { background: #694420; color: #ffdf9a }
+#recover:active { background: #815329 }
+.restored #recover { background: #32363a; color: white; border-color: #696c70 }
+.restored #recover path { display: none }
+.abc { grid-area: 2 / 3; color: #91d3de; font-size: .96rem; font-weight: 580; line-height: 1.35; text-align: center }
+@media (prefers-reduced-motion: no-preference) {
+  .restored .fragment { animation: insert .22s ease-out }
+  .recovery.invite:not(.restored) #recover { animation: recover-halo 1.6s ease-out 2 }
+  @keyframes recover-halo { from { box-shadow: 0 0 0 0 #ffbc52a1 } to { box-shadow: 0 0 0 7px #ffbc5200 } }
+}
 #languages {
   margin: 20px -8px var(--space);
   background: var(--mat);
@@ -395,9 +465,8 @@ footer p { width: 100% }
   padding: 32px 18px 10px;
   scroll-margin-top: 14px;
 }
-#languages > p:not(.margin) { max-width: 58ch }
-#languages .margin { margin-bottom: 10px }
-.finder { margin-block: 25px }
+#languages h2 { margin-bottom: 24px }
+.finder { margin-bottom: 22px }
 .search {
   display: flex;
   align-items: center;
@@ -439,10 +508,6 @@ input::-webkit-search-cancel-button { display: none }
 }
 #choices button[aria-pressed="true"], #choices button:hover, #clear:hover { background: var(--ink); color: white }
 #result, #missing { padding: 22px 18px; background: white; border-radius: 16px; margin-top: 16px; font-size: 1rem }
-#result h3 { font-size: 1.35rem; letter-spacing: -.02em; margin: 0 0 3px; color: var(--ink) }
-#result ul { padding-inline-start: 1.2em; margin-block: 16px }
-#result li + li { margin-top: 10px }
-.note { border-top: 1px solid var(--line); padding-top: 16px; font-size: .94rem }
 details { border-top: 1px solid var(--line) }
 summary {
   color: var(--ink);
@@ -471,29 +536,12 @@ summary::after {
 details[open] summary::after { transform: translateY(2px) rotate(225deg) }
 summary:hover { color: #006775 }
 details[open] { padding-bottom: 22px }
-#models { border-color: #c6c0b6 }
-#languages:has(details[open]) { padding-bottom: 32px }
-#models[open] { padding-bottom: 0 }
-#models dt { margin-top: 18px }
-#models dd { margin-top: 3px }
-.gestures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 20px;
-  color: #404448;
-  font: .81rem/1.35 var(--mono);
-}
-.gestures span { background: var(--mat); padding: 6px 10px; border-radius: 9px }
-.care h2, .privacy h2 { font-size: clamp(1.42rem, 2.3vw, 1.7rem); letter-spacing: -.03em }
-.care > div + div { margin-top: 36px }
-.care a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px }
-.questions { margin: var(--space) auto 0; max-width: 680px }
-.questions h2 { margin-bottom: 28px }
-.questions details:last-child { border-bottom: 1px solid var(--line) }
+.privacy h2 { font-size: clamp(1.42rem, 2.3vw, 1.7rem); letter-spacing: -.03em }
+.questions { margin: 0 auto; max-width: 680px }
+.questions details:last-of-type { border-bottom: 1px solid var(--line) }
+.questions > a { display: inline-flex; min-height: 44px; margin-top: 14px; align-items: center }
 .closing { text-align: center; padding-block: var(--space) }
-.closing h2 { font-size: clamp(2rem,4vw,3rem) }
-.closing .store { margin: 26px auto 12px; padding: 12px 23px; font-size: 1rem }
+.closing .store { margin: 0 auto 12px; padding: 12px 23px; font-size: 1rem }
 .closing p { font-size: .92rem }
 .privacy .brand { min-height: 44px; text-decoration: none }
 .privacy header { max-width: 1120px; margin-inline: auto }
@@ -503,15 +551,53 @@ details[open] { padding-bottom: 22px }
 .privacy h2 { margin: 36px 0 10px }
 @media (min-width: 700px) {
   .guide { --space: 64px; padding-top: 58px; font-size: 1.125rem }
-  .chapter { display: grid; grid-template-columns: 30% 70%; padding-block: 50px }
-  .chapter .margin { padding-top: 7px; padding-right: 20px }
-  #languages { padding: 52px clamp(36px, 8vw, 116px) 25px; margin: 38px 0 var(--space) }
+  .scene { max-width: none; grid-template-columns: 51% 42%; gap: 7%; margin-bottom: 76px }
+  .scene:nth-of-type(even) { grid-template-columns: 42% 51% }
+  .scene:nth-of-type(even) > img { grid-area: 1 / 2 }
+  .scene > img { border-radius: 26px }
+  .scene h2 { margin-bottom: 16px }
+  .guide { max-width: 1020px }
+  #call { align-items: center }
+  #languages { padding: 46px clamp(36px, 8vw, 116px) 20px; margin: 38px 0 var(--space) }
   #result { padding: 26px 30px }
-  .care { display: grid; grid-template-columns: 1fr 1fr; gap: 0 }
-  .care > div:first-child { padding-right: 10% }
-  .care > div + div { margin-top: 0; border-left: 1px solid var(--line); padding-left: 10% }
   summary { min-height: 68px }
 }
 @media (min-width: 900px) {
   .guide { padding-inline: 0 }
+}
+
+/* The first invitation is part of the demo and leaves with the first tap. */
+.point { display: none }
+[data-scene="ready"] .spoken { position: relative; padding-right: 54px }
+[data-scene="ready"] .point {
+  display: block;
+  position: absolute;
+  bottom: 8px;
+  right: 7%;
+  width: 32px;
+  stroke: #006f78;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-scene="ready"] .label { font-size: 1rem; color: var(--ink); letter-spacing: -.014em }
+[data-scene="ready"] #phrase { font: .9rem/1.34 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: -.006em }
+[data-scene="ready"] #key { border-color: #25d0ee9c }
+@media (max-width: 699px) {
+  .questions, #languages { max-width: 550px; margin-inline: auto }
+}
+@media (max-width: 899px) and (max-height: 799px) {
+  [data-scene="ready"] .spoken { padding-block: 9px }
+}
+@media (max-width: 350px) {
+  [data-scene="ready"] .spoken { padding-right: 42px }
+  [data-scene="ready"] .point { right: 4%; width: 26px }
+}
+@media (max-width: 899px) and (min-height: 800px) and (max-height: 865px) {
+  .draft { min-height: clamp(78px, 100dvh - 729px, 124px) }
+}
+@media (max-width: 899px) and (max-height: 680px) {
+  .intro { padding-bottom: 8px }
+  .thread { padding-top: 5px; gap: 6px }
 }
