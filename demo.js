@@ -6,8 +6,8 @@ const key = document.querySelector('#key');
 const check = document.querySelector('#check');
 const back = document.querySelector('#back');
 const reset = stage.querySelector('.reset');
-const steps = document.querySelector('nav');
-const status = stage.querySelector('[role=status]');
+const steps = document.querySelector('.intro nav');
+const demoStatus = stage.querySelector('[role=status]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 const start = 'Hey Maya, I’m taking the early train on Saturday so we have the whole afternoon.';
@@ -15,7 +15,30 @@ const detail = 'Train 408 gets in at 10:42 on track 6.';
 const end = 'Meet me by the north doors if you can, and I’ll bring coffee.';
 const whole = [start, detail, end].join(' ');
 const order = ['ready', 'talk', 'ticket', 'return', 'done'];
-let pauseTimer;
+const phrase = document.querySelector('#phrase');
+const cue = document.querySelector('#cue');
+const letters = document.querySelector('#letters');
+let pauseTimer, insertTimer;
+
+function previewSpeech(line) {
+  phrase.replaceChildren();
+  const split = line.indexOf(' ', Math.floor(line.length / 2));
+  phrase.append(line.slice(0, split));
+  const tail = document.createElement('span');
+  tail.textContent = line.slice(split);
+  phrase.append(tail);
+}
+
+function stopDemo(focus) {
+  const partial = stage.dataset.scene !== 'return';
+  const insert = () => show('done', { focus, partial });
+  if (reduced.matches) return insert();
+  clearTimeout(pauseTimer);
+  stage.dataset.finishing = '';
+  check.disabled = true;
+  key.setAttribute('aria-disabled', 'true');
+  insertTimer = setTimeout(insert, 350);
+}
 
 // Fixed coordinates keep the constellation still when motion is reduced.
 const colors = ['#ff6b8b', '#ffd166', '#b388ff', '#5bffb0'];
@@ -36,15 +59,18 @@ const lights = document.querySelector('#lights');
 
 function switchApps(away) {
   const panel = away ? pass : messages;
-  panel.hidden = false;
-  const timing = { duration: reduced.matches ? 120 : 280, easing: 'cubic-bezier(.22,1,.36,1)' };
-  const slide = reduced.matches ? {} : { transform: 'translateX(' + (away ? 16 : -16) + 'px)' };
-  panel.animate([{ opacity: 0, ...slide }, { opacity: 1 }], timing);
   dock.getAnimations().forEach(animation => animation.cancel());
-  dock.hidden = false;
   dock.inert = away;
   dock.classList.toggle('leaving', away);
-  const motion = reduced.matches ? {} : { transform: 'translateY(100%)' };
+  if (reduced.matches) {
+    dock.hidden = away;
+    return;
+  }
+  const timing = { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' };
+  const slide = { transform: 'translateX(' + (away ? 16 : -16) + 'px)' };
+  panel.animate([{ opacity: 0, ...slide }, { opacity: 1 }], timing);
+  dock.hidden = false;
+  const motion = { transform: 'translateY(100%)' };
   const transition = dock.animate([{ opacity: 1 }, { opacity: 0, ...motion }],
     { ...timing, direction: away ? 'normal' : 'reverse', fill: 'forwards' });
   transition.onfinish = () => {
@@ -55,6 +81,9 @@ function switchApps(away) {
 
 function show(scene, { focus = false, partial = false } = {}) {
   clearTimeout(pauseTimer);
+  clearTimeout(insertTimer);
+  delete stage.dataset.finishing;
+  key.removeAttribute('aria-disabled');
   const previous = stage.dataset.scene;
   const away = scene === 'ticket';
   const done = scene === 'done';
@@ -74,13 +103,17 @@ function show(scene, { focus = false, partial = false } = {}) {
   key.setAttribute('aria-pressed', String(active));
   if (ready) key.setAttribute('aria-describedby', 'cue phrase');
   else key.removeAttribute('aria-describedby');
-  key.setAttribute('aria-label', active ? 'Stop and insert message' : 'Start illustrative dictation');
+  key.setAttribute('aria-label', active ? 'Stop and insert message' : 'Start demo dictation');
   document.querySelector('#message').textContent = done ? text : '';
-  document.querySelector('#cue').textContent = ready ? 'Demo · Your mic stays off' :
-    paused ? 'Pause to think' : returned ? 'Spoken · Tap stop to insert' :
-    done ? 'Inserted in Messages' : 'Spoken (illustrative)';
-  document.querySelector('#phrase').textContent = ready ? 'Tap the mic, then check your ticket.' :
-    done ? 'Tap the mic to try again.' : away ? detail : returned ? end : start;
+  cue.textContent = ready ? 'Demo. Your mic stays off.' :
+    paused ? 'Pause to think' : returned ? 'Sample speech · Tap Stop to insert' :
+    done ? 'Inserted in Messages' : 'Sample speech';
+  if (scene === 'talk' || away || returned) {
+    previewSpeech(away ? detail : returned ? end : start);
+  } else {
+    phrase.textContent = ready ? 'Tap the mic, then check your ticket.' :
+      done ? 'Tap the mic to run it again.' : start;
+  }
 
   const current = paused || returned ? 'talk' : scene;
   for (const step of steps.children) {
@@ -88,7 +121,7 @@ function show(scene, { focus = false, partial = false } = {}) {
     else step.removeAttribute('aria-current');
   }
 
-  status.textContent = ready ? 'Demo reset. Ready to dictate.' :
+  demoStatus.textContent = ready ? 'Demo reset. Ready to dictate.' :
     done ? 'Inserted in Messages. ' + text :
     away ? 'Still recording in the ticket app. ' + detail :
     returned ? 'Back in Messages. ' + end + ' Tap stop to insert the message.' :
@@ -118,11 +151,15 @@ function show(scene, { focus = false, partial = false } = {}) {
 key.disabled = false;
 steps.hidden = false;
 key.addEventListener('click', event => {
-  const stopping = key.getAttribute('aria-pressed') === 'true';
-  show(stopping ? 'done' : 'talk', {
-    focus: event.detail === 0,
-    partial: stopping && stage.dataset.scene !== 'return'
-  });
+  if (stage.hasAttribute('data-finishing')) return;
+  if (key.getAttribute('aria-pressed') === 'true') stopDemo(event.detail === 0);
+  else show('talk', { focus: event.detail === 0 });
+});
+letters.addEventListener('click', () => {
+  clearTimeout(pauseTimer);
+  cue.textContent = 'Demo. Your mic stays off.';
+  phrase.textContent = 'In Sparkle, abc opens a simple English keyboard.';
+  demoStatus.textContent = phrase.textContent;
 });
 check.addEventListener('click', () => show('ticket', { focus: true }));
 back.addEventListener('click', () => show('return', { focus: true }));
