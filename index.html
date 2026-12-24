@@ -110,14 +110,11 @@
                   <svg class="mic" aria-hidden="true" viewBox="0 0 36 42">
                     <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
                   </svg>
-                  <svg class="orbit" aria-hidden="true" viewBox="0 0 282 70">
-                    <defs><filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
-                    <use href="#lights" filter="url(#glow)"/>
-                    <g id="lights"></g>
-                    <g class="rings" opacity=".8" filter="url(#glow)"><circle cx="141" cy="35" r="26" stroke-width="8"/></g>
-                    <g class="rings"><circle cx="141" cy="35" r="28" opacity=".46"/><circle cx="141" cy="35" r="25" opacity=".72"/><circle cx="141" cy="35" r="22"/></g>
-                    <rect x="132" y="26" width="18" height="18" rx="4" fill="currentColor"/>
-                  </svg>
+                  <span class="orbit" aria-hidden="true">
+                    <span class="halo"></span>
+                    <span class="rim"></span>
+                    <span class="stop-ring"></span>
+                  </span>
                 </button>
                 <button id="letters" aria-label="What does abc do?">abc</button>
               </div>

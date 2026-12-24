@@ -177,12 +177,11 @@ h1 { font-size: 1.94rem; font-weight: 650; line-height: 1.06; letter-spacing: -.
 #key:focus-visible { outline-color: var(--cyan) }
 #key:hover { border-color: #25d0ee9c }
 #key:active { background: #1a535c }
-#key[aria-pressed="true"] { background: #12444e }
+#key[aria-pressed="true"] { background: #294a50; color: #41e8ff }
 .mic, .orbit { position: absolute; height: 100%; width: 100%; pointer-events: none }
 .mic { height: 54%; stroke-width: 3.2 }
 .orbit, [aria-pressed="true"] .mic { opacity: 0 }
 [aria-pressed="true"] .orbit { opacity: 1 }
-.rings { fill: none; stroke: currentColor; stroke-width: 1.8; transform-origin: center }
 
 footer { color: var(--muted); padding-inline: var(--pad); line-height: 1.5; border-top: 1px solid var(--line) }
 footer { flex-wrap: wrap; gap: 8px 22px; font-size: .85rem; padding-block: 16px calc(22px + env(safe-area-inset-bottom)) }
@@ -284,16 +283,11 @@ footer p { width: 100% }
   .mic, .orbit { transition: opacity .18s, transform .18s }
   .orbit, [aria-pressed="true"] .mic { transform: scale(.74) }
   [aria-pressed="true"] .orbit { transform: scale(1) }
-  [aria-pressed="true"] .rings { animation: pulse 1.2s ease-in-out 4 }
-  [aria-pressed="true"] circle.light { animation: drift 1.4s ease-in-out 3 alternate; animation-delay: var(--delay) }
-  [data-scene="pause"] .orbit * { animation-play-state: paused }
-  [data-scene="pause"] #lights { opacity: .63 }
   [data-scene="pause"] #check { box-shadow: 0 0 0 3px #25d0ee8a }
   [data-scene="talk"] .draft::after, [data-scene="return"] .draft::after { animation: blink 1s steps(2) 4 }
   [data-scene="done"] .draft { animation: insert .18s ease-out }
   @keyframes insert { from { opacity: .3; transform: translateY(4px); border-color: var(--cyan) } }
   @keyframes pulse { 0%, 45%, 100% { transform: scale(.96) } 26%, 75% { transform: scale(1.055) } }
-  @keyframes drift { from { transform: translate(-8px, -4px); opacity: .6 } to { transform: translate(10px, 8px); opacity: 1 } }
   @keyframes blink { 50% { opacity: 0 } }
 }
 @media (forced-colors: active) {
@@ -455,7 +449,7 @@ footer p { width: 100% }
   background: #294a50;
   box-shadow: inset 0 0 0 1px #ffffff20;
 }
-.signal-key > * {
+.orbit > *, .signal-key > * {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -463,7 +457,7 @@ footer p { width: 100% }
   aspect-ratio: 1;
   border-radius: 50%;
 }
-.signal-key i {
+.orbit i, .signal-key i {
   background: radial-gradient(closest-side, white, currentColor 33%, transparent);
 }
 .halo {

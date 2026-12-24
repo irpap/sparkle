@@ -42,22 +42,14 @@ function stopDemo(focus) {
   insertTimer = setTimeout(insert, 350);
 }
 
-// Fixed coordinates keep the constellation still when motion is reduced.
-const colors = ['#ff6b8b', '#ffd166', '#b388ff', '#5bffb0'];
-const lights = document.querySelector('#lights');
-[[42, 44], [59, 18], [79, 56], [88, 30], [109, 12], [199, 34], [225, 15],
- [164, 64], [238, 48], [177, 14], [21, 21], [98, 50], [261, 29], [211, 57]]
-  .forEach(([x, y], i) => {
-    const light = document.createElementNS(lights.namespaceURI, 'circle');
-    light.setAttribute('class', 'light');
-    light.setAttribute('cx', x);
-    light.setAttribute('cy', y);
-    light.setAttribute('r', 1.9 + (i % 3) * .85);
-    light.style.color = colors[i % 4];
-    light.setAttribute('fill', 'currentColor');
-    light.style.setProperty('--delay', (-i * .23) + 's');
-    lights.append(light);
-  });
+const drawTrain = makeOrbit(key.querySelector('.orbit'));
+const runTrain = orbitClock(key, dt => drawTrain(dt, false, stage.dataset.scene === 'pause'));
+
+function syncTrain() {
+  const active = key.getAttribute('aria-pressed') === 'true' && stage.dataset.scene !== 'ticket';
+  if (active) drawTrain(0, reduced.matches, stage.dataset.scene === 'pause');
+  runTrain(active && !reduced.matches);
+}
 
 function switchApps(away) {
   const panel = away ? pass : messages;
@@ -103,6 +95,7 @@ function show(scene, { focus = false, partial = false } = {}) {
   check.disabled = ready;
   check.hidden = done || returned;
   key.setAttribute('aria-pressed', String(active));
+  syncTrain();
   if (ready) key.setAttribute('aria-describedby', 'cue phrase');
   else key.removeAttribute('aria-describedby');
   key.setAttribute('aria-label', active ? 'Stop and insert message' : 'Start demo dictation');
@@ -169,7 +162,10 @@ reset.addEventListener('click', () => show('ready', { focus: true }));
 for (const step of steps.children) {
   step.addEventListener('click', () => show(step.dataset.step));
 }
-reduced.addEventListener('change', () => clearTimeout(pauseTimer));
+reduced.addEventListener('change', () => {
+  clearTimeout(pauseTimer);
+  syncTrain();
+});
 
 document.querySelector('.story').addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -189,7 +185,7 @@ document.querySelector('.story').addEventListener('keydown', event => {
 const recovery = document.querySelector('.recovery');
 const recoverKey = document.querySelector('#recover');
 const fragment = document.querySelector('#saved-message');
-const saved = 'I’ve got the bread and the lemons. Can you pick up some coffee on your way home? And if you see the';
+const saved = 'I’ve got the cake and Maya’s getting flowers. Don’t forget the speaker, and if you have the';
 const recoverLabel = recoverKey.querySelector('span');
 const recoverTitle = recoverLabel.textContent;
 recovery.hidden = false;
@@ -333,17 +329,32 @@ function makeOrbit(surface) {
     return jewel.style;
   });
   let energy = .1, swell = .1, pitch = 0, travel = 0;
+  let time = 0, speech = 0, quiet = 0, rest = 0;
   const clamp = n => Math.max(0, Math.min(1, n));
 
-  return (time, dt, still) => {
-    const syllable = Math.sin(time * 10 + Math.sin(time * 4.7));
-    const voice = clamp(.68 + .46 * Math.sin(time * 2.4) + .28 * Math.sin(time * 5.3));
-    const level = .1 + voice * (.18 + .52 * syllable * syllable);
-    const targetPitch = .34 * Math.sin(time * 2.7) + .1 * Math.sin(time * 5);
+  return (dt, still, thinking = false) => {
+    // Two phrases with short breaths. The first signal drop is mid-phrase.
+    speech = thinking ? 0 : (speech + dt) % 10.2;
+    const silent = thinking || (speech >= 4.4 && speech < 5.5) || speech >= 8.9;
+    quiet = silent ? quiet + dt : 0;
+    const syllable = Math.sin(speech * 10 + Math.sin(speech * 4.7));
+    const voice = silent ? 0 : clamp(.68 + .46 * Math.sin(speech * 2.4) + .28 * Math.sin(speech * 5.3));
+    const level = .1 + voice * (.06 + .18 * syllable * syllable);
     energy += (level - energy) * (1 - Math.exp(-dt / (level > energy ? .048 : .18)));
     swell += (energy - swell) * (1 - Math.exp(-dt / .28));
-    pitch += (targetPitch - pitch) * (1 - Math.exp(-dt / .22));
-    travel += dt * (.46 + 2.45 * swell);
+    if (!silent) {
+      const targetPitch = .34 * Math.sin(speech * 2.7) + .1 * Math.sin(speech * 5);
+      pitch += (targetPitch - pitch) * (1 - Math.exp(-dt / .22));
+    }
+
+    // RecordingMotion eases into a quiet drift after two seconds of silence.
+    const x = clamp((quiet - 2) / 3);
+    const target = x * x * x * (10 + x * (-15 + x * 6));
+    const prior = rest;
+    rest = target >= rest ? target : target + (rest - target) * Math.exp(-dt / .14);
+    const motionTime = dt * (1 - .74 * (prior + rest) / 2);
+    time += motionTime;
+    travel += motionTime * (.46 + 2.45 * swell);
 
     const diameter = still ? 52 : 49 + Math.min(12, 14 * energy);
     halo.style.width = (diameter + 10) / 282 * 100 + '%';
@@ -359,7 +370,7 @@ function makeOrbit(surface) {
       const y = Math.sin(phase) * (25 + energy * 31 + 9 * Math.sin(k + travel));
       const edge = clamp((39 - Math.abs(y)) / 12);
       const opacity = clamp((Math.hypot(x, y) - 21) / 7) * edge;
-      style.opacity = still ? 0 : opacity * (.45 + .55 * depth);
+      style.opacity = still ? 0 : opacity * (.45 + .55 * depth) * (1 - .18 * rest);
       if (still || !opacity) return;
       style.left = (50 + x / 282 * 100) + '%';
       style.top = (50 + y / 70 * 100) + '%';
@@ -370,16 +381,54 @@ function makeOrbit(surface) {
   };
 }
 
+// Stop scheduling frames for a hidden tab, an offscreen demo or the ticket detour.
+function orbitClock(element, update) {
+  let visible = !('IntersectionObserver' in window);
+  let enabled = false, previous, frame;
+
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    const delta = now - previous;
+    if (delta < 32) return;
+    previous = now;
+    update(Math.min(delta / 1000, .08), delta / 1000);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (visible && enabled && !document.hidden) {
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener('visibilitychange', sync);
+  if (!visible) {
+    const visibility = new IntersectionObserver(entries => {
+      const { intersectionRatio } = entries[entries.length - 1];
+      if (intersectionRatio >= .45) visible = true;
+      else if (intersectionRatio === 0) visible = false;
+      sync();
+    }, { threshold: [0, .45] });
+    visibility.observe(element);
+  }
+  return value => {
+    enabled = value;
+    sync();
+  };
+}
+
 function setupOfflineDemo(moment) {
   const draw = makeOrbit(moment.querySelector('.signal-key'));
   const clock = moment.querySelector('.elapsed');
   const network = moment.querySelector('.network');
   const bars = moment.querySelectorAll('.bars rect');
   const control = moment.querySelector('.motion-control');
-  let visible = false, paused = false;
-  let frame, previous, elapsed = 0, count = -1;
+  let paused = false, elapsed = 0, count = -1;
+  const run = orbitClock(moment, render);
 
-  function render(dt) {
+  function render(dt, seconds) {
+    elapsed += seconds;
     const next = Math.max(0, 3 - Math.floor(elapsed / .6));
     if (count !== next) {
       count = next;
@@ -387,24 +436,11 @@ function setupOfflineDemo(moment) {
       bars.forEach((bar, i) => bar.classList.toggle('lit', i < count));
     }
     setElapsed(clock, 20 + Math.floor(elapsed));
-    draw(elapsed, dt, paused && reduced.matches);
-  }
-
-  function tick(now) {
-    frame = requestAnimationFrame(tick);
-    const delta = now - previous;
-    if (delta < 32) return;
-    previous = now;
-    elapsed += delta / 1000;
-    render(Math.min(delta / 1000, .08));
+    draw(dt, paused && reduced.matches);
   }
 
   function sync() {
-    cancelAnimationFrame(frame);
-    if (visible && !paused && !document.hidden) {
-      previous = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
+    run(!paused);
     control.classList.toggle('paused', paused);
     control.setAttribute('aria-label', paused ? 'Play offline demo' : 'Pause offline demo');
   }
@@ -412,7 +448,7 @@ function setupOfflineDemo(moment) {
   function applyPreference() {
     paused = reduced.matches;
     elapsed = paused ? 4 : 0;
-    render(0);
+    render(0, 0);
     sync();
   }
 
@@ -421,19 +457,7 @@ function setupOfflineDemo(moment) {
     paused = !paused;
     sync();
   });
-  document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', applyPreference);
-  if ('IntersectionObserver' in window) {
-    const visibility = new IntersectionObserver(entries => {
-      const { intersectionRatio } = entries[entries.length - 1];
-      if (intersectionRatio >= .45) visible = true;
-      else if (intersectionRatio === 0) visible = false;
-      sync();
-    }, { threshold: [0, .45] });
-    visibility.observe(moment);
-  } else {
-    visible = true;
-  }
   applyPreference();
 }
 
