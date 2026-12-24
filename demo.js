@@ -1,0 +1,147 @@
+const stage = document.querySelector('.mat');
+const messages = stage.querySelector('.messages');
+const pass = stage.querySelector('.pass');
+const dock = stage.querySelector('.dock');
+const key = document.querySelector('#key');
+const check = document.querySelector('#check');
+const back = document.querySelector('#back');
+const reset = stage.querySelector('.reset');
+const steps = document.querySelector('nav');
+const status = stage.querySelector('[role=status]');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+const start = 'Hey Maya, I’m taking the early train on Saturday so we have the whole afternoon.';
+const detail = 'Train 408 gets in at 10:42 on track 6.';
+const end = 'Meet me by the north doors if you can, and I’ll bring coffee.';
+const whole = [start, detail, end].join(' ');
+const order = ['ready', 'talk', 'ticket', 'return', 'done'];
+let pauseTimer;
+
+// Fixed coordinates keep the constellation still when motion is reduced.
+const colors = ['#ff6b8b', '#ffd166', '#b388ff', '#5bffb0'];
+const lights = document.querySelector('#lights');
+[[42, 44], [59, 18], [79, 56], [88, 30], [109, 12], [199, 34], [225, 15],
+ [164, 64], [238, 48], [177, 14], [21, 21], [98, 50], [261, 29], [211, 57]]
+  .forEach(([x, y], i) => {
+    const light = document.createElementNS(lights.namespaceURI, 'circle');
+    light.setAttribute('class', 'light');
+    light.setAttribute('cx', x);
+    light.setAttribute('cy', y);
+    light.setAttribute('r', 1.9 + (i % 3) * .85);
+    light.style.color = colors[i % 4];
+    light.setAttribute('fill', 'currentColor');
+    light.style.setProperty('--delay', (-i * .23) + 's');
+    lights.append(light);
+  });
+
+function switchApps(away) {
+  const panel = away ? pass : messages;
+  panel.hidden = false;
+  const timing = { duration: reduced.matches ? 120 : 280, easing: 'cubic-bezier(.22,1,.36,1)' };
+  const slide = reduced.matches ? {} : { transform: 'translateX(' + (away ? 16 : -16) + 'px)' };
+  panel.animate([{ opacity: 0, ...slide }, { opacity: 1 }], timing);
+  dock.getAnimations().forEach(animation => animation.cancel());
+  dock.hidden = false;
+  dock.inert = away;
+  dock.classList.toggle('leaving', away);
+  const motion = reduced.matches ? {} : { transform: 'translateY(100%)' };
+  const transition = dock.animate([{ opacity: 1 }, { opacity: 0, ...motion }],
+    { ...timing, direction: away ? 'normal' : 'reverse', fill: 'forwards' });
+  transition.onfinish = () => {
+    if (stage.dataset.scene === 'ticket') dock.hidden = true;
+    transition.cancel();
+  };
+}
+
+function show(scene, { focus = false, partial = false } = {}) {
+  clearTimeout(pauseTimer);
+  const previous = stage.dataset.scene;
+  const away = scene === 'ticket';
+  const done = scene === 'done';
+  const ready = scene === 'ready';
+  const active = !ready && !done;
+  const paused = scene === 'pause';
+  const returned = scene === 'return';
+  const text = partial ? start : whole;
+  stage.dataset.scene = scene;
+
+  messages.hidden = away;
+  pass.hidden = !away;
+  if (away !== (previous === 'ticket')) switchApps(away);
+  reset.hidden = ready;
+  check.disabled = ready;
+  check.hidden = done || returned;
+  key.setAttribute('aria-pressed', String(active));
+  if (ready) key.setAttribute('aria-describedby', 'cue phrase');
+  else key.removeAttribute('aria-describedby');
+  key.setAttribute('aria-label', active ? 'Stop and insert message' : 'Start illustrative dictation');
+  document.querySelector('#message').textContent = done ? text : '';
+  document.querySelector('#cue').textContent = ready ? 'Demo · Your mic stays off' :
+    paused ? 'Pause to think' : returned ? 'Spoken · Tap stop to insert' :
+    done ? 'Inserted in Messages' : 'Spoken (illustrative)';
+  document.querySelector('#phrase').textContent = ready ? 'Tap the mic, then check your ticket.' :
+    done ? 'Tap the mic to try again.' : away ? detail : returned ? end : start;
+
+  const current = paused || returned ? 'talk' : scene;
+  for (const step of steps.children) {
+    if (step.dataset.step === current) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  }
+
+  status.textContent = ready ? 'Demo reset. Ready to dictate.' :
+    done ? 'Inserted in Messages. ' + text :
+    away ? 'Still recording in the ticket app. ' + detail :
+    returned ? 'Back in Messages. ' + end + ' Tap stop to insert the message.' :
+    paused ? 'Paused to think. Recording continues.' :
+    'Sample dictation. ' + start + ' Check the ticket while Sparkle records.';
+
+  if (focus) {
+    const target = away ? back : scene === 'talk' ? check : key;
+    target.focus({ preventScroll: true });
+    // The key slides up from outside the screen. Scrolling to its starting
+    // position would move the entire page when coming back from the ticket.
+    const phone = stage.querySelector('.phone');
+    if (target === check || target === back) {
+      target.scrollIntoView({ block: 'nearest' });
+    } else if (phone.getBoundingClientRect().bottom > innerHeight + 1) {
+      phone.scrollIntoView({ block: 'end' });
+    } else if (target.getBoundingClientRect().top < 0) {
+      target.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  if (scene === 'talk' && !reduced.matches) {
+    pauseTimer = setTimeout(() => show('pause'), 4400);
+  }
+}
+
+key.disabled = false;
+steps.hidden = false;
+key.addEventListener('click', event => {
+  const stopping = key.getAttribute('aria-pressed') === 'true';
+  show(stopping ? 'done' : 'talk', {
+    focus: event.detail === 0,
+    partial: stopping && stage.dataset.scene !== 'return'
+  });
+});
+check.addEventListener('click', () => show('ticket', { focus: true }));
+back.addEventListener('click', () => show('return', { focus: true }));
+reset.addEventListener('click', () => show('ready', { focus: true }));
+for (const step of steps.children) {
+  step.addEventListener('click', () => show(step.dataset.step));
+}
+reduced.addEventListener('change', () => clearTimeout(pauseTimer));
+
+document.querySelector('.story').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === 'Escape') {
+    show('ready', { focus: true });
+    return;
+  }
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || !event.target.matches('button')) return;
+  event.preventDefault();
+  const scene = stage.dataset.scene;
+  const index = order.indexOf(scene === 'pause' ? 'talk' : scene);
+  const next = order[index + (event.key === 'ArrowRight' ? 1 : -1)];
+  if (next) show(next, { focus: true });
+});

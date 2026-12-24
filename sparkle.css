@@ -1,0 +1,328 @@
+* { box-sizing: border-box }
+:root {
+  --paper: #f5f3ee;
+  --mat: #eae6dd;
+  --line: #ddd8ce;
+  --ink: #111215;
+  --muted: #555861;
+  --cyan: #41e8ff;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --pad: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  color: var(--ink);
+  background: var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body, h1, h2, p, dl, dd { margin: 0 }
+body { padding-top: env(safe-area-inset-top) }
+[hidden] { display: none !important }
+.long, .policy, .intro .store, .island, nav { display: none }
+.symbols, .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+a, button { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button { border: 0; padding: 0; background: none; font: inherit; cursor: pointer }
+button:disabled { cursor: default }
+a { text-underline-offset: .2em; text-decoration-thickness: 1px }
+:focus-visible { outline: 2px solid #006678; outline-offset: 3px }
+a:hover { text-decoration-thickness: 2px }
+header, .brand, .store, .app-bar, .tools, .tools button, .label, .action, .listening, footer {
+  display: flex;
+  align-items: center;
+}
+.spread, .facts, footer { width: min(100%, 1296px); margin-inline: auto }
+.spread, .story, .phone, .stage, .messages, .thread, .pass { display: flex; flex-direction: column }
+.spread { min-height: calc(100vh - env(safe-area-inset-top)); min-height: calc(100dvh - env(safe-area-inset-top)) }
+header { flex-wrap: wrap; row-gap: 8px; min-height: 52px; padding: 4px var(--pad); justify-content: space-between }
+.brand { gap: 8px; font-size: 1.21rem; font-weight: 690; letter-spacing: -.042em }
+.store, .action {
+  width: fit-content;
+  justify-content: center;
+  font-weight: 570;
+  letter-spacing: -.014em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 18px;
+}
+.store:hover, .action:enabled:hover { background: #303238 }
+.store svg { width: 1.16em; height: 1.16em; fill: currentColor }
+header .store { min-height: 34px; padding: 7px 14px; gap: 5px; font-size: .85rem; position: relative }
+header .store::before { content: ""; position: absolute; inset: -5px 0 }
+.story, .mat, .phone, .stage, .messages, .thread, .pass { flex: 1 }
+.intro { padding: 12px var(--pad) 18px }
+h1 { font-size: 1.94rem; font-weight: 650; line-height: 1.06; letter-spacing: -.035em }
+.intro p { margin-top: 9px; max-width: 39ch; font-size: .95rem; line-height: 1.35; letter-spacing: -.01em; color: var(--muted); text-wrap: pretty }
+
+/* The phone surface extends to the edges on narrow screens. */
+.mat { display: flex; justify-content: center; min-width: 0 }
+.phone { position: relative; overflow: clip; max-width: 490px; min-width: 0; background: var(--paper) }
+.stage { padding-inline: calc(var(--pad) - 4px) }
+.messages, .ticket {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 2px 3px #45382005, 0 6px 12px #45382004;
+}
+.app-bar { flex-wrap: wrap; min-height: 52px; padding: 10px 16px; gap: 8px; font-size: .91rem; border-bottom: 1px solid #ebe8e3 }
+.avatar {
+  display: grid;
+  place-items: center;
+  background: #dce8e7;
+  color: #204451;
+  font-size: .8rem;
+  font-weight: 650;
+  width: max(28px, 1.65em);
+  height: max(28px, 1.65em);
+  border-radius: 50%;
+}
+.app-bar strong { font-weight: 630 }
+.messages h2 { margin-left: auto; font-size: .82rem; font-weight: 500; color: var(--muted) }
+.thread { padding: 16px 15px 0; gap: 16px; justify-content: space-between }
+.incoming { width: 85%; max-width: 292px }
+.landscape { display: block; width: 100%; aspect-ratio: 600 / 270; object-fit: cover }
+.incoming img { border-radius: 16px 16px 16px 4px }
+.incoming p {
+  background: #f0efed;
+  border-radius: 5px 17px 17px;
+  padding: 9px 14px;
+  font-size: .96rem;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  width: fit-content;
+  margin-top: 3px;
+}
+.draft {
+  min-height: 124px;
+  padding: 12px 13px;
+  border: 1px solid #cecdd0;
+  border-radius: 16px;
+  font-size: 1rem;
+  line-height: 1.36;
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+}
+.draft::after {
+  content: "";
+  display: inline-block;
+  vertical-align: text-bottom;
+  width: 2px;
+  height: 1.22em;
+  background: #008598;
+}
+.tools { flex-wrap: wrap; padding: 8px 15px 11px; justify-content: space-between; gap: 8px }
+.tools button, .pass button { font-size: .9rem; min-height: 44px }
+.tools svg, .pass svg, .wave, .mic { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.action { margin-left: auto }
+.action:disabled { color: var(--muted); background: #f3f2ef }
+.reset { gap: 5px; color: var(--muted); padding: 6px 2px }
+.reset:hover { color: var(--ink) }
+.reset svg { width: 17px }
+.spoken {
+  min-height: 112px;
+  padding: 16px calc(var(--pad) + 4px) 12px;
+  color: var(--muted);
+  font: .84rem/1.38 var(--mono);
+  letter-spacing: -.02em;
+}
+.label { font: 580 .77rem/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; gap: 7px; letter-spacing: .005em; margin-bottom: 6px }
+.wave { width: 26px; height: 17px; color: #007489; stroke-width: 2.3 }
+[data-scene="ready"] .spoken, [data-scene="done"] .spoken { display: grid; align-content: center; padding-bottom: 18px }
+[data-scene="done"] .incoming img, [data-scene="done"] #check { display: none }
+[data-scene="done"] .thread { justify-content: space-evenly }
+[data-scene="done"] .incoming p { border-radius: 17px 17px 17px 5px }
+[data-scene="done"] .draft { border-color: #45969f }
+[data-scene="done"] .tools { justify-content: flex-end }
+
+/* The sample train pass replaces the composer and keyboard together. */
+.pass { align-items: center; justify-content: space-evenly; gap: 16px }
+.listening { background: #111215; border-radius: 40px; font-weight: 550; color: white; font-size: .83rem; gap: 8px; padding: 9px 15px }
+.listening::before { content: ""; width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 9px #41e8ff99 }
+.ticket { width: 100%; font-family: var(--mono); overflow: hidden }
+.ticket h2, .ticket strong { font-size: .94rem; font-weight: 550 }
+.ticket strong { margin-left: auto }
+.ticket dl { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: space-between; padding: 21px }
+.ticket dt { font-size: .84rem; color: var(--muted) }
+.ticket dd { margin-top: 4px; font-size: 1.62rem; font-weight: 600; letter-spacing: -.05em }
+.perforation { position: relative; margin-inline: 5px; border-top: 2px dashed var(--line) }
+.perforation::before, .perforation::after {
+  content: ""; position: absolute; top: -12px; left: -17px;
+  width: 22px; height: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 50%;
+}
+.perforation::after { left: auto; right: -17px }
+.barcode {
+  margin: 21px auto;
+  width: 78%;
+  height: 40px;
+  background: repeating-linear-gradient(90deg, #18191c 0 2px, white 2px 4px, #18191c 4px 5px, white 5px 7px, #18191c 7px 12px, white 12px 13px, #18191c 13px 15px, white 15px 19px, #18191c 19px 22px, white 22px 24px, #18191c 24px 25px, white 25px 27px);
+}
+#back { margin: 0 auto }
+#back span { font-size: 1.2em }
+
+/* Keep the keyboard in proportion to the 402 × 90 point source. */
+.dock { background: #1a1b1e; padding-bottom: env(safe-area-inset-bottom); position: sticky; bottom: 0 }
+.keyboard { display: flex; align-items: center; justify-content: center; position: relative; aspect-ratio: 402 / 90 }
+.keyboard span { position: absolute; right: 0; width: 15%; text-align: center; color: #a1a5ac; font-weight: 560; font-size: min(.94rem, 4vw, 18px) }
+#key {
+  position: relative;
+  width: 70.15%;
+  aspect-ratio: 282 / 70;
+  border-radius: 6.38% / 25.71%;
+  background: #0e353d;
+  border: 1px solid #ffffff20;
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#key:focus-visible { outline-color: var(--cyan) }
+#key:hover { border-color: #41e8ff9c }
+#key:active { background: #1a535c }
+#key[aria-pressed="true"] { background: #12444e }
+.mic, .orbit { position: absolute; height: 100%; width: 100%; pointer-events: none }
+.mic { height: 54%; stroke-width: 3.2 }
+.orbit, [aria-pressed="true"] .mic { opacity: 0 }
+[aria-pressed="true"] .orbit { opacity: 1 }
+.rings { fill: none; stroke: currentColor; stroke-width: 1.8; transform-origin: center }
+
+.facts, footer { color: var(--muted); font-size: .95rem; padding-inline: var(--pad); line-height: 1.5 }
+.facts div { padding-block: 24px; border-bottom: 1px solid var(--line) }
+.facts h2 { font-size: 1.09rem; letter-spacing: -.024em; font-weight: 630; margin-bottom: 3px; color: var(--ink) }
+footer { flex-wrap: wrap; gap: 8px 22px; font-size: .85rem; padding-block: 16px calc(22px + env(safe-area-inset-bottom)) }
+footer a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink) }
+footer p { width: 100% }
+
+@media (max-width: 899px) and (max-height: 799px) {
+  .intro { padding-block: 5px 12px }
+  .intro p { margin-top: 5px }
+  .app-bar { min-height: 42px; padding-block: 6px }
+  .incoming img { max-height: clamp(68px, 100dvh - 605px, 115px) }
+  .thread { padding-top: 10px; gap: 10px }
+  .draft { min-height: clamp(52px, 100dvh - 600px, 112px) }
+  .spoken { min-height: 94px; padding-block: 10px }
+  .tools { padding-block: 5px }
+}
+@media (max-height: 660px) and (max-width: 899px) {
+  .incoming img, .barcode, .perforation { display: none }
+  h1 { font-size: 1.65rem }
+  .intro br { display: none }
+  .intro h1 { text-wrap: balance }
+  .pass { gap: 9px }
+  .ticket img { max-height: 90px }
+  .ticket dl { padding-block: 12px }
+}
+@media (min-width: 500px) and (max-width: 899px) {
+  .spread { max-width: 490px }
+  .intro { padding-block: 24px }
+  h1 { font-size: 2.6rem }
+  .dock { border-radius: 22px 22px 0 0 }
+}
+
+@media (min-width: 900px) {
+  :root { --pad: 20px }
+  body { padding-inline: 5vw }
+  .spread { min-height: min(100vh, 960px) }
+  header { min-height: 64px; padding: 8px 0; gap: 26px }
+  header .store { font-size: .89rem; padding: 10px 17px; gap: 7px }
+  .long { display: inline }
+  .policy { display: block; margin-left: auto; font-size: .9rem; text-decoration: none; color: var(--muted) }
+  .policy:hover { text-decoration: underline }
+  .story { display: grid; grid-template-columns: 42% 53%; justify-content: space-between; align-items: center; padding-block: 12px 28px }
+  .intro { padding: 0 0 40px; overflow-wrap: anywhere }
+  h1 { font-size: clamp(3rem, 4.1vw, 3.65rem); line-height: 1.02 }
+  .intro p { font-size: 1.125rem; line-height: 1.45; margin-block: 20px 26px; max-width: 36ch }
+  .intro .store { display: flex; min-height: 48px; padding-inline: 22px }
+  nav:not([hidden]) { display: flex; flex-direction: column; align-items: start; margin-top: clamp(44px, 8vh, 86px) }
+  nav button { position: relative; min-height: 44px; padding-left: 31px; font-size: .96rem; color: var(--muted); letter-spacing: -.016em }
+  nav button::before { content: ""; position: absolute; left: 7px; width: 1px; height: 100%; top: 50%; background: #c9c4bb }
+  nav button:last-child::before { display: none }
+  nav button::after {
+    content: ""; position: absolute; left: 4px; top: calc(50% - 3.5px); width: 7px; height: 7px;
+    background: #aaa69e; border-radius: 50%; box-shadow: 0 0 0 4px var(--paper);
+  }
+  nav [aria-current], nav button:hover { color: var(--ink); font-weight: 620 }
+  nav [aria-current]::after { background: var(--cyan); box-shadow: 0 0 0 4px var(--ink), 0 0 0 7px var(--paper) }
+  .mat {
+    background: var(--mat);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: inset 0 1px 3px #4437110c;
+  }
+  .phone {
+    max-width: 390px;
+    min-height: 724px;
+    border-radius: 44px;
+    border: 8px solid #0c0d10;
+    box-shadow: 0 0 0 1px #837f78, inset 0 0 0 1px #0001, 0 24px 32px -17px #352a1b55, 0 5px 10px -3px #251d1233;
+    overflow: hidden;
+  }
+  .island { display: block; width: 94px; height: 25px; margin: 11px auto 17px; background: #0c0d10; border-radius: 30px }
+  .dock { position: static; padding-bottom: 25px }
+  .phone::after { content: ""; position: absolute; bottom: 9px; width: 118px; height: 4px; border-radius: 8px; background: white; left: calc(50% - 59px) }
+  [data-scene="ticket"] .phone::after { background: var(--ink) }
+  .facts, footer { padding-inline: 0; border-top: 1px solid var(--line) }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
+  .facts div { border: none; padding-block: 32px }
+  footer p { margin-right: auto; width: auto }
+}
+@media (min-width: 900px) and (max-height: 860px) {
+  .mat { padding-block: 17px }
+  .phone { min-height: clamp(572px, 100vh - 130px, 724px) }
+  .story { padding-block: 4px 20px }
+  .draft { min-height: clamp(60px, 100vh - 720px, 124px) }
+  .incoming img { max-height: clamp(72px, 100vh - 663px, 121px) }
+  .thread { gap: 10px; padding-top: 10px }
+  .spoken { min-height: 98px; padding-block: 10px }
+  .island { margin-block: 9px 12px }
+  .pass { gap: 10px }
+  .ticket img { max-height: clamp(80px, 100vh - 624px, 154px) }
+  .ticket dl { padding-block: 16px }
+  .barcode { height: 30px; margin-block: 14px }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mic, .orbit { transition: opacity .18s, transform .18s }
+  .orbit, [aria-pressed="true"] .mic { transform: scale(.74) }
+  [aria-pressed="true"] .orbit { transform: scale(1) }
+  [aria-pressed="true"] .rings { animation: pulse 1.2s ease-in-out 4 }
+  [aria-pressed="true"] circle.light { animation: drift 1.4s ease-in-out 3 alternate; animation-delay: var(--delay) }
+  [data-scene="pause"] .orbit * { animation-play-state: paused }
+  [data-scene="pause"] #lights { opacity: .63 }
+  [data-scene="pause"] #check { box-shadow: 0 0 0 3px #41e8ff8a }
+  [data-scene="talk"] .draft::after, [data-scene="return"] .draft::after { animation: blink 1s steps(2) 4 }
+  [data-scene="done"] .draft { animation: insert .18s ease-out }
+  @keyframes insert { from { opacity: .3; transform: translateY(4px); border-color: var(--cyan) } }
+  @keyframes pulse { 0%, 45%, 100% { transform: scale(.96) } 26%, 75% { transform: scale(1.055) } }
+  @keyframes drift { from { transform: translate(-8px, -4px); opacity: .6 } to { transform: translate(10px, 8px); opacity: 1 } }
+  @keyframes blink { 50% { opacity: 0 } }
+}
+@media (forced-colors: active) {
+  .action, #key, .store { border: 2px solid ButtonText }
+  nav [aria-current] { text-decoration: underline }
+  .draft::after { background: CanvasText }
+}
+@media (scripting: none) { .spoken, .dock, .tools { display: none } noscript { padding: 20px } }
+
+.dock.leaving { position: absolute; inset: auto 0 0; pointer-events: none }
+@media (max-width: 899px) { .tools button { scroll-margin-bottom: calc(min(22.4vw, 110px) + env(safe-area-inset-bottom)) } }
+@media (max-width: 899px) and (max-height: 799px) {
+  .pass { gap: 10px }
+  .ticket img { max-height: clamp(72px, 100dvh - 640px, 132px) }
+  .barcode { height: 28px; margin-block: 14px }
+  .ticket dl { padding-block: 14px }
+}
+@media (max-width: 899px) and (min-height: 800px) and (max-height: 910px) {
+  .incoming img { max-height: clamp(84px, 100dvh - 725px, 144px) }
+  .ticket img { max-height: clamp(86px, 100dvh - 705px, 164px) }
+}
+@media (max-width: 350px) {
+  .ticket dl { padding-inline: 12px }
+  .ticket .app-bar { padding-inline: 12px }
+  .ticket dd { font-size: 1.35rem }
+  .tools button { font-size: .83rem }
+  .tools .action { padding-inline: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic, .orbit { transition: opacity .12s }
+}
