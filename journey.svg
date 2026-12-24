@@ -31,8 +31,6 @@
     <use href="#tree" x="91" y="154"/><use href="#tree" transform="translate(102 152) scale(.68)"/>
   </g>
   <g fill="none" stroke="#253b46" stroke-linecap="round">
-    <path d="M0 65Q112 95 210 96t244 4Q537 95 600 80M0 83l600 32" stroke-width="1.6"/>
-    <path d="M158 77v90m-11-78h34m266-2v80m-12-69h31" stroke-width="3"/>
     <path d="m212 39 8 3 6-6m5 11 5 2 4-4m-50 8 4 2 4-4" stroke-width="2.5"/>
   </g>
   <g transform="translate(0 168)">
@@ -47,7 +45,6 @@
     <path fill="url(#windows)" d="M0 19h387v14H0z"/>
     <path fill="#163544" d="m406 20 22 2 29 11-27-3Z"/>
     <path stroke="#203946" stroke-width="5" d="M94 13v30m148-30v30"/>
-    <path fill="none" stroke="#172e39" stroke-width="2.6" d="M275 12 254 3l18-10m-7 0h17"/>
   </g>
   <path fill="#205052" d="M0 171q92 2 196 72l189 27H0Zm600-9q-62 3-121 28l-37 38-185 42h343Z"/>
   <g fill="#122f37">

@@ -195,16 +195,132 @@ const recoverTitle = recoverLabel.textContent;
 recovery.hidden = false;
 recoverKey.addEventListener('click', () => {
   const inserted = recovery.classList.toggle('restored');
+  observer?.unobserve(callMoment);
+  if (inserted) finishMoment(callMoment);
+  else playMoment(callMoment);
   fragment.textContent = inserted ? saved : '';
   recoverLabel.textContent = inserted ? reset.textContent : recoverTitle;
 });
 
-if (!reduced.matches && 'IntersectionObserver' in window) {
-  const hint = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      recovery.classList.add('invite');
-      hint.disconnect();
-    }
-  }, { threshold: .8 });
-  hint.observe(recoverKey);
+// Each sample runs once on entry. Only the visitor can insert a draft.
+const offlineMoment = document.querySelector('#offline .moment');
+const lockMoment = document.querySelector('#locked .moment');
+const longMoment = document.querySelector('#long .moment');
+const callMoment = document.querySelector('#call .moment');
+const caller = recovery.querySelector('.caller');
+const speed = longMoment.querySelector('.speed');
+const speedLabel = speed.lastChild.textContent;
+const stopKey = document.querySelector('#stop');
+const pages = longMoment.querySelector('.pages');
+const draft = document.querySelector('#long-draft');
+const draftStatus = longMoment.querySelector('[role=status]');
+const running = new Map();
+
+for (const meter of document.querySelectorAll('.meter')) {
+  for (let i = 0; i < 53; i++) {
+    const bar = document.createElement('i');
+    bar.style.height = (15 + 82 * Math.abs(Math.sin(i * 3.9) * Math.sin(i * .21))) + '%';
+    bar.style.animationDelay = -(i % 9) * .075 + 's';
+    meter.append(bar);
+  }
 }
+
+function updateMoment(moment, ms) {
+  if (moment === callMoment) {
+    const ringing = ms < 1600;
+    moment.classList.toggle('ringing', ringing);
+    caller.textContent = ringing ? 'Incoming call' : 'Missed call';
+    return;
+  }
+  let seconds;
+  if (moment === longMoment) {
+    seconds = Math.min(900, Math.floor(ms / 4));
+  } else {
+    seconds = (moment === offlineMoment ? 20 : 80) + Math.floor(ms / 1000);
+    if (moment === offlineMoment) {
+      const bars = Math.max(0, 3 - Math.floor(ms / 550));
+      moment.querySelector('.network').textContent = bars ? '5G' : 'No Service';
+      moment.querySelectorAll('.bars rect').forEach((bar, i) => bar.classList.toggle('lit', i < bars));
+    } else {
+      moment.classList.toggle('unlocked', ms < 950);
+    }
+  }
+  const clock = moment.querySelector('.elapsed');
+  const value = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+  if (clock.textContent !== value) clock.textContent = value;
+}
+
+function finishMoment(moment) {
+  clearInterval(running.get(moment));
+  running.delete(moment);
+  moment.classList.remove('playing');
+  updateMoment(moment, 4000);
+}
+
+function playMoment(moment) {
+  if (reduced.matches) return finishMoment(moment);
+  clearInterval(running.get(moment));
+  const duration = moment === longMoment ? 3600 : moment === callMoment ? 1750 : 4000;
+  const startTime = performance.now();
+  moment.classList.add('playing');
+  updateMoment(moment, 0);
+  running.set(moment, setInterval(() => {
+    const ms = performance.now() - startTime;
+    if (ms >= duration) finishMoment(moment);
+    else updateMoment(moment, ms);
+  }, moment === longMoment ? 60 : 100));
+}
+
+stopKey.disabled = false;
+stopKey.addEventListener('click', () => {
+  const inserted = pages.hidden;
+  longMoment.classList.toggle('inserted', inserted);
+  observer?.unobserve(longMoment);
+  stopKey.querySelector('.stop-action span').textContent = inserted ? 'Replay' : 'Stop';
+  pages.hidden = !inserted;
+  speed.lastChild.textContent = inserted ? draft.getAttribute('aria-label') : speedLabel;
+  if (inserted) {
+    finishMoment(longMoment);
+    draft.scrollTop = 0;
+    pages.classList.remove('at-end');
+    draftStatus.textContent = 'Sample draft inserted in Notes.';
+    if (document.activeElement === stopKey) draft.focus({ preventScroll: true });
+  } else {
+    playMoment(longMoment);
+    draftStatus.textContent = 'Demo reset.';
+  }
+});
+draft.addEventListener('scroll', () => {
+  pages.classList.toggle('at-end', draft.scrollTop + draft.clientHeight >= draft.scrollHeight - 2);
+});
+
+const moments = document.querySelectorAll('.moment');
+const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const { target, intersectionRatio } of entries) {
+    if (intersectionRatio >= .45) {
+      observer.unobserve(target);
+      if (!target.classList.contains('inserted') && !target.querySelector('.restored')) playMoment(target);
+    }
+  }
+}, { threshold: .45 }) : null;
+
+function prepareMoments() {
+  observer?.disconnect();
+  for (const moment of moments) {
+    finishMoment(moment);
+    if (!reduced.matches && !moment.classList.contains('inserted') && !moment.querySelector('.restored')) {
+      observer?.observe(moment);
+    }
+    const replay = moment.querySelector('.replay');
+    if (replay) replay.hidden = reduced.matches;
+  }
+}
+for (const button of document.querySelectorAll('.moment .replay')) {
+  button.addEventListener('click', () => {
+    const moment = button.closest('.moment');
+    observer?.unobserve(moment);
+    playMoment(moment);
+  });
+}
+prepareMoments();
+reduced.addEventListener('change', prepareMoments);
