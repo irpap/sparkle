@@ -202,8 +202,7 @@ recoverKey.addEventListener('click', () => {
   recoverLabel.textContent = inserted ? reset.textContent : recoverTitle;
 });
 
-// Each sample runs once on entry. Only the visitor can insert a draft.
-const offlineMoment = document.querySelector('#offline .moment');
+// The remaining samples run once on entry. Only the visitor can insert a draft.
 const lockMoment = document.querySelector('#locked .moment');
 const longMoment = document.querySelector('#long .moment');
 const callMoment = document.querySelector('#call .moment');
@@ -236,16 +235,14 @@ function updateMoment(moment, ms) {
   if (moment === longMoment) {
     seconds = Math.min(900, Math.floor(ms / 4));
   } else {
-    seconds = (moment === offlineMoment ? 20 : 80) + Math.floor(ms / 1000);
-    if (moment === offlineMoment) {
-      const bars = Math.max(0, 3 - Math.floor(ms / 550));
-      moment.querySelector('.network').textContent = bars ? '5G' : 'No Service';
-      moment.querySelectorAll('.bars rect').forEach((bar, i) => bar.classList.toggle('lit', i < bars));
-    } else {
-      moment.classList.toggle('unlocked', ms < 950);
-    }
+    seconds = 80 + Math.floor(ms / 1000);
+    moment.classList.toggle('unlocked', ms < 950);
   }
   const clock = moment.querySelector('.elapsed');
+  setElapsed(clock, seconds);
+}
+
+function setElapsed(clock, seconds) {
   const value = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
   if (clock.textContent !== value) clock.textContent = value;
 }
@@ -294,7 +291,7 @@ draft.addEventListener('scroll', () => {
   pages.classList.toggle('at-end', draft.scrollTop + draft.clientHeight >= draft.scrollHeight - 2);
 });
 
-const moments = document.querySelectorAll('.moment');
+const moments = [lockMoment, longMoment, callMoment];
 const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   for (const { target, intersectionRatio } of entries) {
     if (intersectionRatio >= .45) {
@@ -324,3 +321,120 @@ for (const button of document.querySelectorAll('.moment .replay')) {
 }
 prepareMoments();
 reduced.addEventListener('change', prepareMoments);
+
+// Match RecordingMotion.OrbitFrame and RecordingStopButton on a 282 × 70 key.
+// Only the level and pitch are simulated. The demo never opens the mic.
+function makeOrbit(surface) {
+  const halo = surface.querySelector('.halo');
+  const rim = surface.querySelector('.rim');
+  const jewels = Array.from({ length: 7 }, () => {
+    const jewel = document.createElement('i');
+    surface.append(jewel);
+    return jewel.style;
+  });
+  let energy = .1, swell = .1, pitch = 0, travel = 0;
+  const clamp = n => Math.max(0, Math.min(1, n));
+
+  return (time, dt, still) => {
+    const syllable = Math.sin(time * 10 + Math.sin(time * 4.7));
+    const voice = clamp(.68 + .46 * Math.sin(time * 2.4) + .28 * Math.sin(time * 5.3));
+    const level = .1 + voice * (.18 + .52 * syllable * syllable);
+    const targetPitch = .34 * Math.sin(time * 2.7) + .1 * Math.sin(time * 5);
+    energy += (level - energy) * (1 - Math.exp(-dt / (level > energy ? .048 : .18)));
+    swell += (energy - swell) * (1 - Math.exp(-dt / .28));
+    pitch += (targetPitch - pitch) * (1 - Math.exp(-dt / .22));
+    travel += dt * (.46 + 2.45 * swell);
+
+    const diameter = still ? 52 : 49 + Math.min(12, 14 * energy);
+    halo.style.width = (diameter + 10) / 282 * 100 + '%';
+    halo.style.transform = 'translate(-50%, -50%) rotate(' + (still ? 0 : travel * .7 + pitch) + 'rad)';
+    halo.style.opacity = still ? .58 : .27 + .62 * energy;
+    rim.style.width = (diameter + 44) / 2 / 282 * 100 + '%';
+
+    jewels.forEach((style, k) => {
+      const phase = k * 2.4 + travel * (.78 + k * .085);
+      const depth = .5 + .5 * Math.sin(phase + k * .3);
+      const breadth = Math.min(282 * .45, 37 + 88 * swell + 11 * Math.sin(phase * 2.3 + k));
+      const x = Math.cos(phase) * breadth;
+      const y = Math.sin(phase) * (25 + energy * 31 + 9 * Math.sin(k + travel));
+      const edge = clamp((39 - Math.abs(y)) / 12);
+      const opacity = clamp((Math.hypot(x, y) - 21) / 7) * edge;
+      style.opacity = still ? 0 : opacity * (.45 + .55 * depth);
+      if (still || !opacity) return;
+      style.left = (50 + x / 282 * 100) + '%';
+      style.top = (50 + y / 70 * 100) + '%';
+      style.width = (12 + depth * 10 + 12 * energy) / 282 * 100 + '%';
+      const hue = k / 7 + .47 + time * .047 + pitch * .11;
+      style.color = 'hsl(' + hue + 'turn 100% 58.5%)';
+    });
+  };
+}
+
+function setupOfflineDemo(moment) {
+  const draw = makeOrbit(moment.querySelector('.signal-key'));
+  const clock = moment.querySelector('.elapsed');
+  const network = moment.querySelector('.network');
+  const bars = moment.querySelectorAll('.bars rect');
+  const control = moment.querySelector('.motion-control');
+  let visible = false, paused = false;
+  let frame, previous, elapsed = 0, count = -1;
+
+  function render(dt) {
+    const next = Math.max(0, 3 - Math.floor(elapsed / .6));
+    if (count !== next) {
+      count = next;
+      network.textContent = count ? '5G' : 'No Service';
+      bars.forEach((bar, i) => bar.classList.toggle('lit', i < count));
+    }
+    setElapsed(clock, 20 + Math.floor(elapsed));
+    draw(elapsed, dt, paused && reduced.matches);
+  }
+
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    const delta = now - previous;
+    if (delta < 32) return;
+    previous = now;
+    elapsed += delta / 1000;
+    render(Math.min(delta / 1000, .08));
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (visible && !paused && !document.hidden) {
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+    control.classList.toggle('paused', paused);
+    control.setAttribute('aria-label', paused ? 'Play offline demo' : 'Pause offline demo');
+  }
+
+  function applyPreference() {
+    paused = reduced.matches;
+    elapsed = paused ? 4 : 0;
+    render(0);
+    sync();
+  }
+
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    paused = !paused;
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', applyPreference);
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(entries => {
+      const { intersectionRatio } = entries[entries.length - 1];
+      if (intersectionRatio >= .45) visible = true;
+      else if (intersectionRatio === 0) visible = false;
+      sync();
+    }, { threshold: [0, .45] });
+    visibility.observe(moment);
+  } else {
+    visible = true;
+  }
+  applyPreference();
+}
+
+setupOfflineDemo(document.querySelector('#offline .moment'));

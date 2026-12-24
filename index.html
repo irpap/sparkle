@@ -151,12 +151,22 @@
                 <rect x="3" y="3" width="20" height="10" rx="2"/><path d="M28 5q4 3 0 6"/>
               </svg>
             </div>
-            <div class="listening-bar">
-              <div><span class="live-dot"></span>Recording<span class="elapsed">00:24</span></div>
-              <span class="meter" aria-hidden="true"></span>
+            <div class="record-status"><span class="live-dot"></span>Recording<span class="elapsed">00:24</span></div>
+            <div class="keyboard signal-tray">
+              <div class="signal-key">
+                <span class="halo"></span>
+                <span class="rim"></span>
+                <span class="stop-ring"></span>
+              </div>
+              <span>abc</span>
             </div>
           </div>
-          <button class="replay" aria-label="Replay losing signal while recording continues" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg></button>
+          <button class="motion-control" aria-label="Pause offline demo" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+              <path class="play-icon" d="M6 3.5v17L20 12z"/>
+            </svg>
+          </button>
         </div>
       </section>
 
