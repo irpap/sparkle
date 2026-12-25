@@ -739,12 +739,17 @@ input::-webkit-search-cancel-button { display: none }
 .closing .price { color: var(--ink); font-weight: 600 }
 .closing .store { padding-block: 12px }
 .closing p { font-size: .92rem }
-.privacy .brand { min-height: 44px; text-decoration: none }
-.privacy header { max-width: 1120px; margin-inline: auto }
-.privacy main { width: min(100% - 2 * var(--pad), 640px); margin-block: clamp(40px,7vw,80px) }
-.privacy h1 { font-size: clamp(2.3rem, 5vw, 3.65rem); color: var(--ink); margin-bottom: 20px }
-.privacy .lead { font-size: 1.22rem; letter-spacing: -.02em; line-height: 1.42 }
+.privacy .back { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-size: .92rem }
+.privacy header { max-width: 1120px; margin-inline: auto; border-bottom: 1px solid var(--line) }
+.privacy main, .privacy footer { width: min(100% - 2 * var(--pad), 640px) }
+.privacy footer { padding-inline: 0 }
+.privacy main { margin-block: clamp(40px,7vw,80px) }
+.privacy h1 { font-size: clamp(2.3rem, 5vw, 3.65rem); color: var(--ink); text-wrap: balance }
+.privacy .updated { margin-block: 10px 32px; font-size: .92rem }
+.privacy .lead { color: var(--ink); font-size: 1.22rem; letter-spacing: -.02em; line-height: 1.42 }
 .privacy h2 { margin: 36px 0 10px }
+.privacy h2:first-of-type, .privacy #contact { border-top: 1px solid var(--line); padding-top: 32px }
+.privacy p { text-wrap: pretty }
 @media (min-width: 700px) {
   .guide { --space: 64px; padding-top: 58px; font-size: 1.125rem }
   .scene { max-width: none; grid-template-columns: 51% 42%; gap: 7%; margin-bottom: 76px }

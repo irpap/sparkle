@@ -12,44 +12,45 @@
   <link rel="stylesheet" href="sparkle.css">
 </head>
 <body class="privacy">
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="apple" viewBox="0 0 24 24">
-      <path d="M17.3 1c.1 1.4-.5 2.7-1.3 3.6-.9 1.1-2.2 1.8-3.6 1.7-.1-1.3.5-2.7 1.4-3.7C14.6 1.8 16 1.1 17.3 1ZM21.4 8.6c-3.9 2.2-3.2 7.3.6 8.7-.5 1.4-1.2 2.7-2.1 3.9-1 1.4-2.1 2.1-3.6 1.7-1.4-.4-2.2-1.1-4.1-.9-1.6.1-2.6 1.1-4.1 1-1.4-.1-2.6-1.6-3.4-2.8C2.5 17 1.2 11.6 3.6 8.6c1.4-1.9 3.8-2.7 6.1-1.9 1.2.4 2 .9 2.7.9 1.1 0 3-1.4 5-1.1 1.5.1 3 .7 4 2.1Z"/>
-    </symbol>
-  </svg>
   <a class="skip" href="#privacy">Skip to privacy policy</a>
   <header>
-    <a class="brand" href="index.html">
+    <div class="brand">
       <img alt="" src="icon.svg" width="26" height="26">
       Sparkle
-    </a>
-    <a class="store" href="https://apps.apple.com/app/id6757983456">
-      <svg aria-hidden="true"><use href="#apple"/></svg>
-      <span><span class="long">Download on the </span>App Store</span>
-    </a>
+    </div>
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> Back to Sparkle</a>
   </header>
-  <main id="privacy">
-    <h1>Privacy Policy</h1>
-    <p class="lead">Sparkle processes your speech on your iPhone. Here’s what stays on your phone and when Sparkle uses the network.</p>
-    <h2>On-device dictation</h2>
-    <p>Once your model or language files are ready, speech recognition runs offline. Sparkle doesn’t upload your voice or dictated text to a server.</p>
-    <h2>Keyboard Full Access and keystrokes</h2>
-    <p>Full Access lets the keyboard and the Sparkle app communicate locally on your iPhone. Sparkle doesn’t log your keystrokes.</p>
-    <p>When you insert text into another app, that app handles the text under its own privacy policy.</p>
-    <h2>Microphone</h2>
-    <p>Sparkle uses your microphone while recording and while Ready so you can start with one tap. The mic turns off when you tap Turn Off or after 10 idle minutes.</p>
-    <h2>Transcription History and audio</h2>
-    <p>Sparkle saves finished parts of your dictation as you speak and keeps up to 20 recent entries in Transcription History on your phone.</p>
-    <p>If transcription fails, Sparkle may keep the audio on your phone so you can try again. Deleting the entry deletes its linked audio too.</p>
-    <h2>Model and language downloads</h2>
-    <p>Sparkle downloads Whisper, Cohere Nano and Parakeet Ultra files from Hugging Face when you choose to install them. For Apple Speech, iOS may download language files from Apple.</p>
-    <p>These downloads require an internet connection. The requests don’t include your speech or dictated text.</p>
-    <h2>No accounts, ads or tracking</h2>
-    <p>Sparkle has no sign-in, ads, tracking or analytics. This site’s demo uses sample text and doesn’t use your microphone. Language searches stay in your browser.</p>
-    <h2>Support email and problem reports</h2>
-    <p>If you choose to contact support, you can review the message before you send it through Mail. Problem reports include a technical log without audio or dictated text. We use the report to investigate the problem you describe.</p>
-    <h2>Contact</h2>
-    <p>Sparkle App, based in Greece, EU, is the data controller. Write to <a href="mailto:hello@getsparkle.app">hello@getsparkle.app</a> with any privacy question.</p>
+  <main id="privacy" tabindex="-1">
+    <h1>Sparkle Privacy Policy</h1>
+    <p class="updated">Last updated <time datetime="2026-12-25">25 December 2026</time></p>
+    <p class="lead">Sparkle turns your speech into text entirely on your iPhone. I can’t hear what you say or see what you dictate.</p>
+    <p>Sparkle has no accounts, ads, analytics or tracking.</p>
+
+    <h2>Why does Sparkle need Full Access?</h2>
+    <p>The Sparkle app records and transcribes your speech. Full Access lets the keyboard tell the app when to start and stop recording and receive the text back.</p>
+    <p>Sparkle doesn’t log your keystrokes.</p>
+
+    <h2>Why does the microphone stay on?</h2>
+    <p>When the microphone is off, Sparkle opens the main app to turn it on. The microphone stays on between dictations so you can start another message without switching apps again.</p>
+    <p>You can turn it off with one tap. It turns off automatically after ten idle minutes between dictations. Pausing to think while you’re recording doesn’t count.</p>
+
+    <h2>What gets saved?</h2>
+    <p>Sparkle keeps your last 20 transcriptions in History. You can copy a previous message or recover text if something like a phone call interrupts your dictation.</p>
+    <p>If transcription fails, Sparkle may also save the recording so you can listen to it and try again.</p>
+    <p>Deleting an entry from History also deletes any recording saved with it.</p>
+
+    <h2>When does Sparkle use the internet?</h2>
+    <p>Sparkle works offline once your transcription model is ready. Setup and changes to your model or language may require a download from Hugging Face or Apple. These requests don’t include your speech or text.</p>
+
+    <h2>Feedback and problem reports</h2>
+    <p>If you run into a bug, you can send a problem report from Sparkle’s settings. It includes a technical log that helps me understand and reproduce the problem. The log doesn’t include your recordings or dictated text.</p>
+    <p>You can review the whole report before you send it.</p>
+    <p>I use your email address and the details you send to reply to feedback and investigate problems. Once I’ve addressed your request, I delete your email and any attached log.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>I’m Eirini Papakonstantinou, the independent developer behind Sparkle. I’m based in Greece.</p>
+    <p>You can request a copy, correction or deletion of the information in a support email or report. Where applicable, you can restrict or object to its use. You can also file a complaint with a <a href="https://www.dpa.gr/en/individuals/complaint-to-the-hellenic-dpa">data protection authority</a>.</p>
+    <p><a href="mailto:hello@getsparkle.app">hello@getsparkle.app</a></p>
   </main>
   <footer>
     <a href="index.html">← Back to Sparkle</a>
