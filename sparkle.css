@@ -16,7 +16,7 @@
 body, h1, h2, p, dl, dd { margin: 0 }
 body { padding-top: env(safe-area-inset-top) }
 [hidden] { display: none !important }
-.long, .policy, .intro .store, .island, nav { display: none }
+.long, .policy, header .cta, .island, nav { display: none }
 .symbols, .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
 a, button { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
 button { border: 0; padding: 0; background: none; font: inherit; cursor: pointer }
@@ -47,13 +47,23 @@ header { flex-wrap: wrap; row-gap: 8px; min-height: 52px; padding: 4px var(--pad
   padding: 9px 18px;
 }
 .store:hover, .action:enabled:hover { background: #303238 }
-.store svg { width: 1.16em; height: 1.16em; fill: currentColor }
+.cta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; text-align: center }
+.price { white-space: nowrap; color: var(--muted); font-size: .96rem }
+.store { max-width: 100%; overflow-wrap: anywhere }
+.store svg { flex: none; width: 1.16em; height: 1.16em; fill: currentColor }
 header .store { min-height: 34px; padding: 7px 14px; gap: 5px; font-size: .85rem; position: relative }
 header .store::before { content: ""; position: absolute; inset: -5px 0 }
 .story, .mat, .phone, .stage, .messages, .thread, .pass { flex: 1 }
 .intro { padding: 12px var(--pad) 18px }
 h1 { font-size: 1.94rem; font-weight: 650; line-height: 1.06; letter-spacing: -.035em }
 .intro p { margin-top: 9px; max-width: 39ch; font-size: .95rem; line-height: 1.35; letter-spacing: -.01em; color: var(--muted); text-wrap: pretty }
+
+@media (max-width: 899px) {
+  .intro .cta { margin-top: 12px }
+  .cta .store { padding: 9px clamp(13px, 4vw, 22px); gap: 6px; font-size: clamp(.86rem, 3.8vw, 1rem) }
+  .price { font-size: clamp(.86rem, 3.8vw, .96rem) }
+  header .policy[href="#languages"] { display: flex; align-items: center; min-height: 44px; font-size: .9rem; color: var(--muted) }
+}
 
 /* The phone surface extends to the edges on narrow screens. */
 .mat { display: flex; justify-content: center; min-width: 0 }
@@ -193,7 +203,7 @@ footer p { width: 100% }
   .intro p { margin-top: 5px }
   .app-bar { min-height: 42px; padding-block: 6px }
   .thread { padding-top: 10px; gap: 10px }
-  .draft { min-height: clamp(52px, 100dvh - 600px, 112px) }
+  .draft { min-height: clamp(52px, 100dvh - 620px, 112px) }
   .spoken { min-height: 94px; padding-block: 10px }
   .tools { padding-block: 5px }
 }
@@ -220,6 +230,7 @@ footer p { width: 100% }
   header { min-height: 64px; padding: 8px 0; gap: 26px }
   header .store { font-size: .89rem; padding: 10px 17px; gap: 7px }
   .long { display: inline }
+  header .cta { display: flex }
   .policy { display: flex; align-items: center; min-height: 44px; margin-left: auto; font-size: .9rem; text-decoration: none; color: var(--muted) }
   .policy + .policy { margin-left: 0 }
   .policy:hover { text-decoration: underline }
@@ -227,7 +238,7 @@ footer p { width: 100% }
   .intro { padding: 0 20px 40px 0; overflow-wrap: anywhere }
   h1 { font-size: clamp(2.85rem, 4.1vw, 3.65rem); line-height: 1.02 }
   .intro p { font-size: 1.125rem; line-height: 1.45; margin-block: 20px 26px; max-width: 36ch }
-  .intro .store { display: flex; min-height: 48px; padding-inline: 22px }
+  .intro .store { min-height: 48px; padding-inline: 22px }
   nav:not([hidden]) { display: flex; flex-direction: column; align-items: start; margin-top: clamp(44px, 8vh, 86px) }
   nav button { position: relative; min-height: 44px; padding-left: 31px; font-size: .96rem; color: var(--muted); letter-spacing: -.016em }
   nav button::before { content: ""; position: absolute; left: 7px; width: 1px; height: 100%; top: 50%; background: #c9c4bb }
@@ -302,12 +313,12 @@ footer p { width: 100% }
 .dock.leaving { position: absolute; inset: auto 0 0; pointer-events: none }
 @media (max-width: 899px) and (max-height: 799px) {
   .pass { gap: 8px }
-  .ticket img { max-height: clamp(72px, 100dvh - 640px, 132px) }
+  .ticket img { max-height: clamp(72px, 100dvh - 662px, 132px) }
   .barcode { height: 28px; margin-block: 14px }
   .ticket dl { padding-block: 14px }
 }
 @media (max-width: 899px) and (min-height: 800px) and (max-height: 910px) {
-  .ticket img { max-height: clamp(86px, 100dvh - 705px, 164px) }
+  .ticket img { max-height: clamp(72px, 100dvh - 752px, 164px) }
 }
 @media (max-width: 350px) {
   .ticket dl { padding-inline: 12px }
@@ -333,13 +344,12 @@ footer p { width: 100% }
   @keyframes invite { 0% { box-shadow: 0 0 0 0 #25d0eeab } 90%, 100% { box-shadow: 0 0 0 8px #25d0ee00 } }
   @keyframes speak { from { opacity: 0 } }
   @keyframes shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
-  summary::after { transition: transform .18s ease-out }
 }
 @media (max-width: 899px) and (max-height: 720px) {
   [data-scene="done"] .spoken { min-height: 70px; padding-block: 8px }
   [data-scene="done"] .draft { line-height: 1.28; padding-block: 9px }
 }
-@media (max-width: 899px) and (max-height: 610px) {
+@media (max-width: 899px) and (max-height: 610px), (max-width: 350px) and (max-height: 660px) {
   [data-scene="done"] .incoming { display: none }
   [data-scene="done"] .draft { margin-top: 0; font-size: .94rem }
   [data-scene="done"] .thread { padding-top: 6px }
@@ -649,6 +659,22 @@ footer p { width: 100% }
   .ringing #recover { animation: recover-halo 1.6s ease-out 2 }
   @keyframes recover-halo { from { box-shadow: 0 0 0 0 #ffbc52a1 } to { box-shadow: 0 0 0 7px #ffbc5200 } }
 }
+figure, blockquote { margin: 0 }
+.reviews {
+  display: grid;
+  border-block: 1px solid var(--line);
+  padding-block: 30px;
+  margin-bottom: var(--space);
+}
+.reviews figure { display: flex; flex-direction: column; justify-content: space-between }
+.reviews figure + figure { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line) }
+blockquote { color: var(--ink); font-size: 1.125rem; line-height: 1.4; font-weight: 500; letter-spacing: -.019em; text-wrap: pretty }
+figcaption { margin-top: 16px; font-size: .9rem; line-height: 1.5 }
+.guide figcaption a:not(.store) { font-weight: 500; color: var(--muted); text-decoration-color: #aba79e }
+.stars { display: block; color: #99600c; letter-spacing: .08em; font-size: 1rem; line-height: 1.2; margin-bottom: 5px }
+.voiceover { display: grid; align-items: center; gap: 24px; margin-bottom: var(--space) }
+.voiceover figure { padding-inline-start: clamp(16px, 3vw, 32px); border-left: 2px solid #007489 }
+.voiceover blockquote { font-size: 1.2rem }
 #languages {
   margin: 20px -8px var(--space);
   background: var(--mat);
@@ -656,8 +682,9 @@ footer p { width: 100% }
   padding: 32px 18px 10px;
   scroll-margin-top: 14px;
 }
-#languages h2 { margin-bottom: 24px }
-.finder { margin-bottom: 22px }
+#languages > p { max-width: 62ch; text-wrap: pretty }
+.finder { margin-block: 24px 22px }
+.search:has([aria-invalid]) { border-color: #a23821; outline-color: #a23821 }
 .search {
   display: flex;
   align-items: center;
@@ -698,41 +725,18 @@ input::-webkit-search-cancel-button { display: none }
   font-weight: 500;
 }
 #choices button[aria-pressed="true"], #choices button:hover, #clear:hover { background: var(--ink); color: white }
-#result, #missing { padding: 22px 18px; background: white; border-radius: 16px; margin-top: 16px; font-size: 1rem }
-details { border-top: 1px solid var(--line) }
-summary {
-  color: var(--ink);
-  font-weight: 570;
-  letter-spacing: -.019em;
-  min-height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  line-height: 1.32;
-  gap: 22px;
-  list-style: none;
-  cursor: pointer;
-  padding: 18px 5px 18px 0;
-}
-summary::-webkit-details-marker { display: none }
-summary::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-details[open] summary::after { transform: translateY(2px) rotate(225deg) }
-summary:hover { color: #006775 }
-details[open] { padding-bottom: 22px }
+#result { padding: 22px 18px; background: white; border-radius: 16px; margin-top: 16px; font-size: 1rem }
+#result h3 { margin: 0; color: var(--ink); font-size: 1.32rem; letter-spacing: -.025em }
+#result ul { padding: 0; list-style: none; margin: 10px 0 0 }
+#result li { padding-block: 10px; border-top: 1px solid #ebe8e3 }
+#result p { margin-top: 10px }
 .privacy h2 { font-size: clamp(1.42rem, 2.3vw, 1.7rem); letter-spacing: -.03em }
-.questions { margin: 0 auto; max-width: 680px }
-.questions details:last-of-type { border-bottom: 1px solid var(--line) }
-.questions > a { display: inline-flex; min-height: 44px; margin-top: 14px; align-items: center }
-.closing { text-align: center; padding-block: var(--space) }
-.closing .store { margin: 0 auto 12px; padding: 12px 23px; font-size: 1rem }
+.privacy-note { max-width: 560px; margin-inline: auto; text-align: center; text-wrap: pretty }
+.privacy-note a { display: inline-flex; min-height: 44px; margin-top: 6px; align-items: center }
+.closing { text-align: center; padding-block: 28px var(--space) }
+.closing .cta { justify-content: center; margin-bottom: 10px }
+.closing .price { color: var(--ink); font-weight: 600 }
+.closing .store { padding: 12px 23px; font-size: 1rem }
 .closing p { font-size: .92rem }
 .privacy .brand { min-height: 44px; text-decoration: none }
 .privacy header { max-width: 1120px; margin-inline: auto }
@@ -749,9 +753,12 @@ details[open] { padding-bottom: 22px }
   .guide { max-width: 1020px }
   #languages { padding: 46px clamp(36px, 8vw, 116px) 20px; margin: 38px 0 var(--space) }
   #result { padding: 26px 30px }
-  summary { min-height: 68px }
+  .voiceover { grid-template-columns: 42% 51%; gap: 7% }
 }
 @media (min-width: 900px) {
+  .reviews { grid-template-columns: 1.35fr 1.15fr .88fr; padding-block: 38px }
+  .reviews figure:not(:last-child) { padding-right: min(2.2vw, 32px) }
+  .reviews figure + figure { margin: 0; padding-block: 0; border-top: 0; padding-left: min(2.2vw, 32px); border-left: 1px solid var(--line) }
   .guide { max-width: min(1020px, 90vw); padding-inline: 0 }
 }
 
@@ -774,7 +781,7 @@ details[open] { padding-bottom: 22px }
 [data-scene="ready"] #phrase { font: .9rem/1.34 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: -.006em }
 [data-scene="ready"] #key { border-color: #25d0ee9c }
 @media (max-width: 699px) {
-  .questions, #languages { max-width: 550px; margin-inline: auto }
+  .reviews, .voiceover, #languages { max-width: 550px; margin-inline: auto }
 }
 @media (max-width: 899px) and (max-height: 799px) {
   [data-scene="ready"] .spoken { padding-block: 9px }
@@ -785,6 +792,36 @@ details[open] { padding-bottom: 22px }
 }
 @media (max-width: 899px) and (min-height: 800px) and (max-height: 865px) {
   .draft { min-height: clamp(78px, 100dvh - 729px, 124px) }
+}
+@media (max-width: 899px) and (min-height: 800px) and (max-height: 830px) {
+  .pass { gap: 8px }
+  .spoken { min-height: 100px }
+}
+@media (max-width: 899px) and (max-height: 745px) {
+  .intro .cta, header .policy[href="#languages"] { display: none }
+  header .cta { display: flex; gap: 5px }
+  header .cta .store { padding-inline: 9px; gap: 4px; font-size: .82rem }
+  header .price { font-size: .84rem }
+  .spread .brand { gap: 5px; font-size: 1.05rem }
+  .spread .brand img { width: 22px; height: 22px }
+}
+@media (max-width: 374px) and (max-height: 745px) {
+  .spread .brand img { display: none }
+  .spread header { padding-inline: 8px }
+  header .cta .store { padding-inline: 6px }
+  header .price { font-size: .8rem }
+}
+@media (max-width: 899px) and (max-height: 610px) {
+  .spread header { min-height: 44px }
+  .intro p { max-width: none; line-height: 1.26 }
+  .draft { min-height: 40px; padding-block: 6px }
+  .tools { padding-block: 3px }
+  [data-scene="done"] .tools { padding-block: 0 }
+  [data-scene="done"] .spoken { min-height: 52px; padding-block: 3px }
+  .ticket img { max-height: 54px }
+  .ticket dl { padding-block: 9px }
+  .spoken { min-height: 78px; padding-block: 5px }
+  [data-scene="ready"] .spoken { padding-block: 5px }
 }
 @media (max-width: 899px) and (max-height: 680px) {
   .intro { padding-bottom: 8px }

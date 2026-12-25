@@ -1,5 +1,5 @@
 // Mirrors the app's Whisper language picker, including its native names.
-// Apple Speech gets its supported locales directly from iOS.
+// Sparkle checks locale support on the iPhone. The site can only show potential availability.
 const languages = [
   ["af","Afrikaans",""],
   ["sq","Albanian","Shqip"],
@@ -105,6 +105,10 @@ const languages = [
 const nano = new Set(["en","fr","de","es","it","pt","nl","pl","el","ar","ja","zh","vi","ko"]);
 const ultra = new Set(["en","de","fr","es","it","pt","ru","uk","hr","sl","lv","lt","et","fi","sv","da","nl","pl","cs","sk","hu","ro","bg","el","mt"]);
 
+// Language codes from SpeechTranscriber.supportedLocales on the development Mac.
+// Refresh this snapshot when updating model coverage.
+const appleSpeech = new Set(["de","en","es","fr","it","ja","ko","pt","yue","zh"]);
+
 // Also accept common alternate names and transliterations.
 const aliases = {
   ar: 'arabi arabic', bn: 'bangla', el: 'ellinika hellenika', fa: 'farsi',
@@ -120,7 +124,9 @@ const input = document.querySelector('#search');
 const clear = document.querySelector('#clear');
 const choices = document.querySelector('#choices');
 const result = document.querySelector('#result');
-const missing = document.querySelector('#missing');
+const selected = document.querySelector('#selected');
+const modelRows = result.querySelectorAll('[data-model]');
+const offlineNote = result.querySelector('p');
 const announcement = finder.querySelector('[role=status]');
 
 function normalize(text) {
@@ -138,13 +144,16 @@ function languageName([code, english, native]) {
 }
 
 function displayLanguage([code, english]) {
-  const models = ['Whisper'];
-  if (nano.has(code)) models.push('Cohere Nano');
-  if (ultra.has(code)) models.push('Parakeet Ultra');
-  const list = new Intl.ListFormat('en', { type: 'disjunction' }).format(models);
-  result.textContent = `You can dictate offline in ${english} with ${list}.`;
+  const available = { apple: appleSpeech.has(code), whisper: true, nano: nano.has(code), ultra: ultra.has(code) };
+  selected.textContent = english;
+  const names = [];
+  for (const row of modelRows) {
+    row.hidden = !available[row.dataset.model];
+    if (!row.hidden) names.push(row.querySelector('strong').textContent);
+  }
+  offlineNote.hidden = names.length !== 4;
   result.hidden = false;
-  announcement.textContent = result.textContent;
+  announcement.textContent = english + '. ' + names.join(', ') + '.';
 }
 
 function search() {
@@ -153,7 +162,7 @@ function search() {
   clear.hidden = !input.value;
   choices.replaceChildren();
   result.hidden = true;
-  missing.hidden = true;
+  input.removeAttribute('aria-invalid');
   choices.hidden = false;
   const matches = !query ? quick.map(code => languages.find(row => row[0] === code)) :
     languages.filter(([code, english, native]) =>
@@ -167,18 +176,19 @@ function search() {
   }
   if (!matches.length) {
     choices.hidden = true;
-    missing.hidden = false;
-    announcement.textContent = missing.textContent;
+    input.setAttribute('aria-invalid', 'true');
+    announcement.textContent = '0 matching languages.';
     return;
   }
-  announcement.textContent = query ? matches.length + ' matching languages.' : '';
+  if (query) announcement.textContent = matches.length + ' matching languages.';
+  else displayLanguage(matches[0]);
   for (const language of matches) {
     const [, english, native] = language;
     const button = document.createElement('button');
     button.append(languageName(language));
     if (query && native) button.append(' (' + english + ')');
     if (!query && native) button.setAttribute('aria-label', native + ', ' + english);
-    if (!query) button.setAttribute('aria-pressed', 'false');
+    if (!query) button.setAttribute('aria-pressed', String(language === matches[0]));
     button.addEventListener('click', () => {
       input.value = english;
       if (query) {

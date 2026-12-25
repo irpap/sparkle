@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f4ef">
-  <meta name="description" content="Sparkle is an iPhone dictation keyboard that keeps listening while you pause to think or switch apps.">
+  <meta name="description" content="Sparkle is an iPhone dictation keyboard. It keeps listening when you hide the keyboard to scroll back through a conversation, switch apps or pause to think.">
   <meta name="referrer" content="no-referrer">
   <meta property="og:title" content="Sparkle · Voice keyboard for iPhone">
-  <meta property="og:description" content="Sparkle is an iPhone dictation keyboard that keeps listening while you pause to think or switch apps.">
+  <meta property="og:description" content="Sparkle is an iPhone dictation keyboard. It keeps listening when you hide the keyboard to scroll back through a conversation, switch apps or pause to think.">
   <meta property="og:image" content="https://getsparkle.app/sparkle.png">
   <meta property="og:type" content="website">
   <title>Sparkle · Voice keyboard for iPhone</title>
@@ -36,19 +36,24 @@
           Sparkle
         </div>
         <a class="policy" href="#languages">Languages</a>
-        <a class="policy" href="privacy.html">Privacy</a>
-        <a class="store" href="https://apps.apple.com/app/id6757983456">
-          <svg aria-hidden="true"><use href="#apple"/></svg>
-          <span><span class="long">Download on the </span>App Store</span>
-        </a>
+        <a class="policy" href="https://getsparkle.app/privacy.html">Privacy</a>
+        <div class="cta">
+          <a class="store" href="https://apps.apple.com/app/id6757983456">
+            <svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the App Store</span>
+          </a>
+          <span class="price">· Free</span>
+        </div>
       </header>
       <div class="story">
         <section class="intro">
           <h1>Speak your <br>whole thought.</h1>
-          <p>Sparkle is an iPhone dictation keyboard that keeps listening while you pause to think or switch apps.</p>
-          <a class="store" href="https://apps.apple.com/app/id6757983456">
-            <svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store
-          </a>
+          <p>Sparkle is an iPhone dictation keyboard. It keeps listening when you hide the keyboard to scroll back through a conversation, switch apps or pause to think.</p>
+          <div class="cta">
+            <a class="store" href="https://apps.apple.com/app/id6757983456">
+              <svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the App Store</span>
+            </a>
+            <span class="price">· Free</span>
+          </div>
           <nav aria-label="Demo steps" hidden>
             <button data-step="ready" aria-current="step">Ready</button>
             <button data-step="talk">Speaking</button>
@@ -192,7 +197,7 @@
       <section class="scene" id="long">
         <div>
           <h2>When a quick question takes fifteen minutes</h2>
-          <p>It’s fast. By the time you tap <strong>Stop</strong>, most of the work is already done.</p>
+          <p>There’s no time limit. Sparkle transcribes and saves your words as you speak.</p>
         </div>
         <div class="moment">
           <div class="notes">
@@ -262,8 +267,47 @@
         </div>
       </section>
 
+      <div class="reviews">
+        <figure>
+          <blockquote><p>“I'm not even typing this review. I'm speaking it through this app. And it's fantastic.”</p></blockquote>
+          <figcaption>
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <a href="https://apps.apple.com/us/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews">Changethesheets · US App Store</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>“I appreciate the simplicity and the gesture seems very nice.”</p></blockquote>
+          <figcaption>
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <a href="https://apps.apple.com/us/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews"><span lang="zh">宝宝叫小可爱哦</span> · US App Store</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>“Works flawlessly”</p></blockquote>
+          <figcaption>
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <a href="https://apps.apple.com/ru/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews">igorkislyuk · Russian App Store</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="voiceover">
+        <div>
+          <h2>Works with VoiceOver</h2>
+          <p>You can listen to VoiceOver while you dictate. Adjust echo cancellation in Sparkle’s settings to help keep the screen reader’s voice out of your text.</p>
+        </div>
+        <figure>
+          <blockquote><p>“This is the only one that’s always worked. And most importantly, it’s accessible with VoiceOver, the screen reader.”</p></blockquote>
+          <figcaption>
+            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <a href="https://apps.apple.com/es/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews">Capitanmani · Spanish App Store</a>, after trying four AI keyboards. Translated from Spanish.
+          </figcaption>
+        </figure>
+      </section>
+
       <section id="languages" aria-labelledby="finder-title" hidden>
-        <h2 id="finder-title">Can I dictate in my language?</h2>
+        <h2 id="finder-title">Find your language</h2>
+        <p>Sparkle supports 100 languages. During setup, it suggests a transcription model for your language and your iPhone. If there’s more than one option, you can try another model in Settings.</p>
         <div class="finder">
           <label class="sr-only" for="search">Search languages</label>
           <div class="search">
@@ -272,35 +316,32 @@
             <button type="button" id="clear" aria-label="Clear language search" hidden>×</button>
           </div>
           <div id="choices" role="group" aria-label="Languages"></div>
-          <p id="result" tabindex="-1" hidden></p>
-          <p id="missing" hidden>Try another spelling. On supported iPhones with iOS 26 or later, check Sparkle for additional languages available through Apple Speech.</p>
+          <div id="result" tabindex="-1" role="region" aria-labelledby="selected">
+            <h3 id="selected">English</h3>
+            <ul role="list">
+              <li data-model="apple"><strong>Apple Speech</strong> · Built into supported iPhones running iOS 26 or later.</li>
+              <li data-model="whisper"><strong>Whisper</strong> · Supports all 100 languages.</li>
+              <li data-model="nano"><strong>Cohere Nano</strong> · A compact model trained on 14 languages.</li>
+              <li data-model="ultra"><strong>Parakeet Ultra</strong> · Automatically recognises 25 European languages.</li>
+            </ul>
+            <p>All four work offline after setup.</p>
+          </div>
           <span class="sr-only" role="status"></span>
         </div>
       </section>
 
-      <div class="questions">
-        <details>
-          <summary>Can I use Sparkle with VoiceOver?</summary>
-          <p>Yes. You can listen to VoiceOver while you dictate. Sparkle helps filter the screen reader’s voice out of your text.</p>
-        </details>
-        <details>
-          <summary>Why does the Sparkle app open when I start?</summary>
-          <p>The app handles recording so you can keep talking even when the keyboard disappears. Once recording starts, switch back to your message.</p>
-        </details>
-        <details>
-          <summary>Why does the microphone stay on?</summary>
-          <p>While Sparkle is Ready, the microphone stays on so you can start another dictation with one tap. Tap Turn Off in Sparkle or let it turn off after ten minutes of inactivity.</p>
-        </details>
-        <details>
-          <summary>Why does Sparkle need Full Access?</summary>
-          <p>Full Access lets the keyboard start and stop recording in the Sparkle app and receive your text. Sparkle doesn’t upload your speech or log your keystrokes.</p>
-        </details>
-        <a href="privacy.html">Read the Privacy Policy</a>
-      </div>
+      <section class="privacy-note">
+        <h2>Your voice stays on your iPhone</h2>
+        <p>Sparkle turns speech into text entirely on your iPhone. It doesn’t upload your recordings or log your keystrokes.</p>
+        <a href="https://getsparkle.app/privacy.html">Read the Privacy Policy</a>
+      </section>
       <div class="closing">
-        <a class="store" href="https://apps.apple.com/app/id6757983456">
-          <svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store
-        </a>
+        <div class="cta">
+          <a class="store" href="https://apps.apple.com/app/id6757983456">
+            <svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the App Store</span>
+          </a>
+          <span class="price">· Free</span>
+        </div>
         <p>iPhone · iOS 17.6 or later</p>
       </div>
     </div>
