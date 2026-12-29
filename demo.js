@@ -210,6 +210,8 @@ const pages = longMoment.querySelector('.pages');
 const draft = document.querySelector('#long-draft');
 const draftStatus = longMoment.querySelector('[role=status]');
 const running = new Map();
+const longSeconds = 15 * 60 + 47;
+const msPerSecond = 1000 / 250; // Demo speed
 
 for (const meter of document.querySelectorAll('.meter')) {
   for (let i = 0; i < 53; i++) {
@@ -229,7 +231,7 @@ function updateMoment(moment, ms) {
   }
   let seconds;
   if (moment === longMoment) {
-    seconds = Math.min(900, Math.floor(ms / 4));
+    seconds = Math.min(longSeconds, Math.floor(ms / msPerSecond));
   } else {
     seconds = 80 + Math.floor(ms / 1000);
     moment.classList.toggle('unlocked', ms < 950);
@@ -247,13 +249,13 @@ function finishMoment(moment) {
   clearInterval(running.get(moment));
   running.delete(moment);
   moment.classList.remove('playing');
-  updateMoment(moment, 4000);
+  updateMoment(moment, moment === longMoment ? longSeconds * msPerSecond : 4000);
 }
 
 function playMoment(moment) {
   if (reduced.matches) return finishMoment(moment);
   clearInterval(running.get(moment));
-  const duration = moment === longMoment ? 3600 : moment === callMoment ? 1750 : 4000;
+  const duration = moment === longMoment ? longSeconds * msPerSecond : moment === callMoment ? 1750 : 4000;
   const startTime = performance.now();
   moment.classList.add('playing');
   updateMoment(moment, 0);
