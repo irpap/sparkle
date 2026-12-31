@@ -440,21 +440,12 @@ function setupOfflineDemo(moment) {
   const signal = moment.querySelector('.signal');
   const network = signal.querySelector('.network');
   const bars = signal.querySelectorAll('.bars rect');
-  const pill = signal.querySelector('.signal-pill');
-  const live = signal.querySelector('.signal-live');
-  const result = signal.querySelector('.signal-result');
-  const caption = signal.querySelector('.signal-caption');
+  const speed = signal.querySelector('.speed');
+  const fast = signal.querySelector('.fast');
+  const pages = signal.querySelector('.pages');
   const clock = signal.querySelector('.elapsed');
-  const wave = signal.querySelector('.signal-wave');
   const replay = moment.querySelector('.replay');
   let timers = [], tickTimer;
-
-  for (let i = 0; i < 34; i++) {
-    const bar = document.createElement('i');
-    bar.style.height = (22 + 74 * Math.abs(Math.sin(i * 2.9) * Math.cos(i * .41))) + '%';
-    bar.style.animationDelay = -(i % 8) * .085 + 's';
-    wave.append(bar);
-  }
 
   function setBars(count) {
     bars.forEach((b, i) => b.classList.toggle('lit', i < count));
@@ -472,44 +463,32 @@ function setupOfflineDemo(moment) {
   function showDone() {
     stopAll();
     setBars(0);
+    setElapsed(clock, 24);
     signal.dataset.phase = 'done';
-    pill.textContent = 'Transcribed offline';
-    live.hidden = true;
-    result.hidden = false;
+    speed.textContent = 'Saved offline';
+    fast.hidden = true;
+    pages.hidden = false;
   }
 
   function play() {
     stopAll();
     if (reduced.matches) return showDone();
     signal.dataset.phase = 'recording';
-    pill.textContent = 'Recording on iPhone';
-    live.hidden = false;
-    result.hidden = true;
-    let sec = 12;
+    speed.textContent = 'Recording';
+    fast.hidden = false;
+    pages.hidden = true;
+    let sec = 21;
     setElapsed(clock, sec);
     setBars(3);
-    caption.textContent = 'Speaking on the train…';
     tickTimer = setInterval(() => {
-      sec += 3;
+      sec = Math.min(24, sec + 1);
       setElapsed(clock, sec);
-    }, 350);
+    }, 900);
 
-    timers.push(setTimeout(() => {
-      setBars(2);
-      caption.textContent = 'Entering tunnel · 2 bars…';
-    }, 1100));
-    timers.push(setTimeout(() => {
-      setBars(1);
-      caption.textContent = '1 bar…';
-    }, 2200));
-    timers.push(setTimeout(() => {
-      setBars(0);
-      caption.textContent = 'No Service. Still listening…';
-    }, 3300));
-    timers.push(setTimeout(() => {
-      caption.textContent = 'Tap Stop · Saving offline…';
-    }, 4800));
-    timers.push(setTimeout(showDone, 5400));
+    timers.push(setTimeout(() => setBars(2), 550));
+    timers.push(setTimeout(() => setBars(1), 1150));
+    timers.push(setTimeout(() => setBars(0), 1750));
+    timers.push(setTimeout(showDone, 2850));
   }
 
   replay.hidden = reduced.matches;
