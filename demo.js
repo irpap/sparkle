@@ -197,7 +197,7 @@ if (reduced.matches) {
 const recovery = document.querySelector('.recovery');
 const recoverKey = document.querySelector('#recover');
 const fragment = document.querySelector('#saved-message');
-const saved = 'Okay, I finally figured out how to explain this without sounding crazy. Give me two minutes because I’m actually making sense for once. So the whole reason I’m asking is';
+const saved = 'Freddo espresso medium with brown sugar, iced oat flat white decaf, cappuccino with almond milk no foam, iced matcha half sweet, and Nick wants his freddo';
 const recoverLabel = recoverKey.querySelector('span');
 const recoverTitle = recoverLabel.textContent;
 recovery.hidden = false;
@@ -439,17 +439,26 @@ function setupOfflineDemo(moment) {
   const draw = makeOrbit(moment.querySelector('.signal-key'));
   const clock = moment.querySelector('.elapsed');
   const network = moment.querySelector('.network');
+  const line = moment.querySelector('.signal-line');
   const bars = moment.querySelectorAll('.bars rect');
   const control = moment.querySelector('.motion-control');
+  const captions = [
+    '“…No Service. Still recording. Phew.”',
+    '“…one bar, zero bars…”',
+    '“…hang on, going into a tunnel…”',
+    '“So I’m almost at the station and…”'
+  ];
   let paused = false, elapsed = 0, count = -1;
   const run = orbitClock(moment, render);
 
   function render(dt, seconds) {
     elapsed += seconds;
-    const next = Math.max(0, 3 - Math.floor(elapsed / .6));
+    const cycle = reduced.matches ? 6 : elapsed % 9.6;
+    const next = cycle < 1.8 ? 3 : cycle < 3.6 ? 2 : cycle < 5.4 ? 1 : 0;
     if (count !== next) {
       count = next;
       network.textContent = count ? '5G' : 'No Service';
+      if (line) line.textContent = captions[count];
       bars.forEach((bar, i) => bar.classList.toggle('lit', i < count));
     }
     setElapsed(clock, 20 + Math.floor(elapsed));

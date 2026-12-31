@@ -509,7 +509,16 @@ footer p { width: 100% }
 #offline .moment, #locked .moment { padding-bottom: 46px }
 .signal { padding-top: 16px; overflow: hidden }
 .status-bar, .record-status, .activity, .note-top, .note-title, .speed, .banner { display: flex; align-items: center }
-.status-bar { padding: 0 6% 14px; gap: 7px; font-size: .95rem; font-weight: 640; flex-wrap: wrap }
+.status-bar { padding: 0 6% 10px; gap: 7px; font-size: .95rem; font-weight: 640; flex-wrap: wrap }
+.signal-line {
+  padding: 2px 6% 14px;
+  min-height: 3.6em;
+  display: flex;
+  align-items: center;
+  font: .86rem/1.38 var(--mono);
+  letter-spacing: -.018em;
+  color: var(--muted);
+}
 .network { margin-left: auto; font-size: .86rem; font-weight: 560 }
 .battery { width: 27px }
 .bars { width: 25px; fill: #d3d2ce }
