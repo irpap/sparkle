@@ -197,7 +197,7 @@ if (reduced.matches) {
 const recovery = document.querySelector('.recovery');
 const recoverKey = document.querySelector('#recover');
 const fragment = document.querySelector('#saved-message');
-const saved = 'I’ve got the cake and Maya’s getting flowers. Don’t forget the speaker, and if you have the';
+const saved = 'Okay, I finally figured out how to explain this without sounding crazy. Give me two minutes because I’m actually making sense for once. So the whole reason I’m asking is';
 const recoverLabel = recoverKey.querySelector('span');
 const recoverTitle = recoverLabel.textContent;
 recovery.hidden = false;

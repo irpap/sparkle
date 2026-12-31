@@ -175,6 +175,102 @@
     </div>
 
     <div class="guide" id="guide" tabindex="-1">
+      <section class="scene" id="long">
+        <div>
+          <h2>When a quick question takes fifteen minutes</h2>
+          <p>There’s no time limit. Sparkle transcribes and saves your words as you speak.</p>
+        </div>
+        <div class="moment">
+          <div class="notes">
+            <div class="note-top">
+              <span class="note-title"><svg aria-hidden="true" viewBox="0 0 22 22"><rect width="22" height="22" rx="5" fill="#ffca55"/><path d="M0 7h22v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M3 11h16M3 16h16" stroke="#bab3a9"/></svg>Notes</span>
+              <span class="speed"><svg aria-hidden="true" viewBox="0 0 22 14"><path d="M1 0v14l10-7zm10 0v14l10-7z"/></svg>Demo · 250×</span>
+            </div>
+            <div class="note-body">
+              <div class="fast" role="img" aria-label="15 minutes and 47 seconds of recording, shown in fast-forward">
+                <span class="elapsed">15:47</span>
+                <span class="meter" aria-hidden="true"></span>
+              </div>
+              <div class="pages" hidden>
+                <div id="long-draft" role="region" aria-label="Sample draft" tabindex="0">
+                  <p>I was going to ask one quick question about Saturday, but I think I’ve worked out how we can get everyone there without Mum finding out.</p>
+                  <p>My train gets in at 10:42. Sophie’s meeting me by the north doors, so we can walk over to the bakery together. I’ll pick up the cake while she goes round the corner for flowers. The woman at the bakery said to bring a bag with a flat bottom. Last year the whole thing slid sideways on the bus.</p>
+                  <p>We should probably take the long way back along the river. Mum and Dad always go to the market on Saturday mornings and you can see straight into the bakery from the fruit stall.</p>
+                  <p>I’ve asked Dad to take her out for lunch. That gives us about two hours to put the tables out in the garden and string the lights up. The little brass hooks are still in the wall above the kitchen window. If we start there, we can run the lights all the way across to the pear tree.</p>
+                  <p>I found the photo of the three of us on the steps with our ice creams. I think it was the summer we all learnt to swim. There’s a lovely one of Mum on the back of Dad’s bike, too. I’m going to print both of them at the station and put them in the old frames.</p>
+                  <p>Could you bring the little speaker from your office? We can put it on the windowsill and get the music going as soon as Dad sends us a message. I’ll ask him to give us five minutes’ warning this time.</p>
+                  <p>And the one thing I actually meant to ask you was whether you still have a key to the garden gate.</p>
+                </div>
+              </div>
+            </div>
+            <div class="stop-row">
+              <button id="stop" aria-label="Stop long dictation demo" aria-controls="long-draft" disabled>
+                <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
+                  <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
+                </svg>
+                <span class="stop-icon" aria-hidden="true"></span>
+                <span class="stop-action"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg><span>Stop</span></span>
+              </button>
+            </div>
+            <span class="sr-only" role="status"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="call">
+        <div>
+          <h2>Never lose a word</h2>
+          <p>If a call cuts you off, tap <strong>Recover</strong> on the keyboard to get your message back.</p>
+        </div>
+        <div class="moment">
+          <div class="recovery" hidden>
+            <div class="call-top" role="img" aria-label="A call from Mum interrupts the recording.">
+              <div class="banner">
+                <span class="avatar">M</span>
+                <span><b>Mum</b><span class="caller">Missed call</span></span>
+                <svg viewBox="0 0 24 24"><path d="M5 3l3-1q1 0 2 3l1 3-3 3q2 4 5 5l3-3 5 2q2 1 1 3l-1 2C17 26-2 9 5 3Z"/></svg>
+              </div>
+            </div>
+            <div class="paper">
+              <p class="fragment" id="saved-message"></p>
+              <span class="sr-only" role="status"></span>
+            </div>
+            <div class="keys">
+              <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
+                <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
+              </svg>
+              <button id="recover" aria-label="Recover interrupted message" aria-controls="saved-message">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/><path d="M12 7v5l3 2"/></svg>
+                <span>Recover</span>
+              </button>
+              <span class="abc" aria-hidden="true">abc</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="locked">
+        <div>
+          <h2>Screen locked?</h2>
+          <p>Sparkle keeps recording, so you can finish your thought.</p>
+        </div>
+        <div class="moment">
+          <div class="lockscreen" role="img" aria-label="The recording timer keeps counting on the Lock Screen.">
+            <svg class="padlock" viewBox="0 0 36 36">
+              <path d="M11 16V10a7 7 0 0 1 14 0v6" stroke="currentColor" stroke-width="3.5" fill="none"/>
+              <rect x="6" y="14" width="24" height="19" rx="5" fill="currentColor"/>
+            </svg>
+            <div class="clock">9:42</div>
+            <div class="activity">
+              <svg viewBox="0 0 36 36"><path d="M18 0C21 14 22 15 36 18C22 21 21 22 18 36C15 22 14 21 0 18C14 15 15 14 18 0Z"/></svg>
+              <span><b>Sparkle</b>Recording…</span>
+              <span class="elapsed">01:24</span>
+            </div>
+          </div>
+          <button class="replay" aria-label="Replay locking the phone while recording continues" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg></button>
+        </div>
+      </section>
+
       <section class="scene" id="offline">
         <div>
           <h2>Lost your signal?</h2>
@@ -212,102 +308,6 @@
               <path class="play-icon" d="M6 3.5v17L20 12z"/>
             </svg>
           </button>
-        </div>
-      </section>
-
-      <section class="scene" id="locked">
-        <div>
-          <h2>Screen locked?</h2>
-          <p>Sparkle keeps recording, so you can finish your thought.</p>
-        </div>
-        <div class="moment">
-          <div class="lockscreen" role="img" aria-label="The recording timer keeps counting on the Lock Screen.">
-            <svg class="padlock" viewBox="0 0 36 36">
-              <path d="M11 16V10a7 7 0 0 1 14 0v6" stroke="currentColor" stroke-width="3.5" fill="none"/>
-              <rect x="6" y="14" width="24" height="19" rx="5" fill="currentColor"/>
-            </svg>
-            <div class="clock">9:42</div>
-            <div class="activity">
-              <svg viewBox="0 0 36 36"><path d="M18 0C21 14 22 15 36 18C22 21 21 22 18 36C15 22 14 21 0 18C14 15 15 14 18 0Z"/></svg>
-              <span><b>Sparkle</b>Recording…</span>
-              <span class="elapsed">01:24</span>
-            </div>
-          </div>
-          <button class="replay" aria-label="Replay locking the phone while recording continues" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg></button>
-        </div>
-      </section>
-
-      <section class="scene" id="long">
-        <div>
-          <h2>When a quick question takes fifteen minutes</h2>
-          <p>There’s no time limit. Sparkle transcribes and saves your words as you speak.</p>
-        </div>
-        <div class="moment">
-          <div class="notes">
-            <div class="note-top">
-              <span class="note-title"><svg aria-hidden="true" viewBox="0 0 22 22"><rect width="22" height="22" rx="5" fill="#ffca55"/><path d="M0 7h22v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M3 11h16M3 16h16" stroke="#bab3a9"/></svg>Notes</span>
-              <span class="speed"><svg aria-hidden="true" viewBox="0 0 22 14"><path d="M1 0v14l10-7zm10 0v14l10-7z"/></svg>Demo · 250×</span>
-            </div>
-            <div class="note-body">
-              <div class="fast" role="img" aria-label="15 minutes and 47 seconds of recording, shown in fast-forward">
-                <span class="elapsed">15:47</span>
-                <span class="meter" aria-hidden="true"></span>
-              </div>
-              <div class="pages" hidden>
-                <div id="long-draft" role="region" aria-label="Sample draft" tabindex="0">
-                  <p>I was going to ask one quick question about Saturday, but I think I’ve worked out how we can get everyone there without Mum finding out.</p>
-                  <p>My train gets in at 10:42. Maya’s meeting me by the north doors, so we can walk over to the bakery together. I’ll pick up the cake while she goes round the corner for flowers. The woman at the bakery said to bring a bag with a flat bottom. Last year the whole thing slid sideways on the bus.</p>
-                  <p>We should probably take the long way back along the river. Mum and Dad always go to the market on Saturday mornings and you can see straight into the bakery from the fruit stall.</p>
-                  <p>I’ve asked Dad to take her out for lunch. That gives us about two hours to put the tables out in the garden and string the lights up. The little brass hooks are still in the wall above the kitchen window. If we start there, we can run the lights all the way across to the pear tree.</p>
-                  <p>I found the photo of the three of us on the steps with our ice creams. I think it was the summer we all learnt to swim. There’s a lovely one of Mum on the back of Dad’s bike, too. I’m going to print both of them at the station and put them in the old frames.</p>
-                  <p>Could you bring the little speaker from your office? We can put it on the windowsill and get the music going as soon as Dad sends us a message. I’ll ask him to give us five minutes’ warning this time.</p>
-                  <p>And the one thing I actually meant to ask you was whether you still have a key to the garden gate.</p>
-                </div>
-              </div>
-            </div>
-            <div class="stop-row">
-              <button id="stop" aria-label="Stop long dictation demo" aria-controls="long-draft" disabled>
-                <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
-                  <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
-                </svg>
-                <span class="stop-icon" aria-hidden="true"></span>
-                <span class="stop-action"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg><span>Stop</span></span>
-              </button>
-            </div>
-            <span class="sr-only" role="status"></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="scene" id="call">
-        <div>
-          <h2>Never lose a word</h2>
-          <p>If a call cuts you off, tap <strong>Recover</strong> on the keyboard to get your message back.</p>
-        </div>
-        <div class="moment">
-          <div class="recovery" hidden>
-            <div class="call-top" role="img" aria-label="A call from Maya interrupts the recording.">
-              <div class="banner">
-                <span class="avatar">M</span>
-                <span><b>Maya</b><span class="caller">Missed call</span></span>
-                <svg viewBox="0 0 24 24"><path d="M5 3l3-1q1 0 2 3l1 3-3 3q2 4 5 5l3-3 5 2q2 1 1 3l-1 2C17 26-2 9 5 3Z"/></svg>
-              </div>
-            </div>
-            <div class="paper">
-              <p class="fragment" id="saved-message"></p>
-              <span class="sr-only" role="status"></span>
-            </div>
-            <div class="keys">
-              <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
-                <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
-              </svg>
-              <button id="recover" aria-label="Recover interrupted message" aria-controls="saved-message">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/><path d="M12 7v5l3 2"/></svg>
-                <span>Recover</span>
-              </button>
-              <span class="abc" aria-hidden="true">abc</span>
-            </div>
-          </div>
         </div>
       </section>
 
