@@ -221,7 +221,6 @@ footer p { width: 100% }
   .spread { max-width: 490px }
   .intro { padding-block: 24px }
   h1 { font-size: 2.6rem }
-  .dock { border-radius: 22px 22px 0 0 }
 }
 
 @media (min-width: 900px) {
@@ -835,10 +834,41 @@ input::-webkit-search-cancel-button { display: none }
   .thread { padding-top: 5px; gap: 6px }
 }
 @media (max-width: 899px) {
-  .phone .dock {
-    margin-inline: calc(var(--pad) - 4px);
-    border-radius: 1rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0;
+  .mat {
+    margin: 0 calc(var(--pad) - 8px) 16px;
+    padding: 14px 14px 16px;
+    background: var(--mat);
+    border-radius: 26px;
+    box-shadow: inset 0 1px 3px #4437110c;
   }
+  .phone {
+    width: 100%;
+    max-width: 390px;
+    border-radius: 36px;
+    border: 6px solid #0c0d10;
+    box-shadow: 0 0 0 1px #837f78, inset 0 0 0 1px #0001, 0 16px 26px -14px #352a1b4a, 0 4px 10px -3px #251d1228;
+    overflow: hidden;
+  }
+  .island {
+    display: block;
+    width: 82px;
+    height: 22px;
+    margin: 9px auto 11px;
+    background: #0c0d10;
+    border-radius: 30px;
+  }
+  .stage { padding-inline: 12px }
+  .spoken { padding-inline: 16px }
+  .phone .dock { position: static; padding-bottom: 22px }
+  .phone::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    width: 108px;
+    height: 4px;
+    border-radius: 8px;
+    background: white;
+    left: calc(50% - 54px);
+  }
+  [data-scene="ticket"] .phone::after { background: var(--ink) }
 }
