@@ -277,38 +277,38 @@
           <p>Other apps hang or wipe your draft the second the bars drop. Sparkle runs offline on your iPhone, so you just keep talking.</p>
         </div>
         <div class="moment">
-          <div class="signal" role="img" aria-label="Recording continues as the signal drops from 3 bars to No Service.">
+          <div class="signal" data-phase="done" role="region" aria-label="Offline dictation demo">
             <div class="status-bar">
               <span>9:41</span>
               <span class="network">No Service</span>
-              <svg class="bars" viewBox="0 0 26 18">
+              <svg class="bars" viewBox="0 0 26 18" aria-hidden="true">
                 <rect x="1" y="12" width="4" height="5" rx="1"/>
                 <rect x="7" y="9" width="4" height="8" rx="1"/>
                 <rect x="13" y="5" width="4" height="12" rx="1"/>
                 <rect x="19" y="1" width="4" height="16" rx="1"/>
               </svg>
-              <svg class="battery" viewBox="0 0 30 16">
+              <svg class="battery" viewBox="0 0 30 16" aria-hidden="true">
                 <rect x="1" y="1" width="25" height="14" rx="4" stroke="currentColor" fill="none" opacity=".55"/>
                 <rect x="3" y="3" width="20" height="10" rx="2"/><path d="M28 5q4 3 0 6"/>
               </svg>
             </div>
-            <p class="signal-line">“…No Service. Still recording. Phew.”</p>
-            <div class="record-status"><span class="live-dot"></span>Recording<span class="elapsed">00:24</span></div>
-            <div class="keyboard signal-tray">
-              <div class="signal-key">
-                <span class="halo"></span>
-                <span class="rim"></span>
-                <span class="stop-ring"></span>
+            <div class="signal-app">
+              <div class="signal-meta">
+                <span class="note-title"><svg aria-hidden="true" viewBox="0 0 22 22"><rect width="22" height="22" rx="5" fill="#ffca55"/><path d="M0 7h22v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M3 11h16M3 16h16" stroke="#bab3a9"/></svg>Notes</span>
+                <span class="signal-pill">Transcribed offline</span>
               </div>
-              <span>abc</span>
+              <div class="signal-stage">
+                <div class="signal-live" hidden>
+                  <div class="signal-wave" aria-hidden="true"></div>
+                  <div class="signal-status"><span class="live-dot"></span><span class="signal-caption">Signal dropping. Still listening…</span><span class="elapsed">00:42</span></div>
+                </div>
+                <div class="signal-result">
+                  <p>Idea before I lose it: stop trying to reply to every email on Monday morning. Block 9 to 11 for the actual hard work, mute Slack, and answer everyone after lunch. Also buy olive oil.</p>
+                </div>
+              </div>
             </div>
           </div>
-          <button class="motion-control" aria-label="Pause offline demo" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
-              <path class="play-icon" d="M6 3.5v17L20 12z"/>
-            </svg>
-          </button>
+          <button class="replay" aria-label="Replay offline dictation demo" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg></button>
         </div>
       </section>
 

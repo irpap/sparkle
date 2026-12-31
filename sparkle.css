@@ -509,50 +509,97 @@ footer p { width: 100% }
 #offline .moment, #locked .moment { padding-bottom: 46px }
 .signal { padding-top: 16px; overflow: hidden }
 .status-bar, .record-status, .activity, .note-top, .note-title, .speed, .banner { display: flex; align-items: center }
-.status-bar { padding: 0 6% 10px; gap: 7px; font-size: .95rem; font-weight: 640; flex-wrap: wrap }
-.signal-line {
-  padding: 2px 6% 14px;
-  min-height: 3.6em;
-  display: flex;
-  align-items: center;
-  font: .86rem/1.38 var(--mono);
-  letter-spacing: -.018em;
-  color: var(--muted);
-}
-.network { margin-left: auto; font-size: .86rem; font-weight: 560 }
+.status-bar { padding: 0 6% 12px; gap: 7px; font-size: .92rem; font-weight: 640; flex-wrap: wrap; border-bottom: 1px solid #f0ede8 }
+.network { margin-left: auto; font-size: .84rem; font-weight: 580; transition: color .25s }
+.signal[data-offline] .network { color: #b9382c }
 .battery { width: 27px }
 .bars { width: 25px; fill: #d3d2ce }
 .bars .lit, .battery { fill: currentColor }
 .elapsed { font-variant-numeric: tabular-nums }
-.record-status {
-  gap: 8px;
-  padding: 13px 6% 0;
-  background: #232326;
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5b50; flex: none }
+.signal-app { padding: 12px 6% 18px }
+.signal-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px }
+.signal-pill {
+  font-size: .74rem;
+  font-weight: 620;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #ebfaf8;
+  color: #085f6b;
+  border: 1px solid #96e0ea;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.signal[data-phase="recording"] .signal-pill {
+  background: #141517;
+  color: #64e6fa;
+  border-color: #141517;
+}
+.signal-stage {
+  height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.signal-live {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #14171c;
   color: white;
-  font-weight: 560;
-  flex-wrap: wrap;
-  font-size: .94rem;
 }
-.live-dot { width: 9px; height: 9px; background: #ff685c; border-radius: 50% }
-.record-status .elapsed { margin-left: auto; color: #41e8ff }
-.signal-tray { background: #232326; color: #41e8ff }
-.signal-tray > span {
-  position: absolute;
-  right: 0;
-  width: 15%;
-  font-size: min(.94rem, 3.6vw, 15px);
-  text-align: center;
-  font-weight: 600;
-  color: #41e8ff99;
+.signal-wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  gap: 3px;
 }
-.signal-key {
-  position: relative;
-  width: 70.15%;
-  aspect-ratio: 282 / 70;
-  border-radius: 6.38% / 25.71%;
-  overflow: hidden;
-  background: #294a50;
-  box-shadow: inset 0 0 0 1px #ffffff20;
+.signal-wave i {
+  flex: 1;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #64e6fa, #189eb5);
+  height: 30%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal[data-phase="recording"] .signal-wave i {
+    animation: sig-wave .55s ease-in-out infinite alternate;
+  }
+  @keyframes sig-wave { from { transform: scaleY(.28) } to { transform: scaleY(1) } }
+  .signal[data-phase="done"] .signal-result {
+    animation: boom .36s cubic-bezier(.22,1,.36,1);
+  }
+}
+.signal-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  color: #c7ccd4;
+}
+.signal-status .elapsed { margin-left: auto; font-family: var(--mono); color: #64e6fa; font-weight: 600 }
+.signal-result {
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid #45969f;
+  background: #fafcf9;
+  display: flex;
+  align-items: center;
+}
+.signal-result p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.44;
+  color: var(--ink);
+  letter-spacing: -.012em;
+}
+@media (max-width: 420px) {
+  .signal-stage { height: 178px }
+  .signal-result p { font-size: .86rem; line-height: 1.4 }
 }
 .orbit > *, .signal-key > * {
   position: absolute;

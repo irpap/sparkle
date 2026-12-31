@@ -197,7 +197,7 @@ if (reduced.matches) {
 const recovery = document.querySelector('.recovery');
 const recoverKey = document.querySelector('#recover');
 const fragment = document.querySelector('#saved-message');
-const saved = 'Freddo espresso medium with brown sugar, iced oat flat white decaf, cappuccino with almond milk no foam, iced matcha half sweet, and Nick wants his freddo';
+const saved = 'Anna wants a freddo espresso medium with brown sugar, Tom wants a decaf iced oat flat white, Zoe wants an almond cappuccino with no foam, and Nick wants his freddo';
 const recoverLabel = recoverKey.querySelector('span');
 const recoverTitle = recoverLabel.textContent;
 recovery.hidden = false;
@@ -325,9 +325,10 @@ function prepareMoments() {
     if (replay) replay.hidden = reduced.matches;
   }
 }
-for (const button of document.querySelectorAll('.moment .replay')) {
+for (const moment of moments) {
+  const button = moment.querySelector('.replay');
+  if (!button) continue;
   button.addEventListener('click', () => {
-    const moment = button.closest('.moment');
     observer?.unobserve(moment);
     playMoment(moment);
   });
@@ -436,55 +437,102 @@ function orbitClock(element, update) {
 }
 
 function setupOfflineDemo(moment) {
-  const draw = makeOrbit(moment.querySelector('.signal-key'));
-  const clock = moment.querySelector('.elapsed');
-  const network = moment.querySelector('.network');
-  const line = moment.querySelector('.signal-line');
-  const bars = moment.querySelectorAll('.bars rect');
-  const control = moment.querySelector('.motion-control');
-  const captions = [
-    '“…No Service. Still recording. Phew.”',
-    '“…one bar, zero bars…”',
-    '“…hang on, going into a tunnel…”',
-    '“So I’m almost at the station and…”'
-  ];
-  let paused = false, elapsed = 0, count = -1;
-  const run = orbitClock(moment, render);
+  const signal = moment.querySelector('.signal');
+  const network = signal.querySelector('.network');
+  const bars = signal.querySelectorAll('.bars rect');
+  const pill = signal.querySelector('.signal-pill');
+  const live = signal.querySelector('.signal-live');
+  const result = signal.querySelector('.signal-result');
+  const caption = signal.querySelector('.signal-caption');
+  const clock = signal.querySelector('.elapsed');
+  const wave = signal.querySelector('.signal-wave');
+  const replay = moment.querySelector('.replay');
+  let timers = [], tickTimer;
 
-  function render(dt, seconds) {
-    elapsed += seconds;
-    const cycle = reduced.matches ? 6 : elapsed % 9.6;
-    const next = cycle < 1.8 ? 3 : cycle < 3.6 ? 2 : cycle < 5.4 ? 1 : 0;
-    if (count !== next) {
-      count = next;
-      network.textContent = count ? '5G' : 'No Service';
-      if (line) line.textContent = captions[count];
-      bars.forEach((bar, i) => bar.classList.toggle('lit', i < count));
-    }
-    setElapsed(clock, 20 + Math.floor(elapsed));
-    draw(dt, paused && reduced.matches);
+  for (let i = 0; i < 34; i++) {
+    const bar = document.createElement('i');
+    bar.style.height = (22 + 74 * Math.abs(Math.sin(i * 2.9) * Math.cos(i * .41))) + '%';
+    bar.style.animationDelay = -(i % 8) * .085 + 's';
+    wave.append(bar);
   }
 
-  function sync() {
-    run(!paused);
-    control.classList.toggle('paused', paused);
-    control.setAttribute('aria-label', paused ? 'Play offline demo' : 'Pause offline demo');
+  function setBars(count) {
+    bars.forEach((b, i) => b.classList.toggle('lit', i < count));
+    network.textContent = count ? '5G' : 'No Service';
+    if (count === 0) signal.dataset.offline = '';
+    else delete signal.dataset.offline;
   }
 
-  function applyPreference() {
-    paused = reduced.matches;
-    elapsed = paused ? 4 : 0;
-    render(0, 0);
-    sync();
+  function stopAll() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    clearInterval(tickTimer);
   }
 
-  control.hidden = false;
-  control.addEventListener('click', () => {
-    paused = !paused;
-    sync();
+  function showDone() {
+    stopAll();
+    setBars(0);
+    signal.dataset.phase = 'done';
+    pill.textContent = 'Transcribed offline';
+    live.hidden = true;
+    result.hidden = false;
+  }
+
+  function play() {
+    stopAll();
+    if (reduced.matches) return showDone();
+    signal.dataset.phase = 'recording';
+    pill.textContent = 'Recording on iPhone';
+    live.hidden = false;
+    result.hidden = true;
+    let sec = 12;
+    setElapsed(clock, sec);
+    setBars(3);
+    caption.textContent = 'Speaking on the train…';
+    tickTimer = setInterval(() => {
+      sec += 3;
+      setElapsed(clock, sec);
+    }, 350);
+
+    timers.push(setTimeout(() => {
+      setBars(2);
+      caption.textContent = 'Entering tunnel · 2 bars…';
+    }, 1100));
+    timers.push(setTimeout(() => {
+      setBars(1);
+      caption.textContent = '1 bar…';
+    }, 2200));
+    timers.push(setTimeout(() => {
+      setBars(0);
+      caption.textContent = 'No Service. Still listening…';
+    }, 3300));
+    timers.push(setTimeout(() => {
+      caption.textContent = 'Tap Stop · Saving offline…';
+    }, 4800));
+    timers.push(setTimeout(showDone, 5400));
+  }
+
+  replay.hidden = reduced.matches;
+  replay.addEventListener('click', play);
+
+  if (reduced.matches) {
+    showDone();
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.intersectionRatio >= .45)) {
+        io.disconnect();
+        play();
+      }
+    }, { threshold: .45 });
+    io.observe(moment);
+  } else {
+    play();
+  }
+
+  reduced.addEventListener('change', () => {
+    replay.hidden = reduced.matches;
+    if (reduced.matches) showDone();
   });
-  reduced.addEventListener('change', applyPreference);
-  applyPreference();
 }
 
 setupOfflineDemo(document.querySelector('#offline .moment'));
