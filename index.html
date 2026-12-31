@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f4ef">
-  <meta name="description" content="Sparkle is an iPhone dictation keyboard. It keeps listening when you hide the keyboard to scroll back through a conversation, switch apps or pause to think.">
+  <meta name="description" content="An iPhone dictation keyboard that keeps listening when you switch apps, pause to think or lock your screen.">
   <meta name="referrer" content="no-referrer">
   <meta property="og:title" content="Sparkle · Voice keyboard for iPhone">
-  <meta property="og:description" content="Sparkle is an iPhone dictation keyboard. It keeps listening when you hide the keyboard to scroll back through a conversation, switch apps or pause to think.">
+  <meta property="og:description" content="An iPhone dictation keyboard that keeps listening when you switch apps, pause to think or lock your screen.">
   <meta property="og:url" content="https://getsparkle.app/">
   <meta property="og:image" content="https://getsparkle.app/sparkle.png">
   <meta property="og:type" content="website">
@@ -77,7 +77,7 @@
       <div class="story">
         <section class="intro">
           <h1>Finish your <br style="display: inline">thought.</h1>
-          <p>Sparkle is an iPhone dictation keyboard. It keeps listening when you hide the keyboard to scroll back through a conversation, switch apps or pause to think.</p>
+          <p>An iPhone dictation keyboard that keeps listening when you switch apps, pause to think or lock your screen.</p>
           <div class="cta">
             <a class="store" href="https://apps.apple.com/app/id6757983456">
               <svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the App Store</span>
@@ -85,63 +85,76 @@
             <span class="price">· Free</span>
           </div>
           <nav aria-label="Demo steps" hidden>
-            <button data-step="ready" aria-current="step">Ready</button>
-            <button data-step="talk">Speaking</button>
-            <button data-step="ticket">Check ticket</button>
+            <button data-step="messages" aria-current="step">Messages</button>
+            <button data-step="calendar">Check Calendar</button>
+            <button data-step="maps">Check Maps</button>
             <button data-step="done">Inserted</button>
           </nav>
         </section>
 
-        <section class="mat" aria-label="Try Sparkle with a sample message" data-scene="ready">
+        <section class="mat" aria-label="Sample dictation across Messages, Calendar and Maps" data-scene="done">
           <div class="phone">
-            <div class="island" aria-hidden="true"></div>
+            <div class="island" aria-hidden="true">
+              <span class="island-live"><i></i><span id="island-timer">0:01</span></span>
+            </div>
             <div class="stage">
-              <article class="messages">
+              <article class="app-card msg-card">
                 <div class="app-bar">
-                  <span class="avatar" aria-hidden="true">M</span>
-                  <span>To <strong>Maya</strong></span>
+                  <span class="avatar" aria-hidden="true">A</span>
+                  <span><strong>Alex</strong></span>
                   <span class="app-name">Messages</span>
                 </div>
                 <div class="thread">
                   <div class="incoming">
-                    <p>Which train are you taking?</p>
+                    <p>Still on for Thursday? And what was that restaurant you liked?</p>
                   </div>
-                  <div class="draft" role="group" aria-label="Message draft"><span id="message"></span></div>
-                </div>
-                <div class="tools">
-                  <button class="reset" aria-label="Reset train ticket demo" hidden><svg aria-hidden="true"><use href="#again"/></svg>Reset</button>
-                  <button class="action" id="check" disabled><svg aria-hidden="true"><use href="#ticket"/></svg>Check ticket</button>
+                  <div class="draft" role="group" aria-label="Message draft"><span id="message">Hey! Actually I’ve got the dentist at six on Thursday, so how about <mark>Friday at seven</mark>? And the place is <mark>Kilo Kitchen</mark>, I’ll book us a table.</span></div>
                 </div>
               </article>
 
-              <article class="pass" hidden>
-                <p class="listening">Sparkle listening</p>
-                <div class="ticket">
-                  <div class="app-bar"><svg aria-hidden="true"><use href="#ticket"/></svg><span class="app-name">Train ticket</span><strong>Sat</strong></div>
-                  <img class="landscape" src="journey.svg" alt="">
-                  <dl>
-                    <div><dt>Train</dt><dd>408</dd></div>
-                    <div><dt>Arrival</dt><dd>10:42</dd></div>
-                    <div><dt>Track</dt><dd>6</dd></div>
-                  </dl>
-                  <div class="perforation" aria-hidden="true"></div>
-                  <div class="barcode" aria-hidden="true"></div>
+              <article class="app-card cal-card" hidden>
+                <div class="app-bar">
+                  <span class="app-badge cal-badge" aria-hidden="true">14</span>
+                  <span><strong>Thursday</strong></span>
+                  <span class="app-name">Calendar</span>
                 </div>
-                <button class="action" id="back"><span aria-hidden="true">←</span>Back to Messages</button>
+                <div class="cal-body">
+                  <div class="cal-day">Thu 14 Jan</div>
+                  <div class="cal-slot"><span>14:00</span><span>Team catch-up</span></div>
+                  <div class="cal-event">
+                    <small>18:00 – 19:00</small>
+                    <strong>Dentist</strong>
+                  </div>
+                  <div class="cal-slot"><span>Friday 19:00</span><span>Free</span></div>
+                </div>
+              </article>
+
+              <article class="app-card map-card" hidden>
+                <div class="app-bar">
+                  <span class="app-badge map-badge" aria-hidden="true">↗</span>
+                  <span><strong>Saved Places</strong></span>
+                  <span class="app-name">Maps</span>
+                </div>
+                <div class="map-body">
+                  <div class="pin" aria-hidden="true"></div>
+                  <div class="map-sheet">
+                    <strong>Kilo Kitchen</strong>
+                    <span>4.8 ★ · Neighbourhood plates · 12 min walk</span>
+                  </div>
+                </div>
               </article>
             </div>
 
             <div class="spoken">
               <div class="label">
                 <svg class="wave" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 8v2m4-5v8m4-11v14m4-10v6m4-8v10m4-8v6m4-4v2"/></svg>
-                <span id="cue">Tap the mic to try it.</span>
+                <span id="cue">Inserted in Messages</span>
               </div>
-              <svg class="point" aria-hidden="true" viewBox="0 0 42 60"><path d="M37 3Q40 41 6 55m4-15-5 16 17-1"/></svg>
-              <p id="phrase">The demo uses a sample message and leaves your microphone off.</p>
+              <p id="phrase">Tap the mic to replay. Your microphone stays off.</p>
             </div>
             <div class="dock">
               <div class="keyboard">
-                <button id="key" aria-label="Start demo dictation" aria-describedby="cue phrase" aria-pressed="false" disabled>
+                <button id="key" aria-label="Replay dictation demo" aria-describedby="cue phrase" aria-pressed="false" disabled>
                   <svg class="mic" aria-hidden="true" viewBox="0 0 36 42">
                     <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
                   </svg>

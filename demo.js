@@ -1,185 +1,197 @@
 const stage = document.querySelector('.mat');
-const messages = stage.querySelector('.messages');
-const pass = stage.querySelector('.pass');
-const dock = stage.querySelector('.dock');
+const msgCard = stage.querySelector('.msg-card');
+const calCard = stage.querySelector('.cal-card');
+const mapCard = stage.querySelector('.map-card');
+const islandTimer = document.querySelector('#island-timer');
+const message = document.querySelector('#message');
 const key = document.querySelector('#key');
-const check = document.querySelector('#check');
-const back = document.querySelector('#back');
-const reset = stage.querySelector('.reset');
 const steps = document.querySelector('.intro nav');
 const demoStatus = stage.querySelector('[role=status]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-const start = 'Hey Maya, I’m taking the early train on Saturday so we have the whole afternoon.';
-const detail = 'Train 408 gets in at 10:42 on track 6.';
-const end = 'Meet me by the north doors if you can, and I’ll bring coffee.';
-const whole = [start, detail, end].join(' ');
-const order = ['ready', 'talk', 'ticket', 'return', 'done'];
 const phrase = document.querySelector('#phrase');
 const cue = document.querySelector('#cue');
 const letters = document.querySelector('#letters');
-const invitation = cue.textContent;
-const reassurance = phrase.textContent;
-let pauseTimer, insertTimer;
+const finalHtml = message.innerHTML;
+const finalPlain = message.textContent.trim();
 
-function previewSpeech(line) {
-  phrase.replaceChildren();
-  const split = line.indexOf(' ', Math.floor(line.length / 2));
-  phrase.append(line.slice(0, split));
-  const tail = document.createElement('span');
-  tail.textContent = line.slice(split);
-  phrase.append(tail);
-}
-
-function stopDemo(focus) {
-  const partial = stage.dataset.scene !== 'return';
-  const insert = () => show('done', { focus, partial });
-  if (reduced.matches) return insert();
-  clearTimeout(pauseTimer);
-  stage.dataset.finishing = '';
-  check.disabled = true;
-  key.setAttribute('aria-disabled', 'true');
-  insertTimer = setTimeout(insert, 350);
-}
-
-const drawTrain = makeOrbit(key.querySelector('.orbit'));
-const runTrain = orbitClock(key, dt => drawTrain(dt, false, stage.dataset.scene === 'pause'));
-
-function syncTrain() {
-  const active = key.getAttribute('aria-pressed') === 'true' && stage.dataset.scene !== 'ticket';
-  if (active) drawTrain(0, reduced.matches, stage.dataset.scene === 'pause');
-  runTrain(active && !reduced.matches);
-}
-
-function switchApps(away) {
-  const panel = away ? pass : messages;
-  dock.getAnimations().forEach(animation => animation.cancel());
-  dock.inert = away;
-  dock.classList.toggle('leaving', away);
-  if (reduced.matches) {
-    dock.hidden = away;
-    return;
+const scenes = {
+  messages: {
+    card: msgCard,
+    recording: true,
+    cue: 'Dictating in Messages',
+    line: '“Hey! Let me check Thursday…”',
+    startSec: 1,
+    step: 'messages',
+    duration: 2600,
+    next: 'calendar'
+  },
+  calendar: {
+    card: calCard,
+    recording: true,
+    cue: 'Still recording in Calendar',
+    line: '“…actually I’ve got the dentist at six. How about Friday at seven?”',
+    startSec: 8,
+    step: 'calendar',
+    duration: 2700,
+    next: 'maps'
+  },
+  maps: {
+    card: mapCard,
+    recording: true,
+    cue: 'Still recording in Maps',
+    line: '“And the place is Kilo Kitchen, I’ll book us a table.”',
+    startSec: 17,
+    step: 'maps',
+    duration: 2700,
+    next: 'stopping'
+  },
+  stopping: {
+    card: msgCard,
+    recording: true,
+    cue: 'Back in Messages · Stopping…',
+    line: 'Putting your reply into Messages.',
+    startSec: 23,
+    step: 'messages',
+    duration: 650,
+    next: 'done'
+  },
+  done: {
+    card: msgCard,
+    recording: false,
+    cue: 'Inserted in Messages',
+    line: 'Tap the mic to replay. Your microphone stays off.',
+    startSec: 0,
+    step: 'done'
   }
-  const timing = { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' };
-  const slide = { transform: 'translateX(' + (away ? 16 : -16) + 'px)' };
-  panel.animate([{ opacity: 0, ...slide }, { opacity: 1 }], timing);
-  dock.hidden = false;
-  const motion = { transform: 'translateY(100%)' };
-  const transition = dock.animate([{ opacity: 1 }, { opacity: 0, ...motion }],
-    { ...timing, direction: away ? 'normal' : 'reverse', fill: 'forwards' });
-  transition.onfinish = () => {
-    if (stage.dataset.scene === 'ticket') dock.hidden = true;
-    transition.cancel();
-  };
+};
+
+const order = ['messages', 'calendar', 'maps', 'done'];
+let stepTimer, clockTimer, elapsedSec = 0;
+
+function formatClock(sec) {
+  return '0:' + String(sec).padStart(2, '0');
 }
 
-function show(scene, { focus = false, partial = false } = {}) {
-  clearTimeout(pauseTimer);
-  clearTimeout(insertTimer);
-  delete stage.dataset.finishing;
-  key.removeAttribute('aria-disabled');
-  const previous = stage.dataset.scene;
-  const away = scene === 'ticket';
-  const done = scene === 'done';
-  const ready = scene === 'ready';
-  const active = !ready && !done;
-  const paused = scene === 'pause';
-  const returned = scene === 'return';
-  const text = partial ? start : whole;
-  stage.dataset.scene = scene;
+function clearTimers() {
+  clearTimeout(stepTimer);
+  clearInterval(clockTimer);
+}
 
-  messages.hidden = away;
-  pass.hidden = !away;
-  if (away !== (previous === 'ticket')) switchApps(away);
-  reset.hidden = ready;
-  check.disabled = ready;
-  check.hidden = done || returned;
-  key.setAttribute('aria-pressed', String(active));
-  syncTrain();
-  if (ready) key.setAttribute('aria-describedby', 'cue phrase');
-  else key.removeAttribute('aria-describedby');
-  key.setAttribute('aria-label', active ? 'Stop and insert message' : 'Start demo dictation');
-  document.querySelector('#message').textContent = done ? text : '';
-  cue.textContent = ready ? invitation :
-    paused ? 'Pause to think' : returned ? 'Sample speech · Tap Stop to insert' :
-    done ? 'Inserted in Messages' : 'Sample speech';
-  if (scene === 'talk' || away || returned) {
-    previewSpeech(away ? detail : returned ? end : start);
-  } else {
-    phrase.textContent = ready ? reassurance :
-      done ? 'Tap the mic to run it again.' : start;
+const drawHero = makeOrbit(key.querySelector('.orbit'));
+const runHero = orbitClock(key, dt => drawHero(dt, false, false));
+
+function syncHeroOrbit(active) {
+  if (active) drawHero(0, reduced.matches, false);
+  runHero(active && !reduced.matches);
+}
+
+function show(name, { auto = false, announce = false } = {}) {
+  clearTimers();
+  const s = scenes[name] || scenes.done;
+  const done = name === 'done';
+  const stopping = name === 'stopping';
+  stage.dataset.scene = name;
+  if (s.recording) stage.dataset.recording = '';
+  else delete stage.dataset.recording;
+  if (stopping) stage.dataset.finishing = '';
+  else delete stage.dataset.finishing;
+
+  const prevCard = !msgCard.hidden ? msgCard : !calCard.hidden ? calCard : mapCard;
+  msgCard.hidden = s.card !== msgCard;
+  calCard.hidden = s.card !== calCard;
+  mapCard.hidden = s.card !== mapCard;
+  if (prevCard !== s.card && !reduced.matches && s.card.animate) {
+    s.card.animate(
+      [{ opacity: .55, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' }
+    );
   }
 
-  const current = paused || returned ? 'talk' : scene;
+  if (done) message.innerHTML = finalHtml;
+  else message.textContent = '';
+
+  key.setAttribute('aria-pressed', String(s.recording));
+  key.setAttribute('aria-label', s.recording ? 'Stop and insert message' : 'Replay dictation demo');
+  syncHeroOrbit(s.recording);
+
+  cue.textContent = s.cue;
+  phrase.textContent = s.line;
+
   for (const step of steps.children) {
-    if (step.dataset.step === current) step.setAttribute('aria-current', 'step');
+    if (step.dataset.step === s.step) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   }
 
-  demoStatus.textContent = ready ? 'Demo reset. Ready to dictate.' :
-    done ? 'Inserted in Messages. ' + text :
-    away ? 'Still recording in the ticket app. ' + detail :
-    returned ? 'Back in Messages. ' + end + ' Tap stop to insert the message.' :
-    paused ? 'Paused to think. Recording continues.' :
-    'Sample dictation. ' + start + ' Check the ticket while Sparkle records.';
-
-  if (focus) {
-    const target = away ? back : scene === 'talk' ? check : key;
-    target.focus({ preventScroll: true });
-    // The key slides up from outside the screen. Scrolling to its starting
-    // position would move the entire page when coming back from the ticket.
-    const phone = stage.querySelector('.phone');
-    if (target === check || target === back) {
-      target.scrollIntoView({ block: 'nearest' });
-    } else if (phone.getBoundingClientRect().bottom > innerHeight + 1) {
-      phone.scrollIntoView({ block: 'end' });
-    } else if (target.getBoundingClientRect().top < 0) {
-      target.scrollIntoView({ block: 'nearest' });
-    }
+  if (s.recording) {
+    elapsedSec = s.startSec;
+    islandTimer.textContent = formatClock(elapsedSec);
+    clockTimer = setInterval(() => {
+      elapsedSec += 1;
+      islandTimer.textContent = formatClock(elapsedSec);
+    }, 1000);
   }
 
-  if (scene === 'talk' && !reduced.matches) {
-    pauseTimer = setTimeout(() => show('pause'), 4400);
+  if (announce) {
+    demoStatus.textContent = done ? 'Inserted in Messages. ' + finalPlain : s.cue + '. ' + s.line;
+  }
+
+  if (auto && s.next && !reduced.matches) {
+    stepTimer = setTimeout(() => show(s.next, { auto: true, announce: s.next === 'done' }), s.duration);
   }
 }
 
 key.disabled = false;
 steps.hidden = false;
-key.addEventListener('click', event => {
-  if (stage.hasAttribute('data-finishing')) return;
-  if (key.getAttribute('aria-pressed') === 'true') stopDemo(event.detail === 0);
-  else show('talk', { focus: event.detail === 0 });
+
+key.addEventListener('click', () => {
+  const current = stage.dataset.scene;
+  if (current === 'done') {
+    show('messages', { auto: true, announce: true });
+  } else if (current !== 'stopping') {
+    show('stopping', { auto: true, announce: false });
+  }
 });
+
 letters.addEventListener('click', () => {
-  clearTimeout(pauseTimer);
+  clearTimers();
+  syncHeroOrbit(false);
+  delete stage.dataset.recording;
+  key.setAttribute('aria-pressed', 'false');
   cue.textContent = 'abc';
   phrase.textContent = 'In Sparkle, abc opens a simple English keyboard.';
   demoStatus.textContent = phrase.textContent;
 });
-check.addEventListener('click', () => show('ticket', { focus: true }));
-back.addEventListener('click', () => show('return', { focus: true }));
-reset.addEventListener('click', () => show('ready', { focus: true }));
+
 for (const step of steps.children) {
-  step.addEventListener('click', () => show(step.dataset.step));
+  step.addEventListener('click', () => {
+    show(step.dataset.step, { auto: false, announce: true });
+  });
 }
+
 reduced.addEventListener('change', () => {
-  clearTimeout(pauseTimer);
-  syncTrain();
+  if (reduced.matches) show('done');
+  else show('messages', { auto: true });
 });
 
 document.querySelector('.story').addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === 'Escape') {
-    show('ready', { focus: true });
+    show('done', { announce: true });
     return;
   }
   if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || !event.target.matches('button')) return;
   event.preventDefault();
-  const scene = stage.dataset.scene;
-  const index = order.indexOf(scene === 'pause' ? 'talk' : scene);
+  const cur = stage.dataset.scene === 'stopping' ? 'messages' : stage.dataset.scene;
+  const index = order.indexOf(cur);
   const next = order[index + (event.key === 'ArrowRight' ? 1 : -1)];
-  if (next) show(next, { focus: true });
+  if (next) show(next, { auto: false, announce: true });
 });
+
+if (reduced.matches) {
+  show('done');
+} else {
+  show('messages', { auto: true });
+}
 
 // A separate illustrative interruption. Only the saved portion is available.
 const recovery = document.querySelector('.recovery');
@@ -195,7 +207,7 @@ recoverKey.addEventListener('click', () => {
   if (inserted) finishMoment(callMoment);
   else playMoment(callMoment);
   fragment.textContent = inserted ? saved : '';
-  recoverLabel.textContent = inserted ? reset.textContent : recoverTitle;
+  recoverLabel.textContent = inserted ? 'Reset' : recoverTitle;
   recoverKey.setAttribute('aria-label', inserted ? 'Reset recovery demo' : 'Recover interrupted message');
   recovery.querySelector('[role=status]').textContent = inserted ? 'Recovered. ' + saved : 'Recovery demo reset.';
 });
