@@ -89,7 +89,7 @@ h1 { font-size: 1.94rem; font-weight: 650; line-height: 1.06; letter-spacing: -.
   border-radius: 50%;
 }
 .app-bar strong { font-weight: 630 }
-.messages h2 { margin-left: auto; font-size: .82rem; font-weight: 500; color: var(--muted) }
+.messages .app-name { margin-left: auto; font-size: .82rem; font-weight: 500; color: var(--muted) }
 .thread { padding: 16px 15px 0; gap: 16px; justify-content: space-between }
 .incoming { width: 85%; max-width: 292px }
 .landscape { display: block; width: 100%; aspect-ratio: 600 / 270; object-fit: cover }
@@ -149,7 +149,7 @@ h1 { font-size: 1.94rem; font-weight: 650; line-height: 1.06; letter-spacing: -.
 .listening { background: #141517; border-radius: 40px; font-weight: 550; color: white; font-size: .83rem; gap: 8px; padding: 9px 15px }
 .listening::before { content: ""; width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 9px #25d0ee99 }
 .ticket { width: 100%; font-family: var(--mono); overflow: hidden }
-.ticket h2, .ticket strong { font-size: .94rem; font-weight: 550 }
+.ticket .app-name, .ticket strong { font-size: .94rem; font-weight: 550 }
 .ticket strong { margin-left: auto }
 .ticket dl { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: space-between; padding: 21px }
 .ticket dt { font-size: .84rem; color: var(--muted) }
@@ -833,4 +833,12 @@ input::-webkit-search-cancel-button { display: none }
 @media (max-width: 899px) and (max-height: 680px) {
   .intro { padding-bottom: 8px }
   .thread { padding-top: 5px; gap: 6px }
+}
+@media (max-width: 899px) {
+  .phone .dock {
+    margin-inline: calc(var(--pad) - 4px);
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0;
+  }
 }

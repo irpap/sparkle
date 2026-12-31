@@ -196,6 +196,8 @@ recoverKey.addEventListener('click', () => {
   else playMoment(callMoment);
   fragment.textContent = inserted ? saved : '';
   recoverLabel.textContent = inserted ? reset.textContent : recoverTitle;
+  recoverKey.setAttribute('aria-label', inserted ? 'Reset recovery demo' : 'Recover interrupted message');
+  recovery.querySelector('[role=status]').textContent = inserted ? 'Recovered. ' + saved : 'Recovery demo reset.';
 });
 
 // The remaining samples run once on entry. Only the visitor can insert a draft.
@@ -272,6 +274,7 @@ stopKey.addEventListener('click', () => {
   longMoment.classList.toggle('inserted', inserted);
   observer?.unobserve(longMoment);
   stopKey.querySelector('.stop-action span').textContent = inserted ? 'Replay' : 'Stop';
+  stopKey.setAttribute('aria-label', inserted ? 'Replay long dictation demo' : 'Stop long dictation demo');
   pages.hidden = !inserted;
   speed.lastChild.textContent = inserted ? draft.getAttribute('aria-label') : speedLabel;
   if (inserted) {

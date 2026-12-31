@@ -8,12 +8,42 @@
   <meta name="referrer" content="no-referrer">
   <meta property="og:title" content="Sparkle · Voice keyboard for iPhone">
   <meta property="og:description" content="Sparkle is an iPhone dictation keyboard. It keeps listening when you hide the keyboard to scroll back through a conversation, switch apps or pause to think.">
+  <meta property="og:url" content="https://getsparkle.app/">
   <meta property="og:image" content="https://getsparkle.app/sparkle.png">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <title>Sparkle · Voice keyboard for iPhone</title>
+  <link rel="canonical" href="https://getsparkle.app/">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="sparkle.png" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="sparkle.png">
   <link rel="stylesheet" href="sparkle.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Sparkle",
+        "url": "https://getsparkle.app/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sparkle",
+        "operatingSystem": "iOS 17.6 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Offline iPhone dictation keyboard that keeps listening while you pause to think, switch apps or lock the screen, with recovery after interruptions.",
+        "url": "https://getsparkle.app/",
+        "downloadUrl": "https://apps.apple.com/app/id6757983456",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
   <script src="demo.js" defer></script>
   <script src="languages.js" defer></script>
 </head>
@@ -70,7 +100,7 @@
                 <div class="app-bar">
                   <span class="avatar" aria-hidden="true">M</span>
                   <span>To <strong>Maya</strong></span>
-                  <h2>Messages</h2>
+                  <span class="app-name">Messages</span>
                 </div>
                 <div class="thread">
                   <div class="incoming">
@@ -79,7 +109,7 @@
                   <div class="draft" role="group" aria-label="Message draft"><span id="message"></span></div>
                 </div>
                 <div class="tools">
-                  <button class="reset" hidden><svg aria-hidden="true"><use href="#again"/></svg>Reset</button>
+                  <button class="reset" aria-label="Reset train ticket demo" hidden><svg aria-hidden="true"><use href="#again"/></svg>Reset</button>
                   <button class="action" id="check" disabled><svg aria-hidden="true"><use href="#ticket"/></svg>Check ticket</button>
                 </div>
               </article>
@@ -87,7 +117,7 @@
               <article class="pass" hidden>
                 <p class="listening">Sparkle listening</p>
                 <div class="ticket">
-                  <div class="app-bar"><svg aria-hidden="true"><use href="#ticket"/></svg><h2>Train ticket</h2><strong>Sat</strong></div>
+                  <div class="app-bar"><svg aria-hidden="true"><use href="#ticket"/></svg><span class="app-name">Train ticket</span><strong>Sat</strong></div>
                   <img class="landscape" src="journey.svg" alt="">
                   <dl>
                     <div><dt>Train</dt><dd>408</dd></div>
@@ -223,7 +253,7 @@
               </div>
             </div>
             <div class="stop-row">
-              <button id="stop" aria-controls="long-draft" disabled>
+              <button id="stop" aria-label="Stop long dictation demo" aria-controls="long-draft" disabled>
                 <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
                   <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
                 </svg>
@@ -251,13 +281,14 @@
               </div>
             </div>
             <div class="paper">
-              <p class="fragment" id="saved-message" role="status" aria-atomic="true"></p>
+              <p class="fragment" id="saved-message"></p>
+              <span class="sr-only" role="status"></span>
             </div>
             <div class="keys">
               <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
                 <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
               </svg>
-              <button id="recover" aria-controls="saved-message">
+              <button id="recover" aria-label="Recover interrupted message" aria-controls="saved-message">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/><path d="M12 7v5l3 2"/></svg>
                 <span>Recover</span>
               </button>
