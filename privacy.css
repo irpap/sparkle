@@ -1,0 +1,37 @@
+/* Same typography as the homepage, in a single quiet reading column. */
+:root{font-size:100%}
+.privacy{background:radial-gradient(ellipse 42rem 25rem at 50% 7rem,#0e121f,transparent),var(--bg)}
+.privacy header,.privacy footer{gap:.65rem 1rem}
+.privacy header{border-bottom:1px solid var(--line)}
+.privacy .brand{letter-spacing:-.05em}
+.privacy .back,.privacy .top-link{
+  display:inline-flex;align-items:center;gap:.45em;min-height:44px;
+  color:#e1e3ee;font-size:.95rem;font-weight:520;letter-spacing:-.015em
+}
+.privacy .back span,.privacy .top-link span{font-size:1.2em;color:var(--ice)}
+.privacy .back:hover,.privacy .top-link:hover{color:var(--ice);text-decoration:underline;text-underline-offset:.2em}
+.privacy main,.privacy footer{width:min(100% - 2.5rem,700px);margin-inline:auto;overflow-wrap:anywhere}
+.privacy main{margin-block:clamp(42px,6.5vw,86px) clamp(38px,5.5vw,68px)}
+.privacy h1{font-size:clamp(2.65rem,6.1vw,5.1rem);line-height:1.08;letter-spacing:-.055em}
+.privacy h1 em{letter-spacing:-.045em}
+.privacy h1,.privacy h1 em{animation:none}
+.privacy .updated{margin-top:14px;margin-bottom:clamp(30px,4vw,47px);color:var(--dim);font-size:.96rem}
+.privacy p{font-size:clamp(1.075rem,1.58vw,1.2rem);line-height:1.58;color:#c7c9d6;letter-spacing:-.012em;text-wrap:pretty}
+.privacy p+p{margin-top:.8em}
+.privacy .lead{font-size:clamp(1.32rem,2.1vw,1.62rem);line-height:1.37;letter-spacing:-.027em;color:var(--white)}
+.privacy h2{margin:1.65em 0 .45em;font-size:clamp(1.52rem,2.5vw,2rem);line-height:1.16;letter-spacing:-.035em;font-weight:620}
+.privacy h2:first-of-type,.privacy #contact{border-top:1px solid var(--line);padding-top:1.4em}
+.privacy main a{color:var(--ice);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.privacy main a:hover{color:white}
+.privacy a[href^="mailto:"]{display:inline-flex;max-width:100%;min-height:44px;align-items:center}
+.privacy footer{border-top:1px solid var(--line);padding-block:20px 34px}
+.privacy :target{scroll-margin-block-start:24px}
+@media(max-width:760px){
+  .privacy .back,.privacy .top-link{font-size:.92rem}
+  .privacy .brand{font-size:1.28rem}
+  .privacy h1{font-size:clamp(2.35rem,9.45vw,3.8rem)}
+}
+@media(prefers-contrast:more){
+  .privacy p,.privacy .updated{color:#f6f7ff}
+  .privacy{--line:#858890}
+}

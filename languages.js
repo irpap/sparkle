@@ -143,64 +143,98 @@ function languageName([code, english, native]) {
   return name;
 }
 
-function displayLanguage([code, english]) {
+// Keep the initial render silent. Wait for a break in typing before giving
+// one short result count. The names and descriptions follow in the list.
+let pending;
+function announce(message = '') {
+  clearTimeout(pending);
+  announcement.textContent = '';
+  if (message) pending = setTimeout(() => {
+    announcement.textContent = message;
+    pending = setTimeout(() => { announcement.textContent = ''; }, 2500);
+  }, 350);
+}
+const resultHeading = selected.hasAttribute('tabindex') ? selected : result;
+const selectionAttribute = choices.dataset.examples ? 'aria-current' : 'aria-pressed';
+
+function displayLanguage([code, english], notify) {
   const available = { apple: appleSpeech.has(code), whisper: true, nano: nano.has(code), ultra: ultra.has(code) };
   selected.textContent = english;
-  const names = [];
+  let count = 0;
   for (const row of modelRows) {
     row.hidden = !available[row.dataset.model];
-    if (!row.hidden) names.push(row.querySelector('strong').textContent);
+    if (!row.hidden) count++;
   }
-  offlineNote.hidden = names.length !== 4;
+  offlineNote.hidden = count !== 4;
   result.hidden = false;
-  announcement.textContent = english + '. ' + names.join(', ') + '.';
+  if (notify) announce(english + ', ' + count + (count===1?' engine.':' engines.'));
 }
 
-function search() {
+// The alternate draft puts the visitor’s preferred languages first. The list
+// stays in the browser. The original comparison page keeps its fixed examples.
+function suggestedCodes(locales = navigator.languages || [navigator.language]) {
+  if (!choices.dataset.examples) return ['en', 'el', 'es', 'de', 'ja', 'ar'];
+  const examples = choices.dataset.examples.split(' ');
+  const preferred = locales.map(locale => {
+    const code = locale.split('-')[0].toLowerCase();
+    return ({nb:'no', jv:'jw', fil:'tl'})[code] || code;
+  });
+  return [...new Set([...preferred, ...examples])]
+    .filter(code => languages.some(language => language[0] === code))
+    .slice(0, examples.length);
+}
+
+function search(event) {
+  announce();
+  const notify = event?.type==='input' && !event.isComposing;
   const query = normalize(input.value);
-  const quick = ['en', 'el', 'es', 'de', 'ja', 'ar'];
   clear.hidden = !input.value;
   choices.replaceChildren();
   result.hidden = true;
   input.removeAttribute('aria-invalid');
   choices.hidden = false;
-  const matches = !query ? quick.map(code => languages.find(row => row[0] === code)) :
+  const matches = !query ? suggestedCodes().map(code => languages.find(row => row[0] === code)) :
     languages.filter(([code, english, native]) =>
       [english, native, aliases[code] || ''].some(name => normalize(name).includes(query)));
   const exact = matches.find(([, english, native]) =>
     query && (normalize(native) === query || normalize(english) === query));
   if (exact || matches.length === 1) {
     choices.hidden = true;
-    displayLanguage(exact || matches[0]);
+    displayLanguage(exact || matches[0], notify);
     return;
   }
   if (!matches.length) {
     choices.hidden = true;
     input.setAttribute('aria-invalid', 'true');
-    announcement.textContent = '0 matching languages.';
+    if (notify) announce('No matching language. Try another spelling.');
     return;
   }
-  if (query) announcement.textContent = matches.length + ' matching languages.';
-  else displayLanguage(matches[0]);
+  if (!query) displayLanguage(matches[0]);
+  else if (notify) announce(matches.length + ' matching languages.');
   for (const language of matches) {
     const [, english, native] = language;
     const button = document.createElement('button');
     button.append(languageName(language));
     if (query && native) button.append(' (' + english + ')');
-    if (!query && native) button.setAttribute('aria-label', native + ', ' + english);
-    if (!query) button.setAttribute('aria-pressed', String(language === matches[0]));
+    if (!query && native) {
+      const translation=document.createElement('span');
+      translation.className='sr';
+      translation.textContent=', '+english;
+      button.append(translation);
+    }
+    if (!query) button.setAttribute(selectionAttribute, String(language === matches[0]));
     button.addEventListener('click', () => {
       input.value = english;
       if (query) {
         search();
         // Search matches disappear on selection, so move focus to the answer.
-        result.focus({ preventScroll: true });
+        resultHeading.focus();
       } else {
         for (const chip of choices.children) {
-          chip.setAttribute('aria-pressed', String(chip === button));
+          chip.setAttribute(selectionAttribute, String(chip === button));
         }
         clear.hidden = false;
-        displayLanguage(language);
+        displayLanguage(language,true);
       }
       // On short screens keep the selected chip and the start of its answer together.
       if (result.getBoundingClientRect().top > innerHeight * .65) {
@@ -213,9 +247,16 @@ function search() {
 
 input.addEventListener('input', search);
 input.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && input.value && !event.isComposing) {
+    event.preventDefault();
+    clear.click();
+    return;
+  }
   if (event.isComposing || event.key !== 'Enter') return;
+  event.preventDefault();
+  announce();
   if (!result.hidden) {
-    result.focus();
+    resultHeading.focus();
   } else if (!choices.hidden) {
     choices.firstElementChild.focus();
   }

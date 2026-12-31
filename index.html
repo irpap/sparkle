@@ -2,22 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f4ef">
-  <meta name="description" content="An iPhone dictation keyboard that keeps listening when you switch apps, pause to think or lock your screen.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060609">
   <meta name="referrer" content="no-referrer">
-  <meta property="og:title" content="Sparkle · Voice keyboard for iPhone">
-  <meta property="og:description" content="An iPhone dictation keyboard that keeps listening when you switch apps, pause to think or lock your screen.">
-  <meta property="og:url" content="https://getsparkle.app/">
-  <meta property="og:image" content="https://getsparkle.app/sparkle.png">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <title>Sparkle · Voice keyboard for iPhone</title>
+  <title>Sparkle · Offline dictation keyboard for iPhone</title>
+  <meta name="description" content="Dictate in 100 languages on your iPhone, even offline. Pause, switch apps or lock your screen and keep talking. No time limit or word cap.">
   <link rel="canonical" href="https://getsparkle.app/">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sparkle">
+  <meta property="og:url" content="https://getsparkle.app/">
+  <meta property="og:title" content="Sparkle · Offline dictation keyboard for iPhone">
+  <meta property="og:description" content="Dictate in 100 languages on your iPhone, even offline. Pause, switch apps or lock your screen and keep talking. No time limit or word cap.">
+  <meta property="og:image" content="https://getsparkle.app/sparkle.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Sparkle app icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sparkle · Offline dictation keyboard for iPhone">
+  <meta name="twitter:description" content="Dictate in 100 languages on your iPhone, even offline. Pause, switch apps or lock your screen and keep talking. No time limit or word cap.">
+  <meta name="twitter:image" content="https://getsparkle.app/sparkle.png">
+  <meta name="twitter:image:alt" content="Sparkle app icon">
   <link rel="icon" href="sparkle.png" type="image/png" sizes="1024x1024">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="sparkle.png">
-  <link rel="stylesheet" href="sparkle.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,6 +41,7 @@
         "applicationCategory": "UtilitiesApplication",
         "description": "Offline iPhone dictation keyboard that keeps listening while you pause to think, switch apps or lock the screen, with recovery after interruptions.",
         "url": "https://getsparkle.app/",
+        "image": "https://getsparkle.app/sparkle.png",
         "downloadUrl": "https://apps.apple.com/app/id6757983456",
         "offers": {
           "@type": "Offer",
@@ -44,357 +52,163 @@
     ]
   }
   </script>
-  <script src="demo.js" defer></script>
-  <script src="languages.js" defer></script>
+  <link rel="preload" as="image" href="keyboard-recovered.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stories.css">
+  <script defer src="languages.js"></script>
+  <script defer src="demo.js"></script>
 </head>
-<body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="apple" viewBox="0 0 24 24">
-      <path d="M17.3 1c.1 1.4-.5 2.7-1.3 3.6-.9 1.1-2.2 1.8-3.6 1.7-.1-1.3.5-2.7 1.4-3.7C14.6 1.8 16 1.1 17.3 1ZM21.4 8.6c-3.9 2.2-3.2 7.3.6 8.7-.5 1.4-1.2 2.7-2.1 3.9-1 1.4-2.1 2.1-3.6 1.7-1.4-.4-2.2-1.1-4.1-.9-1.6.1-2.6 1.1-4.1 1-1.4-.1-2.6-1.6-3.4-2.8C2.5 17 1.2 11.6 3.6 8.6c1.4-1.9 3.8-2.7 6.1-1.9 1.2.4 2 .9 2.7.9 1.1 0 3-1.4 5-1.1 1.5.1 3 .7 4 2.1Z"/>
-    </symbol>
-    <symbol id="ticket" viewBox="0 0 24 24">
-      <path d="M4 5h16q1 0 1 1v3a3 3 0 0 0 0 6v3q0 1-1 1H4q-1 0-1-1v-3a3 3 0 0 0 0-6V6q0-1 1-1Zm11 0v3m0 3v2m0 3v3"/>
-    </symbol>
-    <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
-  </svg>
-  <a class="skip" href="#guide">Skip the demo</a>
-  <main>
-    <div class="spread">
-      <header>
-        <div class="brand">
-          <img alt="" src="icon.svg" width="26" height="26">
-          Sparkle
-        </div>
-        <a class="policy" href="#languages">Languages</a>
-        <a class="policy" href="privacy.html">Privacy</a>
-        <div class="cta">
-          <a class="store" href="https://apps.apple.com/app/id6757983456">
-            <svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the App Store</span>
-          </a>
-          <span class="price">· Free</span>
-        </div>
-      </header>
-      <div class="story">
-        <section class="intro">
-          <h1>Finish your <br style="display: inline">thought.</h1>
-          <p>An iPhone dictation keyboard that keeps listening when you switch apps, pause to think or lock your screen.</p>
-          <div class="cta">
-            <a class="store" href="https://apps.apple.com/app/id6757983456">
-              <svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the App Store</span>
-            </a>
-            <span class="price">· Free</span>
-          </div>
-          <nav aria-label="Demo steps" hidden>
-            <button data-step="messages" aria-current="step">Messages</button>
-            <button data-step="calendar">Check Calendar</button>
-            <button data-step="maps">Check Maps</button>
-            <button data-step="done">Inserted</button>
-          </nav>
-        </section>
-
-        <section class="mat" aria-label="Sample dictation across Messages, Calendar and Maps" data-scene="done">
-          <div class="phone">
-            <div class="island" aria-hidden="true">
-              <span class="island-live"><i></i><span id="island-timer">0:01</span></span>
-            </div>
-            <div class="stage">
-              <article class="app-card msg-card">
-                <div class="app-bar">
-                  <span class="avatar" aria-hidden="true">A</span>
-                  <span><strong>Alex</strong></span>
-                  <span class="app-name">Messages</span>
-                </div>
-                <div class="thread">
-                  <div class="incoming">
-                    <p>Still on for Thursday? And what was that restaurant you liked?</p>
-                  </div>
-                  <div class="draft" role="group" aria-label="Message draft"><span id="message">Hey! Actually I’ve got the dentist at six on Thursday, so how about <mark>Friday at seven</mark>? And the place is <mark>Kilo Kitchen</mark>, I’ll book us a table.</span></div>
-                </div>
-              </article>
-
-              <article class="app-card cal-card" hidden>
-                <div class="app-bar">
-                  <span class="app-badge cal-badge" aria-hidden="true">14</span>
-                  <span><strong>Thursday</strong></span>
-                  <span class="app-name">Calendar</span>
-                </div>
-                <div class="cal-body">
-                  <div class="cal-day">Thu 14 Jan</div>
-                  <div class="cal-slot"><span>14:00</span><span>Team catch-up</span></div>
-                  <div class="cal-event">
-                    <small>18:00 – 19:00</small>
-                    <strong>Dentist</strong>
-                  </div>
-                  <div class="cal-slot"><span>Friday 19:00</span><span>Free</span></div>
-                </div>
-              </article>
-
-              <article class="app-card map-card" hidden>
-                <div class="app-bar">
-                  <span class="app-badge map-badge" aria-hidden="true">↗</span>
-                  <span><strong>Saved Places</strong></span>
-                  <span class="app-name">Maps</span>
-                </div>
-                <div class="map-body">
-                  <div class="pin" aria-hidden="true"></div>
-                  <div class="map-sheet">
-                    <strong>Kilo Kitchen</strong>
-                    <span>4.8 ★ · Neighbourhood plates · 12 min walk</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div class="spoken">
-              <div class="label">
-                <svg class="wave" viewBox="0 0 28 18" aria-hidden="true"><path d="M2 8v2m4-5v8m4-11v14m4-10v6m4-8v10m4-8v6m4-4v2"/></svg>
-                <span id="cue">Inserted in Messages</span>
-              </div>
-              <p id="phrase">Tap the mic to replay. Your microphone stays off.</p>
-            </div>
-            <div class="dock">
-              <div class="keyboard">
-                <button id="key" aria-label="Replay dictation demo" aria-describedby="cue phrase" aria-pressed="false" disabled>
-                  <svg class="mic" aria-hidden="true" viewBox="0 0 36 42">
-                    <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
-                  </svg>
-                  <span class="orbit" aria-hidden="true">
-                    <span class="halo"></span>
-                    <span class="rim"></span>
-                    <span class="stop-ring"></span>
-                  </span>
-                </button>
-                <button id="letters" aria-label="What does abc do?">abc</button>
-              </div>
-            </div>
-            <div role="status" class="sr-only"></div>
-
-          </div>
-        </section>
-      </div>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M17.3 1c.1 1.4-.5 2.7-1.3 3.6-.9 1.1-2.2 1.8-3.6 1.7-.1-1.3.5-2.7 1.4-3.7C14.6 1.8 16 1.1 17.3 1ZM21.4 8.6c-3.9 2.2-3.2 7.3.6 8.7-.5 1.4-1.2 2.7-2.1 3.9-1 1.4-2.1 2.1-3.6 1.7-1.4-.4-2.2-1.1-4.1-.9-1.6.1-2.6 1.1-4.1 1-1.4-.1-2.6-1.6-3.4-2.8C2.5 17 1.2 11.6 3.6 8.6c1.4-1.9 3.8-2.7 6.1-1.9 1.2.4 2 .9 2.7.9 1.1 0 3-1.4 5-1.1 1.5.1 3 .7 4 2.1Z"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.8 7M3 4v6h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M16 4 8 12l8 8" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M3 8h18M3 16h18"/></g></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></g></symbol>
+  <symbol id="padlock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="12" rx="3"/><path fill="none" stroke="currentColor" stroke-width="2.8" d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 2q-4 0-3 5Q6 19 17 22q5 1 5-3v-2l-5-3-3 2q-4-2-6-6l2-3-3-5Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#languages">Skip to languages</a>
+<div class="header-space">
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="Sparkle home"><img src="icon.svg" width="36" height="36" alt="">Sparkle</a>
+  <nav aria-label="Main"><a href="#stories">See it in action</a><a href="#languages">Languages</a><a href="#faq">FAQ</a></nav>
+  <a class="get" aria-label="Get Sparkle on the App Store" href="https://apps.apple.com/app/id6757983456"><svg aria-hidden="true"><use href="#apple"/></svg> Get Sparkle</a>
+</header>
+</div>
+<main id="main" tabindex="-1" aria-label="Sparkle">
+<section class="hero">
+  <div class="opening">
+    <h1 id="headline"><span>Keep</span> <em>talking.</em></h1>
+    <p>An iPhone keyboard for offline dictation in <a href="#languages">100 languages</a>. <span>Pause to think, switch&nbsp;apps or talk as long as you need.</span></p>
+    <div class="cta"><a class="store" href="https://apps.apple.com/app/id6757983456"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a><span>Free</span></div>
+  </div>
+  <div class="performance">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="instrument">
+      <label for="review-play" class="review-replay" aria-hidden="true"><img src="keyboard-ready.png" width="1206" height="270" alt=""></label>
+      <button id="review-key" type="button" aria-label="Show the full review" hidden>
+        <img src="keyboard-ready.png" width="1206" height="270" alt="">
+        <img class="active-key" src="keyboard-orbit.png" width="1206" height="270" alt="">
+      </button>
     </div>
+  </div>
+  <figure id="review">
+    <blockquote>“I'm not even typing this review. I'm speaking it through this app. And it's fantastic.”</blockquote>
+    <figcaption><a href="https://apps.apple.com/us/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> Changethesheets · US App Store</a></figcaption>
+    <div id="sample" hidden><button class="playback" id="review-play" data-topic="the App Store review"><svg aria-hidden="true"><use href="#play"/></svg><span>Play demo</span></button><span id="mic-note">This demo doesn’t use your mic.</span></div>
+  </figure>
+</section>
+<div class="facts wrap" role="list" aria-label="Included"><span role="listitem">No time limit</span><span role="listitem">No word cap</span><span role="listitem">No subscription</span><span role="listitem">No account</span><span role="listitem">No tracking</span></div>
 
-    <div class="guide" id="guide" tabindex="-1">
-      <section class="scene" id="long">
-        <div>
-          <h2>When a quick question takes fifteen minutes</h2>
-          <p>There’s no time limit. Sparkle transcribes and saves your words as you speak.</p>
-        </div>
-        <div class="moment">
-          <div class="notes">
-            <div class="note-top">
-              <span class="note-title"><svg aria-hidden="true" viewBox="0 0 22 22"><rect width="22" height="22" rx="5" fill="#ffca55"/><path d="M0 7h22v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M3 11h16M3 16h16" stroke="#bab3a9"/></svg>Notes</span>
-              <span class="speed"><svg aria-hidden="true" viewBox="0 0 22 14"><path d="M1 0v14l10-7zm10 0v14l10-7z"/></svg>Demo · 250×</span>
-            </div>
-            <div class="note-body">
-              <div class="fast" role="img" aria-label="15 minutes and 47 seconds of recording, shown in fast-forward">
-                <span class="elapsed">15:47</span>
-                <span class="meter" aria-hidden="true"></span>
-              </div>
-              <div class="pages" hidden>
-                <div id="long-draft" role="region" aria-label="Sample draft" tabindex="0">
-                  <p>I was going to ask one quick question about Saturday, but I think I’ve worked out how we can get everyone there without Mum finding out.</p>
-                  <p>My train gets in at 10:42. Sophie’s meeting me by the north doors, so we can walk over to the bakery together. I’ll pick up the cake while she goes round the corner for flowers. The woman at the bakery said to bring a bag with a flat bottom. Last year the whole thing slid sideways on the bus.</p>
-                  <p>We should probably take the long way back along the river. Mum and Dad always go to the market on Saturday mornings and you can see straight into the bakery from the fruit stall.</p>
-                  <p>I’ve asked Dad to take her out for lunch. That gives us about two hours to put the tables out in the garden and string the lights up. The little brass hooks are still in the wall above the kitchen window. If we start there, we can run the lights all the way across to the pear tree.</p>
-                  <p>I found the photo of the three of us on the steps with our ice creams. I think it was the summer we all learnt to swim. There’s a lovely one of Mum on the back of Dad’s bike, too. I’m going to print both of them at the station and put them in the old frames.</p>
-                  <p>Could you bring the little speaker from your office? We can put it on the windowsill and get the music going as soon as Dad sends us a message. I’ll ask him to give us five minutes’ warning this time.</p>
-                  <p>And the one thing I actually meant to ask you was whether you still have a key to the garden gate.</p>
-                </div>
-              </div>
-            </div>
-            <div class="stop-row">
-              <button id="stop" aria-label="Stop long dictation demo" aria-controls="long-draft" disabled>
-                <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
-                  <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
-                </svg>
-                <span class="stop-icon" aria-hidden="true"></span>
-                <span class="stop-action"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg><span>Stop</span></span>
-              </button>
-            </div>
-            <span class="sr-only" role="status"></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="scene" id="call">
-        <div>
-          <h2>Never lose a word</h2>
-          <p>If a call cuts you off, tap <strong>Recover</strong> on the keyboard to get your message back.</p>
-        </div>
-        <div class="moment">
-          <div class="recovery" hidden>
-            <div class="call-top" role="img" aria-label="A Spam Likely call interrupts the recording.">
-              <div class="banner">
-                <span class="avatar">!</span>
-                <span><b>Spam Likely</b><span class="caller">Missed call</span></span>
-                <svg viewBox="0 0 24 24"><path d="M5 3l3-1q1 0 2 3l1 3-3 3q2 4 5 5l3-3 5 2q2 1 1 3l-1 2C17 26-2 9 5 3Z"/></svg>
-              </div>
-            </div>
-            <div class="paper">
-              <p class="fragment" id="saved-message"></p>
-              <span class="sr-only" role="status"></span>
-            </div>
-            <div class="keys">
-              <svg class="idle" aria-hidden="true" viewBox="0 0 36 42">
-                <rect x="11" y="2" width="14" height="25" rx="7"/><path d="M6 20a12 12 0 0 0 24 0M18 32v7m-6 0h12"/>
-              </svg>
-              <button id="recover" aria-label="Recover interrupted message" aria-controls="saved-message">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/><path d="M12 7v5l3 2"/></svg>
-                <span>Recover</span>
-              </button>
-              <span class="abc" aria-hidden="true">abc</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="scene" id="locked">
-        <div>
-          <h2>Screen locked?</h2>
-          <p>Sparkle keeps recording, so you can finish your thought.</p>
-        </div>
-        <div class="moment">
-          <div class="lockscreen" role="img" aria-label="The recording timer keeps counting on the Lock Screen.">
-            <svg class="padlock" viewBox="0 0 36 36">
-              <path d="M11 16V10a7 7 0 0 1 14 0v6" stroke="currentColor" stroke-width="3.5" fill="none"/>
-              <rect x="6" y="14" width="24" height="19" rx="5" fill="currentColor"/>
-            </svg>
-            <div class="clock">9:42</div>
-            <div class="activity">
-              <svg viewBox="0 0 36 36"><path d="M18 0C21 14 22 15 36 18C22 21 21 22 18 36C15 22 14 21 0 18C14 15 15 14 18 0Z"/></svg>
-              <span><b>Sparkle</b>Recording…</span>
-              <span class="elapsed">01:24</span>
-            </div>
-          </div>
-          <button class="replay" aria-label="Replay locking the phone while recording continues" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg></button>
-        </div>
-      </section>
-
-      <section class="scene" id="offline">
-        <div>
-          <h2>Lost your signal?</h2>
-          <p>You can keep dictating. After setup, Sparkle works offline on your iPhone.</p>
-        </div>
-        <div class="moment">
-          <div class="notes signal" data-phase="done" role="region" aria-label="Offline dictation demo">
-            <div class="status-bar">
-              <span>9:41</span>
-              <span class="network">No Service</span>
-              <svg class="bars" viewBox="0 0 26 18" aria-hidden="true">
-                <rect x="1" y="12" width="4" height="5" rx="1"/>
-                <rect x="7" y="9" width="4" height="8" rx="1"/>
-                <rect x="13" y="5" width="4" height="12" rx="1"/>
-                <rect x="19" y="1" width="4" height="16" rx="1"/>
-              </svg>
-              <svg class="battery" viewBox="0 0 30 16" aria-hidden="true">
-                <rect x="1" y="1" width="25" height="14" rx="4" stroke="currentColor" fill="none" opacity=".55"/>
-                <rect x="3" y="3" width="20" height="10" rx="2"/><path d="M28 5q4 3 0 6"/>
-              </svg>
-            </div>
-            <div class="note-top">
-              <span class="note-title"><svg aria-hidden="true" viewBox="0 0 22 22"><rect width="22" height="22" rx="5" fill="#ffca55"/><path d="M0 7h22v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M3 11h16M3 16h16" stroke="#bab3a9"/></svg>Notes</span>
-              <span class="speed">Saved offline</span>
-            </div>
-            <div class="note-body">
-              <div class="fast" hidden>
-                <span class="elapsed">00:24</span>
-                <span class="meter" aria-hidden="true"></span>
-              </div>
-              <div class="pages at-end">
-                <div id="offline-draft" role="region" aria-label="Sample offline note" tabindex="0">
-                  <p>Park Road flat: huge afternoon light and a wide wooden windowsill Miso would never leave. Tiny corridor kitchen where the fridge hits the doorframe, and no dishwasher, but the bedroom doesn’t face a brick wall like Elm Street. Email the agent tonight.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button class="replay" aria-label="Replay offline dictation demo" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#again"/></svg></button>
-        </div>
-      </section>
-
-      <div class="reviews">
-        <figure>
-          <blockquote><p>“I'm not even typing this review. I'm speaking it through this app. And it's fantastic.”</p></blockquote>
-          <figcaption>
-            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-            <a href="https://apps.apple.com/us/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews">Changethesheets · US App Store</a>
-          </figcaption>
-        </figure>
-        <figure>
-          <blockquote><p>“I appreciate the simplicity and the gesture seems very nice.”</p></blockquote>
-          <figcaption>
-            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-            <a href="https://apps.apple.com/us/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews"><span lang="zh">宝宝叫小可爱哦</span> · US App Store</a>
-          </figcaption>
-        </figure>
-        <figure>
-          <blockquote><p>“Works flawlessly”</p></blockquote>
-          <figcaption>
-            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-            <a href="https://apps.apple.com/ru/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews">igorkislyuk · Russian App Store</a>
-          </figcaption>
-        </figure>
-      </div>
-
-      <section class="voiceover">
-        <div>
-          <h2>Works with VoiceOver</h2>
-          <p>You can hear VoiceOver while you dictate. Sparkle helps keep the screen reader’s voice out of your text, and you can adjust this in Settings.</p>
-        </div>
-        <figure>
-          <blockquote><p>“This is the only one that’s always worked. And most importantly, it’s accessible with VoiceOver, the screen reader.”</p></blockquote>
-          <figcaption>
-            <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-            <a href="https://apps.apple.com/es/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews">Capitanmani · Spanish App Store</a>, after trying four AI keyboards. Translated from Spanish.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section id="languages" aria-labelledby="finder-title" hidden>
-        <h2 id="finder-title">Find your language</h2>
-        <p>Sparkle supports 100 languages. During setup, it suggests a transcription model for your language and your iPhone. If there’s more than one option, you can try another model in Settings.</p>
-        <div class="finder">
-          <label class="sr-only" for="search">Search languages</label>
-          <div class="search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg>
-            <input id="search" type="search" placeholder="Search languages" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="choices result">
-            <button type="button" id="clear" aria-label="Clear language search" hidden>×</button>
-          </div>
-          <div id="choices" role="group" aria-label="Languages"></div>
-          <div id="result" tabindex="-1" role="region" aria-labelledby="selected">
-            <h3 id="selected">English</h3>
-            <ul role="list">
-              <li data-model="apple"><strong>Apple Speech</strong> · Built into supported iPhones running iOS 26 or later.</li>
-              <li data-model="whisper"><strong>Whisper</strong> · Supports all 100 languages.</li>
-              <li data-model="nano"><strong>Cohere Nano</strong> · A compact model trained on 14 languages.</li>
-              <li data-model="ultra"><strong>Parakeet Ultra</strong> · Automatically recognises 25 European languages.</li>
-            </ul>
-            <p>All four work offline after setup.</p>
-          </div>
-          <span class="sr-only" role="status"></span>
-        </div>
-      </section>
-
-      <section class="privacy-note">
-        <h2>Your voice stays on your iPhone</h2>
-        <p>Sparkle turns speech into text entirely on your iPhone. It doesn’t upload your recordings or log your keystrokes.</p>
-        <a href="privacy.html">Read the Privacy Policy</a>
-      </section>
-      <div class="closing">
-        <div class="cta">
-          <a class="store" href="https://apps.apple.com/app/id6757983456">
-            <svg aria-hidden="true"><use href="#apple"/></svg><span>Download on the App Store</span>
-          </a>
-          <span class="price">· Free</span>
-        </div>
-        <p>iPhone · iOS 17.6 or later</p>
-      </div>
+<section class="stories wrap" id="stories" tabindex="-1" aria-label="Sparkle in action">
+  <div id="switch" class="chapter">
+    <div class="story-copy">
+      <div class="eyebrow"><span aria-hidden="true">01</span> App switching</div>
+      <h2>One reply.<br>Three apps.</h2>
+      <p>Start a reply in Messages. Keep talking while you check Calendar and Maps. Go back to Messages and tap Stop to insert the whole reply.</p>
     </div>
-  </main>
-  <footer>
-    <p>Sparkle</p>
-    <a href="mailto:hello@getsparkle.app">hello@getsparkle.app</a>
-    <a href="privacy.html">Privacy Policy</a>
-  </footer>
-</body>
-</html>
+  </div>
+  <div id="call" class="chapter">
+    <div class="story-copy">
+      <div class="eyebrow"><span aria-hidden="true">02</span> Recovery</div>
+      <h2>A call cuts<br>you off.</h2>
+      <p>You offered to get coffee. The whole office said yes.</p>
+      <p>Tap Recover to get back the words Sparkle saved before the call.</p>
+    </div>
+  </div>
+  <div id="offline" class="chapter">
+    <div class="story-copy">
+      <div class="eyebrow"><span aria-hidden="true">03</span> Offline</div>
+      <h2>Zero bars.<br>Still dictating.</h2>
+      <p>Sparkle transcribes on your iPhone. Even if you lose signal in the lift, you can finish dictating your note.</p>
+    </div>
+  </div>
+  <div id="long" class="chapter">
+    <div class="story-copy" id="lock">
+      <div class="eyebrow"><span aria-hidden="true">04</span> No time limit</div>
+      <h2>Think<br>out loud.</h2>
+      <p>You open an AI chat to plan Mum’s surprise party. Your screen locks. Fifteen minutes later, you’re still talking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="languages" id="languages" tabindex="-1" aria-label="Language finder">
+  <div class="wrap pair">
+    <div class="copy">
+      <div class="eyebrow">Accuracy</div>
+      <h2 id="find-title">Four engines.<br><em>100 languages.</em></h2>
+      <p>Choose the engine that gets your words right. Sparkle adds punctuation without rewriting what you say.</p>
+    </div>
+    <div class="finder">
+      <div id="language-controls" hidden>
+      <label for="search">Find your language</label>
+      <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-controls="choices result" placeholder="Search 100 languages" autocomplete="off" spellcheck="false"><button id="clear" aria-label="Clear language search" hidden>×</button></div>
+      <div id="choices" data-examples="en es fr de zh ar" role="group" aria-label="Languages"></div>
+      </div>
+      <div id="result">
+        <h3 id="selected" tabindex="-1">English</h3>
+        <ul>
+          <li data-model="apple"><strong>Apple Speech</strong>Built in on supported iPhones with iOS 26 or later.</li>
+          <li data-model="nano"><strong>Cohere Nano</strong>A compact download for 14 languages.</li>
+          <li data-model="ultra"><strong>Parakeet Ultra</strong>Mix 25 European languages in one message.</li>
+          <li data-model="whisper"><strong>Whisper</strong>Dictate in any of the 100 languages.</li>
+        </ul>
+        <p>All four work offline after setup.</p>
+      </div>
+      <span class="sr" role="status" aria-atomic="true"></span>
+      <p class="no-match">No matching language. Try another spelling.</p>
+      <small>Sparkle suggests an engine for your language and iPhone during setup. You can switch in Settings when more than one is available.</small>
+    </div>
+  </div>
+</section>
+<section class="voice wrap pair" id="voiceover">
+  <div class="copy">
+    <div class="eyebrow">VoiceOver</div>
+    <h2>Hear it.<br>Dictate over it.</h2>
+    <p>Listen to your screen reader while you dictate. Sparkle helps keep its voice out of your text. You can adjust the filter in Settings.</p>
+  </div>
+  <figure>
+    <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+    <blockquote>“This is the only one that’s always worked. And most importantly, it’s accessible with VoiceOver, the screen reader.”</blockquote>
+    <figcaption><a href="https://apps.apple.com/es/app/sparkle-ai-dictation-keyboard/id6757983456?see-all=reviews">Capitanmani · Spanish App Store</a><br>Translated from Spanish</figcaption>
+  </figure>
+</section>
+<section id="faq" class="wrap pair" tabindex="-1" aria-label="Frequently asked questions">
+  <h2 id="faq-title">Questions?</h2>
+  <div>
+    <details>
+      <summary>What if my recording is interrupted?<span class="disclosure" aria-hidden="true"></span></summary>
+      <p>Tap <strong>Recover</strong> on the keyboard to insert the text Sparkle saved. You can also copy it from <strong>History</strong>.</p>
+    </details>
+    <details>
+      <summary>Will Sparkle rewrite my words?<span class="disclosure" aria-hidden="true"></span></summary>
+      <p>No. “Sorry, I messed up” won’t turn into “I apologise for any inconvenience caused.”</p>
+    </details>
+    <details>
+      <summary>How do I start dictating?<span class="disclosure" aria-hidden="true"></span></summary>
+      <p>Use the globe key to switch to Sparkle. Tap the power button, then swipe back to your message and talk. Tap <strong>Stop</strong> to insert the text.</p>
+    </details>
+    <details>
+      <summary>Why is the orange dot still there?<span class="disclosure" aria-hidden="true"></span></summary>
+      <p>The mic stays on so you can dictate again without reopening Sparkle. You can turn it off in the app, or it’ll switch off after ten idle minutes.</p>
+    </details>
+    <details>
+      <summary>Why does Sparkle need Full Access?<span class="disclosure" aria-hidden="true"></span></summary>
+      <p>Full Access lets the keyboard tell the app when to record and get the text back. Your recordings stay on your iPhone. <a href="privacy.html">Privacy policy</a></p>
+    </details>
+  </div>
+</section>
+<section class="close">
+  <img src="icon.svg" width="74" height="74" alt="">
+  <h2>Finish your <em>thought.</em></h2>
+  <div class="cta"><a class="store" href="https://apps.apple.com/app/id6757983456"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a><span>Free</span></div>
+  <p>iPhone · iOS 17.6 or later</p>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top" aria-label="Sparkle, back to top"><img src="icon.svg" alt="" width="31" height="31">Sparkle</a><a href="mailto:hello@getsparkle.app">hello@getsparkle.app</a><a href="privacy.html">Privacy</a></footer>
+</body></html>

@@ -1,0 +1,169 @@
+/* Use one header, leaving its original space in the page while it's fixed. */
+.header-space{min-height:84px}
+header.pinned{position:fixed;inset:0 0 auto;z-index:15;min-height:58px;padding-block:5px}
+header.pinned::before{
+  content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;
+  background:#08090d;border-bottom:1px solid #ffffff20;
+}
+header.pinned .brand{font-size:min(1.25rem,6.6vw);gap:8px}
+header.pinned .brand img{width:28px;height:28px}
+header.pinned .get{background:#f7f8ff;color:#09090e}
+header.pinned .get:hover{background:#c9faff}
+html{scroll-padding-top:58px}
+/* Keep the six shortcuts balanced across two rows. Search results wrap freely. */
+#choices:has([aria-current]){
+  display:grid;max-height:none;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(4.8rem,30%)),1fr));
+}
+#choices button[aria-current]{padding-inline:3px;overflow-wrap:anywhere;min-width:0;text-align:left}
+#language-controls[hidden]+#result{border-top:none;padding-top:0;margin-top:0}
+@media(max-width:760px){
+  .header-space{min-height:66px}
+  header.pinned{min-height:50px;padding-block:3px}
+  header.pinned .brand{font-size:min(1.16rem,6.4vw)}
+  html{scroll-padding-top:50px}
+  .caption{min-height:2.6em}
+  .device{width:min(284px,85vw,max(235px,calc((100svh - 175px)*.526)))}
+}
+
+/* Magnify the screenshot's single border. Hide the original control below it.
+   The button occupies (1035,9) to (1197,129) on the 1206 × 270 screenshot. */
+#call .key[data-key=recover] img{clip-path:polygon(0 0,85.6% 0,85.6% 50%,100% 50%,100% 100%,0 100%)}
+#call .key[data-key=recover]::after{
+  right:.7463%;top:3.333%;width:13.4328%;height:44.444%;
+  background-position:99.138% 6%;background-size:744.444% 225%;
+  border-radius:20% / 27%;box-shadow:0 2px 6px #160c0473,0 0 9px #ffb44c80;
+}
+
+/* Leave room for the review and credit when browser controls reduce the viewport. */
+@media(max-width:365px){
+  .store{padding-inline:12px;font-size:.88rem}
+  .cta{gap:7px}
+  #sample{gap:6px;letter-spacing:-.015em}
+  #sample>span{padding-left:6px}
+  #sample .playback{gap:.35em;flex:none}
+}
+@media(max-width:760px) and (max-height:690px){
+  .hero{padding-top:clamp(16px,4svh,28px)}
+  .performance{height:clamp(128px,25svh,170px);margin-top:5px}
+  .opening p{margin-block:14px 16px}
+  #review figcaption{margin-top:10px}
+}
+@media(max-width:760px) and (max-height:550px){
+  .header-space,header:not(.pinned){min-height:48px}
+  header:not(.pinned){padding-block:2px}
+  .hero{padding-top:12px}
+  .opening p{font-size:.94rem;line-height:1.27;margin:12px auto 13px}
+  .store{font-size:.875rem;min-height:44px;padding:10px 12px}
+  .performance{height:clamp(100px,23svh,128px)}
+  .instrument{width:min(76vw,350px)}
+  #review blockquote{font-size:1.05rem;line-height:1.2}
+  #review figcaption{font-size:.75rem;margin-top:8px}
+  #sample{margin-top:1px}
+}
+
+/* The demonstration ends with a draft in a separate, unbranded AI chat. */
+#long .demo{--accent:141,119,255}
+#long .device:not([data-frame=locked]) .glass{background:#191a1e;color:#f5f5f7}
+.chat-bar,.chat-actions{display:flex;align-items:center;justify-content:space-between}
+.chat-bar{padding:1cqw 5cqw 3.5cqw;font-size:4.7cqw;font-weight:600}
+.chat-bar svg{font-size:5.7cqw;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chat-welcome{margin:auto;text-align:center;padding-bottom:5cqw;font-size:6.5cqw;letter-spacing:-.046em;font-weight:570}
+.prompt-box{
+  margin:auto 3.3cqw 3.3cqw;padding:4cqw 4cqw 3cqw;border:1px solid #404147;
+  border-radius:7.6cqw;background:#292b31;
+  line-height:1.34;font-size:4.85cqw;
+}
+.prompt-box .placeholder{border-left:2px solid #69b3ff;padding-left:.6cqw;color:#b4b6bf}
+.chat-welcome+.prompt-box{margin-top:0}
+.chat-actions{margin-top:3.4cqw}
+.chat-actions span{font-size:7cqw;font-weight:300;line-height:1}
+.chat-actions svg{font-size:8.6cqw;padding:1.4cqw}
+.chat-actions svg:has(use[href="#send"]){background:#f4f4f6;border-radius:50%;color:#17171b}
+.prompt-text{
+  max-height:15.41em;overflow:auto;scrollbar-width:thin;scrollbar-color:#717480 transparent;
+  padding-right:1cqw;
+}
+.prompt-text.has-earlier-text{mask-image:linear-gradient(transparent,black 1.45em)}
+.prompt-text p+p{margin-top:.78em}
+.prompt-text p:last-child::after{content:"";border-right:2px solid #69b3ff;margin-left:.1em}
+@media(prefers-reduced-motion:no-preference){
+  [data-frame=party] .prompt-box{animation:insert .36s ease}
+}
+
+#faq summary{gap:12px;padding-block:16px;text-wrap:pretty}
+#faq details p{padding:0 12px 19px 0;max-width:29em;line-height:1.48}
+#faq details strong{color:var(--white);font-weight:550}
+#faq details a{color:var(--ice);text-underline-offset:.18em}
+@media(max-width:760px){
+  #faq{gap:22px}
+  #faq summary{font-size:1.08rem}
+  #faq details p{font-size:1rem}
+}
+
+/* Native disclosure state supplies the spoken feedback. */
+#faq summary::after{content:none}
+.disclosure{width:1em;flex:none;color:var(--ice);font-size:1.45rem;font-weight:350;text-align:right}
+.disclosure::before{content:"+"}
+[open] .disclosure::before{content:"−"}
+:root{font-size:100%}
+main:focus,section[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;z-index:25}
+header.pinned .get{transition:none}
+#faq h2{font-size:min(17vw,clamp(2.7rem,11.8vw,4.4rem))}
+
+#sample,.cta{flex-wrap:wrap}
+#sample .playback{max-width:100%}
+#review figcaption a{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#choices button{overflow-wrap:anywhere;max-width:100%}
+#choices button:focus-visible{outline-offset:-3px}
+
+.finder,.copy,.voice figure,.story-copy,#faq>div{min-width:0;overflow-wrap:anywhere}
+#result h3,.finder label{font-size:min(1.55rem,9.5vw)}
+.finder{container-type:inline-size}
+.search input::placeholder{font-size:min(1rem,8.2cqw)}
+#selected:focus-visible{outline-offset:3px}
+@media(min-width:761px){
+  #faq h2{font-size:min(8vw,clamp(3.2rem,5.75vw,5.5rem))}
+}
+
+/* Read the samples outside the visual mock-ups and at the page text size. */
+.replay-key,.review-replay{display:block;cursor:pointer}
+.review-replay{background:#232325;border-radius:inherit;overflow:hidden}
+.review-replay img{display:block;width:100%;height:auto}
+.review-replay:active{transform:scale(.987)}
+.demo{grid-template-columns:minmax(0,1fr)}
+.demo .toolbar{gap:14px;max-width:100%;flex-wrap:wrap}
+.demo .progress{min-width:24px}
+.read-sample{min-height:44px;font-weight:510;color:var(--ice)}
+.read-sample:hover{text-decoration:underline;text-underline-offset:.2em}
+.sample-text{max-width:min(100%,34rem);margin-top:12px;padding:1.15em;text-align:left;background:#12121b;border:1px solid #494955;border-radius:20px;overflow-wrap:anywhere}
+.sample-text>p{color:#c3c4d2}
+.sample-text blockquote{font-size:1.04rem;line-height:1.5;font-weight:400;letter-spacing:-.01em;text-wrap:pretty}
+.sample-text blockquote p{margin-top:1em}
+.caption,.toolbar{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.caption{max-width:min(100%,320px)}
+#choices button[aria-current=true]{color:var(--ice);text-decoration:underline;text-underline-offset:5px}
+@media(min-width:761px){
+  .story-copy h2,.copy h2{font-size:min(15cqw,clamp(3.2rem,5.75vw,5.5rem))}
+}
+
+/* Collapse columns when enlarged text leaves too little room for the finder. */
+main{container-type:inline-size}
+@container (min-width:761px) and (max-width:45em){
+  .pair,.chapter{grid-template-columns:minmax(0,1fr);gap:38px;justify-items:center}
+  .chapter:nth-child(even) .story-copy{order:0}
+  .demo,.finder,.copy,.story-copy,.voice figure,#faq>div{width:min(100%,36rem)}
+  .pair,.chapter{padding-block:58px}
+  .chapter{min-height:0}
+  .pair .copy,.chapter .story-copy{max-width:100%}
+}
+#review figcaption a,.voice figcaption a{text-underline-offset:.18em}
+#review figcaption a:focus-visible,.voice figcaption a:focus-visible{outline-offset:3px}
+#faq details a:focus-visible{outline-offset:2px}
+@media(prefers-contrast:more){
+  :root{--dim:#e3e3ed;--quiet:#d9d9e3;--line:#868694}
+  .opening p,#choices button,#review blockquote span.ahead,nav{color:var(--dim)}
+  #choices button[aria-current=true]{color:var(--ice)}
+  .search,.get,.finder{border-color:var(--dim)}
+}
